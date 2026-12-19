@@ -30,11 +30,11 @@ These are todos related to bringing things up-to-date without making any major c
 * [x] update to a newer debian release if needed (Bookworm to Trixie)
 * [ ] upgrade to major versions of core libraries
   - note, previously, did not upgrade opentelemetry crates to `0.31` as didn't seem worth it right now given the hassle
-  * [ ] A: small upgrades
+  * [x] A: small upgrades
     * [x] `nalgebra` `0.34` to `0.35`
-    * [ ] `tower-http` `0.6` to `0.7`
-    * [ ] `quick-xml` `0.41` to `0.42`
-    * [ ] `tiktoken-rs` `0.9` to `0.12`
+    * [x] `tower-http` `0.6` to `0.7`
+    * [x] `quick-xml` `0.41` to `0.42`
+    * [x] `tiktoken-rs` `0.9` to `0.12`
   * [ ] B: http client
     * [ ] `reqwest` `0.12` to `0.13`
   * [ ] C: pentabarf parsing
