@@ -4,7 +4,7 @@ use axum::{
     http::{header, StatusCode},
     response::{Html, IntoResponse, Response},
 };
-use axum_extra::extract::Host;
+use axum_extra::{headers, TypedHeader};
 
 use crate::state::AppState;
 
@@ -46,8 +46,11 @@ pub async fn blog_post(Path(date): Path<String>, State(state): State<AppState>) 
 }
 
 #[tracing::instrument(skip(state))]
-pub async fn rss_feed(Host(host): Host, State(state): State<AppState>) -> Response {
-    let base_url = base_url_from_host(&host);
+pub async fn rss_feed(
+    TypedHeader(host): TypedHeader<headers::Host>,
+    State(state): State<AppState>,
+) -> Response {
+    let base_url = base_url_from_host(&host.to_string());
 
     let mut channel = rss::ChannelBuilder::default()
         .title(format!("FOSDEM {}", state.current_fosdem.year))

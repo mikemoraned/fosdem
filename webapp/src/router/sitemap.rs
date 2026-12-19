@@ -3,7 +3,7 @@ use axum::{
     http::{header, StatusCode},
     response::{IntoResponse, Response},
 };
-use axum_extra::extract::Host;
+use axum_extra::{headers, TypedHeader};
 use shared::queryable::Queryable;
 use sitemap_rs::url::{ChangeFrequency, Url};
 use sitemap_rs::url_set::UrlSet;
@@ -11,8 +11,11 @@ use sitemap_rs::url_set::UrlSet;
 use crate::state::AppState;
 
 #[tracing::instrument(skip(state))]
-pub async fn sitemap(Host(host): Host, State(state): State<AppState>) -> Response {
-    let base_url = if let Ok(url) = base_url_from_host(&host) {
+pub async fn sitemap(
+    TypedHeader(host): TypedHeader<headers::Host>,
+    State(state): State<AppState>,
+) -> Response {
+    let base_url = if let Ok(url) = base_url_from_host(&host.to_string()) {
         url
     } else {
         return (StatusCode::BAD_REQUEST, "Invalid host").into_response();

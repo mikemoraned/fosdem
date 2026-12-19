@@ -26,7 +26,7 @@ planning = { path = "../planning" }
 blog = { path = "../blog" }
 sitemap-rs = "0.4.0"
 rss = "2.1"
-axum-extra = "0.12.6"
+axum-extra = { version = "0.12.6", features = ["typed-header"] }
 
 [dev-dependencies]
 test_shared = { path = "../test_shared" }
