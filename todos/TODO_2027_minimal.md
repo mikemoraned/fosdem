@@ -11,7 +11,7 @@ These are todos related to bringing things up-to-date without making any major c
       cargo build
       cargo test
       ``` 
-    * [ ] do `cargo update` on libraries
+    * [x] do `cargo update` on libraries
     * [ ] update all libraries to latest compatible minor version
       * [ ] run `cargo upgrade --compatible`
   * code tidy
