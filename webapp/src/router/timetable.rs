@@ -32,10 +32,7 @@ pub async fn timetable(
     let all_events = state.queryable.load_all_events().await.unwrap();
 
     // Filter events for the requested year
-    let events_for_year: Vec<_> = all_events
-        .into_iter()
-        .filter(|e| e.year == year)
-        .collect();
+    let events_for_year: Vec<_> = all_events.into_iter().filter(|e| e.year == year).collect();
 
     // Allocate events into timetables
     let timetables = planning::allocate(&events_for_year)

@@ -18,12 +18,14 @@ struct IndexTemplate<'a> {
 
 #[tracing::instrument(skip(state))]
 pub async fn index(State(state): State<AppState>) -> Html<String> {
-    let summary = load_summary(state.queryable.as_ref()).await.unwrap_or_else(|e| {
-        error!("Failed to load summary: {}", e);
-        DataSummary {
-            by_year: std::collections::BTreeMap::new(),
-        }
-    });
+    let summary = load_summary(state.queryable.as_ref())
+        .await
+        .unwrap_or_else(|e| {
+            error!("Failed to load summary: {}", e);
+            DataSummary {
+                by_year: std::collections::BTreeMap::new(),
+            }
+        });
     let page = IndexTemplate {
         current_fosdem: state.current_fosdem.clone(),
         default_year: None,

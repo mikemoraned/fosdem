@@ -55,8 +55,9 @@ pub async fn load_summary<Q: Queryable>(
 
         if event.mp4_video_link().is_some() {
             *videos_by_year.entry(year).or_insert(0) += 1;
-            *video_duration_by_year.entry(year).or_insert(Duration::zero()) +=
-                Duration::minutes(event.duration.into());
+            *video_duration_by_year
+                .entry(year)
+                .or_insert(Duration::zero()) += Duration::minutes(event.duration.into());
         }
 
         *slides_by_year.entry(year).or_insert(0) += event.slides.len();
@@ -191,8 +192,22 @@ mod tests {
     async fn test_single_year_summary() {
         let queryable = TestQueryable {
             events: vec![
-                make_event(2024, "Room1", "Track1", vec![PersonId::new(2024, 1)], vec![], vec![]),
-                make_event(2024, "Room2", "Track1", vec![PersonId::new(2024, 2)], vec![], vec![]),
+                make_event(
+                    2024,
+                    "Room1",
+                    "Track1",
+                    vec![PersonId::new(2024, 1)],
+                    vec![],
+                    vec![],
+                ),
+                make_event(
+                    2024,
+                    "Room2",
+                    "Track1",
+                    vec![PersonId::new(2024, 2)],
+                    vec![],
+                    vec![],
+                ),
             ],
         };
         let summary = load_summary(&queryable).await.unwrap();
@@ -209,8 +224,22 @@ mod tests {
     async fn test_multi_year_summary() {
         let queryable = TestQueryable {
             events: vec![
-                make_event(2024, "Room1", "Track1", vec![PersonId::new(2024, 1)], vec![], vec![]),
-                make_event(2025, "Room1", "Track2", vec![PersonId::new(2025, 1)], vec![], vec![]),
+                make_event(
+                    2024,
+                    "Room1",
+                    "Track1",
+                    vec![PersonId::new(2024, 1)],
+                    vec![],
+                    vec![],
+                ),
+                make_event(
+                    2025,
+                    "Room1",
+                    "Track2",
+                    vec![PersonId::new(2025, 1)],
+                    vec![],
+                    vec![],
+                ),
             ],
         };
         let summary = load_summary(&queryable).await.unwrap();
@@ -250,7 +279,7 @@ mod tests {
         assert_eq!(year_2024.videos, 1); // Only first event has video
         assert_eq!(year_2024.video_duration, Duration::minutes(30)); // 30 min event duration
         assert_eq!(year_2024.slides, 3); // 2 + 1
-        assert_eq!(year_2024.links, 4);  // 3 + 1
+        assert_eq!(year_2024.links, 4); // 3 + 1
     }
 
     #[tokio::test]

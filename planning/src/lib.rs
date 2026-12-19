@@ -264,7 +264,10 @@ mod tests {
             let prev_start = timetable.slots[i - 1].start;
             let curr_start = timetable.slots[i].start;
             let expected = prev_start + timetable.slot_duration;
-            assert_eq!(curr_start, expected, "Slots must be consecutive with no gaps");
+            assert_eq!(
+                curr_start, expected,
+                "Slots must be consecutive with no gaps"
+            );
         }
     }
 
@@ -276,7 +279,10 @@ mod tests {
             for overlap in slot.overlaps.values() {
                 match overlap {
                     EventOverlap::Beginning { .. } => {
-                        beginnings.entry(overlap.event().id).or_default().push(slot_idx);
+                        beginnings
+                            .entry(overlap.event().id)
+                            .or_default()
+                            .push(slot_idx);
                     }
                     EventOverlap::End(_) => {
                         ends.entry(overlap.event().id).or_default().push(slot_idx);
@@ -287,10 +293,16 @@ mod tests {
         }
 
         for event in timetable.unique_events() {
-            let begin_slots = beginnings.get(&event.id).expect("Event should have Beginning");
+            let begin_slots = beginnings
+                .get(&event.id)
+                .expect("Event should have Beginning");
             let end_slots = ends.get(&event.id).expect("Event should have End");
 
-            assert_eq!(begin_slots.len(), 1, "Event should have exactly one Beginning");
+            assert_eq!(
+                begin_slots.len(),
+                1,
+                "Event should have exactly one Beginning"
+            );
             assert_eq!(end_slots.len(), 1, "Event should have exactly one End");
             assert_ne!(
                 begin_slots[0], end_slots[0],
@@ -312,7 +324,10 @@ mod tests {
         let mut event_to_timetables: HashMap<EventId, Vec<usize>> = HashMap::new();
         for (tt_idx, timetable) in timetables.iter().enumerate() {
             for event in timetable.unique_events() {
-                event_to_timetables.entry(event.id).or_default().push(tt_idx);
+                event_to_timetables
+                    .entry(event.id)
+                    .or_default()
+                    .push(tt_idx);
             }
         }
 
@@ -440,7 +455,11 @@ mod tests {
         };
 
         let coverage = get_slot_coverage_for_event(&timetable, events[0].id);
-        assert_eq!(coverage, Some(3), "15min event with 5min slots should cover 3 slots");
+        assert_eq!(
+            coverage,
+            Some(3),
+            "15min event with 5min slots should cover 3 slots"
+        );
     }
 
     #[test]
@@ -458,7 +477,11 @@ mod tests {
         };
 
         let coverage = get_slot_coverage_for_event(&timetable, events[0].id);
-        assert_eq!(coverage, Some(2), "30min event with 15min slots should cover 2 slots");
+        assert_eq!(
+            coverage,
+            Some(2),
+            "30min event with 15min slots should cover 2 slots"
+        );
     }
 
     #[test]
@@ -476,6 +499,10 @@ mod tests {
         };
 
         let coverage = get_slot_coverage_for_event(&timetable, events[0].id);
-        assert_eq!(coverage, Some(4), "60min event with 15min slots should cover 4 slots");
+        assert_eq!(
+            coverage,
+            Some(4),
+            "60min event with 15min slots should cover 4 slots"
+        );
     }
 }
