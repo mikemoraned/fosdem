@@ -1,10 +1,12 @@
 use std::collections::HashMap;
 
+use opentelemetry::trace::TracerProvider as _;
 use opentelemetry::{global, KeyValue};
 
-use opentelemetry_otlp::WithExportConfig;
+use opentelemetry_otlp::{WithExportConfig, WithHttpConfig};
 use opentelemetry_sdk::propagation::TraceContextPropagator;
-use opentelemetry_sdk::{runtime, trace as sdktrace, Resource};
+use opentelemetry_sdk::resource::ResourceBuilder;
+use opentelemetry_sdk::{trace as sdktrace, Resource};
 use opentelemetry_semantic_conventions as semcov;
 use shared::env::{load_public, load_secret};
 use tracing::{debug, info, span};
@@ -17,13 +19,15 @@ pub fn init_opentelemetry_from_environment() -> Result<(), Box<dyn std::error::E
     debug!("using '{}' as endpoint", tracing_exporter_http_endpoint);
 
     let headers = HashMap::from([("x-honeycomb-team".into(), honeycomb_api_key)]);
-    let resource = Resource::new([KeyValue::new(semcov::resource::SERVICE_NAME, "fosdem2024")]);
+    let resource = Resource::builder().with_service_name("fosdem2024");
     let resource =
         add_optional_resource_from_env(resource, "FLY_REGION", semcov::resource::CLOUD_REGION);
+    // kept as `deployment.environment` (rather than `deployment.environment.name`) so existing queries still work
+    #[allow(deprecated)]
     let resource = add_optional_resource_from_env(
         resource,
         "OTEL_DEPLOYMENT_ENVIRONMENT",
-        semcov::resource::DEPLOYMENT_ENVIRONMENT,
+        semcov::attribute::DEPLOYMENT_ENVIRONMENT,
     );
     let resource = add_optional_resource_from_env(
         resource,
@@ -33,20 +37,18 @@ pub fn init_opentelemetry_from_environment() -> Result<(), Box<dyn std::error::E
 
     global::set_text_map_propagator(TraceContextPropagator::new());
 
-    let tracer = opentelemetry_otlp::new_pipeline()
-        .tracing()
-        .with_exporter(
-            opentelemetry_otlp::new_exporter()
-                .http()
-                .with_endpoint(tracing_exporter_http_endpoint)
-                .with_headers(headers),
-        )
-        .with_trace_config(
-            sdktrace::config()
-                .with_resource(resource)
-                .with_sampler(sdktrace::Sampler::AlwaysOn),
-        )
-        .install_batch(runtime::Tokio)?;
+    let exporter = opentelemetry_otlp::SpanExporter::builder()
+        .with_http()
+        .with_endpoint(tracing_exporter_http_endpoint)
+        .with_headers(headers)
+        .build()?;
+    let provider = sdktrace::SdkTracerProvider::builder()
+        .with_batch_exporter(exporter)
+        .with_resource(resource.build())
+        .with_sampler(sdktrace::Sampler::AlwaysOn)
+        .build();
+    let tracer = provider.tracer("fosdem");
+    global::set_tracer_provider(provider);
 
     let telemetry_layer = tracing_opentelemetry::layer().with_tracer(tracer);
 
@@ -69,12 +71,12 @@ pub fn init_opentelemetry_from_environment() -> Result<(), Box<dyn std::error::E
 }
 
 fn add_optional_resource_from_env(
-    resource: Resource,
+    resource: ResourceBuilder,
     env_variable_name: &'static str,
     semantic_name: &'static str,
-) -> Resource {
+) -> ResourceBuilder {
     if let Ok(value) = std::env::var(env_variable_name) {
-        resource.merge(&Resource::new([KeyValue::new(semantic_name, value)]))
+        resource.with_attribute(KeyValue::new(semantic_name, value))
     } else {
         resource
     }

@@ -28,32 +28,33 @@ These are todos related to bringing things up-to-date without making any major c
       * [x] fix: event slugs/urls were guessed from the title in the 2026 style (mostly wrong); fosdem.org uses pretalx's own `slug` e.g. `https://fosdem.org/2027/schedule/event/fosdem-2027-11714-how-open-source-helped-save-uk-web-history/`, so use that
     * everything else *should* then work as-is
 * [x] update to a newer debian release if needed (Bookworm to Trixie)
-* [ ] upgrade to major versions of core libraries
+* [x] upgrade to major versions of core libraries
+  - note, `[-]` means deferred as blocked upstream: `reqwest` (on `openai_dive`) and `validator` (on `axum-valid`)
   - note, previously, did not upgrade opentelemetry crates to `0.31` as didn't seem worth it right now given the hassle
   * [x] A: small upgrades
     * [x] `nalgebra` `0.34` to `0.35`
     * [x] `tower-http` `0.6` to `0.7`
     * [x] `quick-xml` `0.41` to `0.42`
     * [x] `tiktoken-rs` `0.9` to `0.12`
-  * [ ] B: http client
-    * [ ] `reqwest` `0.12` to `0.13`
-      - deferred: `openai_dive` (latest `1.5.1`) is tied to `reqwest` `0.12` and `fetch_openai_embeddings` passes it a `reqwest::Client`, so upgrade once `openai_dive` supports `0.13`. Also note `0.13`'s `rustls` feature uses the OS trust store (no bundled `webpki-roots`), so the runner image would need `ca-certificates` if production code ever makes HTTPS calls with our `reqwest`
+  * [-] B: http client
+    * [-] `reqwest` `0.12` to `0.13`
+      - deferred: `openai_dive` (latest `1.5.1`) is tied to `reqwest` `0.12` and `fetch_openai_embeddings` passes it a `reqwest::Client`, so upgrade once `openai_dive` supports `0.13`. Also note `0.13`'s `rustls` feature uses the OS trust store (no bundled `webpki-roots`); the runner image now installs `ca-certificates` for `opentelemetry-otlp`, which already uses `0.13`
   * [x] C: pentabarf parsing
     * [x] `xmlserde` and `xmlserde_derives` `0.12` to `0.14`
   * [x] D: blog
     * [x] `gray_matter` `0.2` to `0.3`
-  * [ ] E: search validation
+  * [x] E: search validation
     * [x] `axum-valid` `0.24` to `0.25`
-    * [ ] `validator` `0.20` to `0.21`
+    * [-] `validator` `0.20` to `0.21`
       - deferred: `axum-valid` (latest `0.25`) still requires `validator` `0.20`; upgrade once `axum-valid` supports `0.21`
   * [x] F: templates
     * [x] `askama` `0.14` to `0.16`
   * [x] G: sitemap
     * [x] `sitemap-rs` `0.4` to `0.7`
-  * [ ] H: tracing (currently on `0.22`, not `0.31`)
-    * [ ] `opentelemetry` `0.22` to `0.33`
-    * [ ] `opentelemetry_sdk` `0.22` to `0.33`
-    * [ ] `opentelemetry-otlp` `0.15` to `0.33`
-    * [ ] `opentelemetry-http` `0.11` to `0.33`
-    * [ ] `opentelemetry-semantic-conventions` `0.14` to `0.33`
-    * [ ] `tracing-opentelemetry` `0.23` to `0.34`
+  * [x] H: tracing (currently on `0.22`, not `0.31`)
+    * [x] `opentelemetry` `0.22` to `0.33`
+    * [x] `opentelemetry_sdk` `0.22` to `0.33`
+    * [x] `opentelemetry-otlp` `0.15` to `0.33`
+    * [x] `opentelemetry-http` `0.11` to `0.33`
+    * [x] `opentelemetry-semantic-conventions` `0.14` to `0.33`
+    * [x] `tracing-opentelemetry` `0.23` to `0.34`

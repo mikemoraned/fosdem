@@ -6,6 +6,10 @@ COPY . .
 RUN cargo build --release
 
 FROM debian:trixie-slim AS runner
+# opentelemetry-otlp's reqwest verifies TLS against the OS trust store (no bundled roots)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /prod/target/release/fly /bin
 COPY --from=builder /prod/assets/ /assets/
 COPY --from=builder /prod/shared/data/model/ /model/
