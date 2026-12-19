@@ -17,6 +17,7 @@ mod blog;
 mod bookmark;
 mod event;
 mod index;
+mod robots;
 mod room;
 mod search;
 mod sitemap;
@@ -60,6 +61,7 @@ pub async fn router(state: AppState) -> Router {
 
     Router::new()
         .route("/", get(index::index))
+        .route("/robots.txt", get(robots::robots))
         .route("/sitemap.xml", get(sitemap::sitemap))
         .route("/rss.xml", get(blog::rss_feed))
         .route("/blog/", get(blog::blog_list))

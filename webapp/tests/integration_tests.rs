@@ -39,6 +39,24 @@ fn test_sitemap_exists() {
 }
 
 #[test]
+fn test_sitemap_contains_pages_beyond_events() {
+    let response = exists_at_path("/sitemap.xml").expect("exists");
+    let body = response.text().expect("Failed to read body");
+    let base_url = get_base_url();
+    assert!(body.contains(&format!("<loc>{}/</loc>", base_url)));
+    assert!(body.contains(&format!("<loc>{}/blog/</loc>", base_url)));
+    assert!(body.contains(&format!("<loc>{}/2027/timetable/</loc>", base_url)));
+    assert!(body.contains(&format!("<loc>{}/room/Janson/</loc>", base_url)));
+}
+
+#[test]
+fn test_robots_txt_points_to_sitemap() {
+    let response = exists_at_path("/robots.txt").expect("exists");
+    let body = response.text().expect("Failed to read body");
+    assert!(body.contains(&format!("Sitemap: {}/sitemap.xml", get_base_url())));
+}
+
+#[test]
 fn test_homepage_contains_expected_content() {
     let response = exists_at_path("/").expect("exists");
 
@@ -121,6 +139,42 @@ fn test_2025_content_in_backwards_compatible_place() {
 fn test_2025_content_in_canonical_place() {
     let response = exists_at_path(EVENT_ID_2025_CANONICAL_PATH).expect("exists");
     assert_2025_content(response);
+}
+
+#[test]
+fn test_2025_backwards_compatible_place_permanently_redirects_to_canonical_place() {
+    let client = Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(std::time::Duration::from_secs(10))
+        .build()
+        .expect("Failed to create HTTP client");
+
+    let response = client
+        .get(format!(
+            "{}{}",
+            get_base_url(),
+            EVENT_ID_2025_BACKWARDS_COMPATIBLE_PATH
+        ))
+        .send()
+        .expect("Failed to send request");
+
+    assert_eq!(response.status(), 308);
+    let location = response
+        .headers()
+        .get("location")
+        .expect("Missing Location header");
+    assert_eq!(location, EVENT_ID_2025_CANONICAL_PATH);
+}
+
+#[test]
+fn test_event_has_canonical_link() {
+    let response = exists_at_path(EVENT_ID_2025_CANONICAL_PATH).expect("exists");
+    let body = response.text().expect("Failed to read body");
+    assert!(body.contains(&format!(
+        "<link rel=\"canonical\" href=\"{}{}\">",
+        get_base_url(),
+        EVENT_ID_2025_CANONICAL_PATH
+    )));
 }
 
 fn assert_2026_content(response: Response) {

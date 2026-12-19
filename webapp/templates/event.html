@@ -1,6 +1,12 @@
 {% extends "layout.html" %}
 {%- import "components/event.html" as event -%}
 
+{% block head %}
+{% if let Some(canonical_url) = canonical_url %}
+<link rel="canonical" href="{{ canonical_url }}">
+{% endif %}
+{% endblock %}
+
 {% block content %}
     <section class="section">
         {% call event::card(event, related) %}{% endcall %}

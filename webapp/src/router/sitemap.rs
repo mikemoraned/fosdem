@@ -1,12 +1,15 @@
+use std::collections::BTreeSet;
+
 use axum::{
     extract::State,
     http::{header, StatusCode},
     response::{IntoResponse, Response},
 };
 use axum_extra::{headers, TypedHeader};
+use chrono::NaiveTime;
 use shared::queryable::Queryable;
 use sitemap_rs::jiff::{tz::TimeZone, Timestamp};
-use sitemap_rs::url::{ChangeFrequency, Url};
+use sitemap_rs::url::Url;
 use sitemap_rs::url_set::UrlSet;
 
 use super::base_url::base_url_from_host;
@@ -28,40 +31,63 @@ pub async fn sitemap(
             return (StatusCode::INTERNAL_SERVER_ERROR, "Failed to load events").into_response()
         }
     };
-    let last_modified = match Timestamp::from_second(state.current_fosdem.updated_at.timestamp()) {
-        Ok(timestamp) => timestamp.to_zoned(TimeZone::UTC),
-        Err(_) => return (StatusCode::INTERNAL_SERVER_ERROR, "Invalid updated_at").into_response(),
-    };
+    let mut page_urls = vec![
+        Url::builder(format!("{}/", base_url)).build().unwrap(),
+        Url::builder(format!("{}/blog/", base_url)).build().unwrap(),
+    ];
+    for year in &state.current_fosdem.selectable_years {
+        page_urls.push(
+            Url::builder(format!("{}/{}/timetable/", base_url, year))
+                .build()
+                .unwrap(),
+        );
+    }
+
+    let rooms: BTreeSet<&str> = events
+        .iter()
+        .filter(|event| event.year == state.current_fosdem.year)
+        .map(|event| event.room.as_str())
+        .collect();
+    for room in rooms {
+        let mut room_url = match url::Url::parse(&base_url) {
+            Ok(url) => url,
+            Err(_) => {
+                return (StatusCode::INTERNAL_SERVER_ERROR, "Invalid base url").into_response()
+            }
+        };
+        room_url
+            .path_segments_mut()
+            .unwrap()
+            .extend(["room", room, ""]);
+        page_urls.push(Url::builder(room_url.to_string()).build().unwrap());
+    }
+
     let event_urls = events.into_iter().map(|event| {
-        let mut builder = Url::builder(format!(
+        Url::builder(format!(
             "{}/{}/event/{}/",
             base_url,
             event.id.year(),
             event.id.event_in_year()
-        ));
-        builder.last_modified(last_modified.clone());
+        ))
+        .build()
+        .unwrap()
+    });
 
-        if event.year == state.current_fosdem.year {
-            builder
-                .change_frequency(ChangeFrequency::Daily)
-                .priority(1.0);
-        } else {
-            builder
-                .change_frequency(ChangeFrequency::Weekly)
-                .priority(0.5);
+    let blog_urls = state.blog_index.all_posts().iter().map(|post| {
+        let mut builder = Url::builder(format!("{}{}", base_url, post.url_path()));
+        if let Ok(timestamp) =
+            Timestamp::from_second(post.date.and_time(NaiveTime::MIN).and_utc().timestamp())
+        {
+            builder.last_modified(timestamp.to_zoned(TimeZone::UTC));
         }
         builder.build().unwrap()
     });
 
-    let blog_urls = state.blog_index.all_posts().iter().map(|post| {
-        Url::builder(format!("{}{}", base_url, post.url_path()))
-            .change_frequency(ChangeFrequency::Monthly)
-            .priority(0.6)
-            .build()
-            .unwrap()
-    });
-
-    let urls: Vec<Url> = event_urls.chain(blog_urls).collect();
+    let urls: Vec<Url> = page_urls
+        .into_iter()
+        .chain(event_urls)
+        .chain(blog_urls)
+        .collect();
 
     let url_set = match UrlSet::new(urls) {
         Ok(set) => set,

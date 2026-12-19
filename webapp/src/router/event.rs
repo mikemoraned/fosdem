@@ -1,10 +1,12 @@
 use askama::Template;
 use axum::{
     extract::{Path, State},
-    response::Html,
+    response::{Html, Redirect},
 };
+use axum_extra::{headers, TypedHeader};
 use tracing::warn;
 
+use super::base_url::base_url_from_host;
 use crate::filters;
 use crate::state::AppState;
 use serde::Deserialize;
@@ -27,18 +29,17 @@ struct EventTemplate {
     pub related: Option<Vec<SearchItem>>,
     pub current_event: Option<Event>, // TODO: remove this
     pub current_fosdem: shared::model::CurrentFosdem,
+    pub canonical_url: Option<String>,
 }
 
-#[tracing::instrument(skip(state))]
-pub async fn event_2025(
-    State(state): State<AppState>,
-    Path(event_in_year_id): Path<u32>,
-) -> axum::response::Result<Html<String>> {
-    event(State(state), Path((2025, event_in_year_id))).await
+#[tracing::instrument]
+pub async fn event_2025(Path(event_in_year_id): Path<u32>) -> Redirect {
+    Redirect::permanent(&format!("/2025/event/{}/", event_in_year_id))
 }
 
 #[tracing::instrument(skip(state))]
 pub async fn event(
+    TypedHeader(host): TypedHeader<headers::Host>,
     State(state): State<AppState>,
     Path((year, event_in_year_id)): Path<(u32, u32)>,
 ) -> axum::response::Result<Html<String>> {
@@ -59,6 +60,9 @@ pub async fn event(
             related,
             current_event,
             current_fosdem: state.current_fosdem.clone(),
+            canonical_url: base_url_from_host(&host.to_string())
+                .ok()
+                .map(|base_url| format!("{}/{}/event/{}/", base_url, year, event_in_year_id)),
         };
         let html = page.render().unwrap();
         Ok(Html(html))
