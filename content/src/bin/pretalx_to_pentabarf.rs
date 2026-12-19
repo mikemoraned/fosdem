@@ -59,7 +59,7 @@ struct Day {
 struct Talk {
     id: u32,
     guid: String,
-    code: String,
+    slug: String,
     start: String,
     duration: String,
     title: String,
@@ -140,7 +140,8 @@ fn write_event(
     year: u32,
     base_url: &Url,
 ) -> std::io::Result<()> {
-    let slug = format!("{}-{}", talk.code, slugify(&talk.title));
+    // fosdem.org uses the same slug as pretalx e.g. `fosdem-2027-11714-how-open-source-helped-save-uk-web-history`
+    let slug = &talk.slug;
     let url = format!("https://fosdem.org/{}/schedule/event/{}/", year, slug);
     w.create_element("event")
         .with_attribute(("id", talk.id.to_string().as_str()))
@@ -148,7 +149,7 @@ fn write_event(
         .write_inner_content(|w| {
             text_element(w, "start", &talk.start)?;
             text_element(w, "duration", &talk.duration)?;
-            text_element(w, "slug", &slug)?;
+            text_element(w, "slug", slug)?;
             text_element(w, "url", &url)?;
             text_element(w, "title", &talk.title)?;
             text_element(w, "track", talk.track.as_deref().unwrap_or_default())?;
@@ -205,23 +206,6 @@ fn person_id(code: &str) -> u32 {
     u32::from_str_radix(code, 36).unwrap_or(0)
 }
 
-/// Approximates how FOSDEM derives the title part of event slugs,
-/// e.g. "Let's put Cristal everywhere - How to" -> "lets_put_cristal_everywhere_-_how_to".
-/// Talks with a custom slug on fosdem.org can't be predicted from pretalx data.
-fn slugify(title: &str) -> String {
-    let ascii = deunicode::deunicode(title).to_lowercase();
-    let kept: String = ascii
-        .chars()
-        .filter(|c| c.is_ascii_alphanumeric() || matches!(c, ' ' | '_' | '-'))
-        .collect();
-    kept.split_whitespace()
-        .collect::<Vec<_>>()
-        .join("_")
-        .chars()
-        .take(80)
-        .collect()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -242,7 +226,7 @@ mod tests {
               "janson": [{
                 "id": 13562,
                 "guid": "01bf9f29-fc02-5acc-ba5b-6a82405f8e46",
-                "code": "ECYXKH",
+                "slug": "fosdem-2027-13562-welcome-to-fosdem-2027",
                 "start": "09:30",
                 "duration": "00:20",
                 "title": "Welcome to FOSDEM 2027 & <friends>",
@@ -270,8 +254,8 @@ mod tests {
       <event id="13562" guid="01bf9f29-fc02-5acc-ba5b-6a82405f8e46">
         <start>09:30</start>
         <duration>00:20</duration>
-        <slug>ECYXKH-welcome_to_fosdem_2027_friends</slug>
-        <url>https://fosdem.org/2027/schedule/event/ECYXKH-welcome_to_fosdem_2027_friends/</url>
+        <slug>fosdem-2027-13562-welcome-to-fosdem-2027</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13562-welcome-to-fosdem-2027/</url>
         <title>Welcome to FOSDEM 2027 &amp; &lt;friends&gt;</title>
         <track>Main Track</track>
         <abstract></abstract>
@@ -303,24 +287,5 @@ mod tests {
     fn test_person_id_is_base36() {
         assert_eq!(person_id("10"), 36);
         assert_eq!(person_id("ZZZZZZ"), 36u32.pow(6) - 1);
-    }
-
-    #[test]
-    fn test_slugify_matches_fosdem_style() {
-        assert_eq!(slugify("Welcome to FOSDEM 2026"), "welcome_to_fosdem_2026");
-        assert_eq!(
-            slugify("CryptPad updates: latest in private real-time collaboration"),
-            "cryptpad_updates_latest_in_private_real-time_collaboration"
-        );
-        assert_eq!(
-            slugify(
-                "Let's put Cristal everywhere - How to embed wikis in heterogeneous web platforms"
-            ),
-            "lets_put_cristal_everywhere_-_how_to_embed_wikis_in_heterogeneous_web_platforms"
-        );
-        assert_eq!(
-            slugify("Cloudillo — Beyond Self-Hosting: Building a New Generation of Collaborative Applications"),
-            "cloudillo_--_beyond_self-hosting_building_a_new_generation_of_collaborative_appl"
-        );
     }
 }
