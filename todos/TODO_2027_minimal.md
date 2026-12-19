@@ -38,8 +38,8 @@ These are todos related to bringing things up-to-date without making any major c
   * [ ] B: http client
     * [ ] `reqwest` `0.12` to `0.13`
       - deferred: `openai_dive` (latest `1.5.1`) is tied to `reqwest` `0.12` and `fetch_openai_embeddings` passes it a `reqwest::Client`, so upgrade once `openai_dive` supports `0.13`. Also note `0.13`'s `rustls` feature uses the OS trust store (no bundled `webpki-roots`), so the runner image would need `ca-certificates` if production code ever makes HTTPS calls with our `reqwest`
-  * [ ] C: pentabarf parsing
-    * [ ] `xmlserde` and `xmlserde_derives` `0.12` to `0.14`
+  * [x] C: pentabarf parsing
+    * [x] `xmlserde` and `xmlserde_derives` `0.12` to `0.14`
   * [ ] D: blog
     * [ ] `gray_matter` `0.2` to `0.3`
   * [ ] E: search validation

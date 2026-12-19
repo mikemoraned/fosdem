@@ -761,7 +761,7 @@
     ],
     "links": [
       {
-        "url": "https://docs.google.com/presentation/d/1FjZyv4Oj-j5e04xcNYhKRUdoQ1_PngHh/edit?usp=sharing&amp;ouid=117497441414590457295&amp;rtpof=true&amp;sd=true",
+        "url": "https://docs.google.com/presentation/d/1FjZyv4Oj-j5e04xcNYhKRUdoQ1_PngHh/edit?usp=sharing&ouid=117497441414590457295&rtpof=true&sd=true",
         "name": "Presentation"
       },
       {
@@ -2847,7 +2847,7 @@
     ],
     "links": [
       {
-        "url": "https://docs.google.com/presentation/d/1BLzeL27DAwlnu-QOp2ScLYv0tUn-vPFg/edit?usp=sharing&amp;ouid=106369388924119701704&amp;rtpof=true&amp;sd=true",
+        "url": "https://docs.google.com/presentation/d/1BLzeL27DAwlnu-QOp2ScLYv0tUn-vPFg/edit?usp=sharing&ouid=106369388924119701704&rtpof=true&sd=true",
         "name": "Slides"
       },
       {
@@ -4418,7 +4418,7 @@
         "name": "Download from F-Droid"
       },
       {
-        "url": "https://play.google.com/store/apps/details?id=de.grobox.liberario&amp;utm_source=FOSDEM",
+        "url": "https://play.google.com/store/apps/details?id=de.grobox.liberario&utm_source=FOSDEM",
         "name": "Download from Google Play"
       },
       {
@@ -5058,7 +5058,7 @@
     ],
     "links": [
       {
-        "url": "https://docs.google.com/presentation/d/e/2PACX-1vTRYeEK-f4TGD0KyNjxCjpGuVyJBH3MS9zopHWHSgXYzPzKBnCbYYe11H-yTxvqVnrVlewgW9Ad3dxt/pub?start=false&amp;loop=false&amp;delayms=15000",
+        "url": "https://docs.google.com/presentation/d/e/2PACX-1vTRYeEK-f4TGD0KyNjxCjpGuVyJBH3MS9zopHWHSgXYzPzKBnCbYYe11H-yTxvqVnrVlewgW9Ad3dxt/pub?start=false&loop=false&delayms=15000",
         "name": "Slide deck used for the talk"
       },
       {
@@ -5331,7 +5331,7 @@
     ],
     "links": [
       {
-        "url": "https://docs.google.com/presentation/d/e/2PACX-1vRfAmRuT-McKa30-6tm1hJiPzzm2lqwnhAcB8tXjjjRp48duyph9aRfOe6PyZboXFxfQVzLYHJV-grh/pub?start=false&amp;loop=false&amp;delayms=3000",
+        "url": "https://docs.google.com/presentation/d/e/2PACX-1vRfAmRuT-McKa30-6tm1hJiPzzm2lqwnhAcB8tXjjjRp48duyph9aRfOe6PyZboXFxfQVzLYHJV-grh/pub?start=false&loop=false&delayms=3000",
         "name": "Slides for the talk"
       },
       {
@@ -7106,7 +7106,7 @@
         "name": "Blog post on AV1/SVC (pt.2)"
       },
       {
-        "url": "https://janus.conf.meetecho.com/demos/echotest.html?vcodec=av1&amp;svc=L3T3",
+        "url": "https://janus.conf.meetecho.com/demos/echotest.html?vcodec=av1&svc=L3T3",
         "name": "Demo page to test AV1/SVC"
       },
       {
@@ -16239,7 +16239,7 @@
     ],
     "links": [
       {
-        "url": "https://docs.google.com/presentation/d/e/2PACX-1vRFILwFfUrcWmF4syqEbOomsjt3WEtkPGwkC33A62-BqA9RLIVHclCKI5E3V3JuODZIV5Om-6tJUn1k/pub?start=false&amp;loop=false&amp;delayms=3000",
+        "url": "https://docs.google.com/presentation/d/e/2PACX-1vRFILwFfUrcWmF4syqEbOomsjt3WEtkPGwkC33A62-BqA9RLIVHclCKI5E3V3JuODZIV5Om-6tJUn1k/pub?start=false&loop=false&delayms=3000",
         "name": "Slides"
       },
       {
@@ -17241,7 +17241,7 @@
     ],
     "links": [
       {
-        "url": "https://www.youtube.com/watch?v=i9V4oCa5f9I&amp;t=125s",
+        "url": "https://www.youtube.com/watch?v=i9V4oCa5f9I&t=125s",
         "name": "This is not my video, but in general I will explain Kubernetes Operators similar to this explanation"
       },
       {
@@ -18556,7 +18556,7 @@
         "name": "Website"
       },
       {
-        "url": "https://github.com/dataesr/?q=bso&amp;type=all&amp;language=&amp;sort=",
+        "url": "https://github.com/dataesr/?q=bso&type=all&language=&sort=",
         "name": "Code"
       },
       {
@@ -20653,7 +20653,7 @@
         "name": "KPT"
       },
       {
-        "url": "https://docs.google.com/presentation/d/1d9agQiAqN1c8IF8BHRFWa-rbbOsI6KlZ/edit?usp=sharing&amp;ouid=108252211404563013994&amp;rtpof=true&amp;sd=true",
+        "url": "https://docs.google.com/presentation/d/1d9agQiAqN1c8IF8BHRFWa-rbbOsI6KlZ/edit?usp=sharing&ouid=108252211404563013994&rtpof=true&sd=true",
         "name": "Slides"
       },
       {
@@ -25731,7 +25731,7 @@
         "name": "Hedera Code"
       },
       {
-        "url": "https://www.youtube.com/watch?v=QdVZ6ffVjaA&amp;t=1s&amp;pp=ygUSb25lcyAyMDIxIGFsdmFyaXVt",
+        "url": "https://www.youtube.com/watch?v=QdVZ6ffVjaA&t=1s&pp=ygUSb25lcyAyMDIxIGFsdmFyaXVt",
         "name": "LF ONE Summit 2021 Demo Video"
       },
       {
@@ -31772,7 +31772,7 @@
     ],
     "links": [
       {
-        "url": "https://docs.google.com/presentation/d/e/2PACX-1vS_6HJ6Nh43jcW57o1CIPSE_vnnTNMK8XtAmqKzXM8lsQvhHRF3kdgr_WizdBiJiscgtcL4m0nVe0AI/pub?start=false&amp;loop=false&amp;delayms=3000#slide=id.g29ead158833_0_5",
+        "url": "https://docs.google.com/presentation/d/e/2PACX-1vS_6HJ6Nh43jcW57o1CIPSE_vnnTNMK8XtAmqKzXM8lsQvhHRF3kdgr_WizdBiJiscgtcL4m0nVe0AI/pub?start=false&loop=false&delayms=3000#slide=id.g29ead158833_0_5",
         "name": "Talk slides"
       },
       {
@@ -33292,7 +33292,7 @@
         "name": "Last year's talk"
       },
       {
-        "url": "https://www.youtube.com/watch?v=_KXT2-JXN-w&amp;list=UULFSqGcnbJAnRNRFaJY4HlL-w&amp;index=3",
+        "url": "https://www.youtube.com/watch?v=_KXT2-JXN-w&list=UULFSqGcnbJAnRNRFaJY4HlL-w&index=3",
         "name": "Demo video of engineering units"
       },
       {
@@ -35616,7 +35616,7 @@
     ],
     "links": [
       {
-        "url": "https://docs.google.com/presentation/d/1GqQK3Ukqaew3iWtJikaRtkkLrBjHenU9nYKLuTsQeiQ/edit?usp=sharing&amp;resourcekey=0-XPt4vtpdeo2xfuYOjmpotw",
+        "url": "https://docs.google.com/presentation/d/1GqQK3Ukqaew3iWtJikaRtkkLrBjHenU9nYKLuTsQeiQ/edit?usp=sharing&resourcekey=0-XPt4vtpdeo2xfuYOjmpotw",
         "name": "Slides Chromium'23"
       },
       {
@@ -37508,7 +37508,7 @@
         "name": "Rill Data"
       },
       {
-        "url": "https://docs.google.com/presentation/d/1FtftHhlt_lYYV1SjhH1qOZsuvk7xqsyL/edit?usp=sharing&amp;ouid=110718156098738437366&amp;rtpof=true&amp;sd=true",
+        "url": "https://docs.google.com/presentation/d/1FtftHhlt_lYYV1SjhH1qOZsuvk7xqsyL/edit?usp=sharing&ouid=110718156098738437366&rtpof=true&sd=true",
         "name": "Slides"
       },
       {
@@ -45242,7 +45242,7 @@
         "name": "Multimedia content delivery"
       },
       {
-        "url": "https://github.com/5G-MAG/Getting-Started/wiki/MBMS-&amp;-LTE-based-5G-Broadcast",
+        "url": "https://github.com/5G-MAG/Getting-Started/wiki/MBMS-&-LTE-based-5G-Broadcast",
         "name": "MBMS & LTE-based 5G Broadcast"
       },
       {
@@ -59056,11 +59056,11 @@
     ],
     "links": [
       {
-        "url": "https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests?scope=all&amp;state=merged&amp;label_name[]=v3d",
+        "url": "https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests?scope=all&state=merged&label_name[]=v3d",
         "name": "Recent work on V3D OpenGL/OpenGL-ES user space driver for Raspberry Pi 4/5"
       },
       {
-        "url": "https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests?scope=all&amp;state=merged&amp;label_name[]=v3dv",
+        "url": "https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests?scope=all&state=merged&label_name[]=v3dv",
         "name": "Recent work on V3DV Vulkan user space driver for Raspberry Pi 4/5"
       },
       {
@@ -61355,15 +61355,15 @@
     ],
     "links": [
       {
-        "url": "https://github.com/search?q=is%3Amerged+author%3ATimePrinciple+org%3Arust-vmm&amp;type=pullrequests",
+        "url": "https://github.com/search?q=is%3Amerged+author%3ATimePrinciple+org%3Arust-vmm&type=pullrequests",
         "name": "Works Done in RustVMM"
       },
       {
-        "url": "https://github.com/search?q=is%3Amerged+author%3ATimePrinciple+org%3Acloud-hypervisor&amp;type=pullrequests",
+        "url": "https://github.com/search?q=is%3Amerged+author%3ATimePrinciple+org%3Acloud-hypervisor&type=pullrequests",
         "name": "Works Done in Cloud-Hypervisor"
       },
       {
-        "url": "https://github.com/search?q=author%3ATimePrinciple+org%3Akata-containers+is%3Aopen&amp;type=pullrequests",
+        "url": "https://github.com/search?q=author%3ATimePrinciple+org%3Akata-containers+is%3Aopen&type=pullrequests",
         "name": "Works Done in Kata-Containers"
       },
       {
@@ -66254,7 +66254,7 @@
         "name": "Discord: Patchouli"
       },
       {
-        "url": "https://www.youtube.com/watch?v=igVscvWAR1s&amp;ab_channel=Yukidama",
+        "url": "https://www.youtube.com/watch?v=igVscvWAR1s&ab_channel=Yukidama",
         "name": "Video: Build your own EMR Tablet from scratch"
       },
       {
@@ -66986,7 +66986,7 @@
     ],
     "links": [
       {
-        "url": "https://docs.google.com/presentation/d/e/2PACX-1vQUUgMIhsGKuFq5T3xj12Tio_FdRF5Y1XmnHSTPDcGorKYBtvKS-fLDjywDsyUEL_Ou2CCRIGWiaBOy/pub?start=false&amp;loop=false&amp;delayms=60000",
+        "url": "https://docs.google.com/presentation/d/e/2PACX-1vQUUgMIhsGKuFq5T3xj12Tio_FdRF5Y1XmnHSTPDcGorKYBtvKS-fLDjywDsyUEL_Ou2CCRIGWiaBOy/pub?start=false&loop=false&delayms=60000",
         "name": "Slides"
       },
       {
@@ -67665,7 +67665,7 @@
         "name": "Semantic Climate Glossary (475 pages) created automatically and enhanced by manual multilingual terms"
       },
       {
-        "url": "https://www.youtube.com/watch?v=o50Jd1w6xKw&amp;t=16843s",
+        "url": "https://www.youtube.com/watch?v=o50Jd1w6xKw&t=16843s",
         "name": "Presentation of semanticClimate at OKFN's \"The Tech we Want\" by Shweata N Hegde (ca 6 mins)"
       },
       {
@@ -71323,7 +71323,7 @@
         "name": "Official RF Swift website and documentation"
       },
       {
-        "url": "https://www.youtube.com/watch?v=oOUrT6G0ECg&amp;feature=youtu.be",
+        "url": "https://www.youtube.com/watch?v=oOUrT6G0ECg&feature=youtu.be",
         "name": "The impossible being possible with RF Swift by running a GPRS station on Windows"
       },
       {
@@ -72036,7 +72036,7 @@
     ],
     "links": [
       {
-        "url": "https://docs.google.com/presentation/d/e/2PACX-1vQgFzPR4k4aCXXpMM0_NIh9Gmk6wpBSeMUWV2GFvW4RBP6vLjdyryvoxO4NAUO_d_XoO0ByuxX4boEM/pub?start=true&amp;loop=false&amp;delayms=3000",
+        "url": "https://docs.google.com/presentation/d/e/2PACX-1vQgFzPR4k4aCXXpMM0_NIh9Gmk6wpBSeMUWV2GFvW4RBP6vLjdyryvoxO4NAUO_d_XoO0ByuxX4boEM/pub?start=true&loop=false&delayms=3000",
         "name": "Programming ROS2 with Rust"
       },
       {
@@ -85273,7 +85273,7 @@
         "name": "Source repo"
       },
       {
-        "url": "https://lirias.kuleuven.be/4111625&amp;lang=en",
+        "url": "https://lirias.kuleuven.be/4111625&lang=en",
         "name": "Publication (open-access)"
       },
       {
@@ -88396,7 +88396,7 @@
         "name": "Ddrescue"
       },
       {
-        "url": "https://youtu.be/QjULbx7oUVg?feature=shared&amp;t=2103",
+        "url": "https://youtu.be/QjULbx7oUVg?feature=shared&t=2103",
         "name": "Wireshark Usage (USB on Embedded Linux Systems Deep Dive - Debugging USB)"
       },
       {
@@ -106885,7 +106885,7 @@
         "name": "The GitHub profile of the museums"
       },
       {
-        "url": "https://www.youtube.com/watch?v=ZdURznvZKzA&amp;list=PLXzAk4_GW8FYXG9AvGnvXckTGEEotcbei",
+        "url": "https://www.youtube.com/watch?v=ZdURznvZKzA&list=PLXzAk4_GW8FYXG9AvGnvXckTGEEotcbei",
         "name": "The vlog of the events is summarized in this youtube playlist (in Italian)"
       },
       {
@@ -107059,7 +107059,7 @@
         "name": "Homebrew Hub"
       },
       {
-        "url": "https://www.pouet.net/prodlist.php?platform%5B%5D=Gameboy&amp;platform%5B%5D=Gameboy+Color",
+        "url": "https://www.pouet.net/prodlist.php?platform%5B%5D=Gameboy&platform%5B%5D=Gameboy+Color",
         "name": "Game Boy demoscene"
       },
       {
@@ -110019,7 +110019,7 @@
     ],
     "links": [
       {
-        "url": "https://www.youtube.com/watch?v=uDY_EsE47sA&amp;t=389s",
+        "url": "https://www.youtube.com/watch?v=uDY_EsE47sA&t=389s",
         "name": "Past Recording"
       },
       {
@@ -120657,7 +120657,7 @@
     ],
     "links": [
       {
-        "url": "https://docs.google.com/presentation/d/1Ag15BcxQ4ztKgyUwKsqIycQTtPc5nQRI/edit?usp=sharing&amp;ouid=113761000134872093168&amp;rtpof=true&amp;sd=true",
+        "url": "https://docs.google.com/presentation/d/1Ag15BcxQ4ztKgyUwKsqIycQTtPc5nQRI/edit?usp=sharing&ouid=113761000134872093168&rtpof=true&sd=true",
         "name": "Presentation"
       },
       {
@@ -123964,7 +123964,7 @@
         "name": "CEEMS GitHub Repository"
       },
       {
-        "url": "https://ceems-demo.myaddr.tools/d/adrenju36n2tcb/cluster-status?orgId=1&amp;from=now-1h&amp;to=now&amp;timezone=browser&amp;var-job=slurm&amp;var-provider=rte&amp;var-country_code=FR&amp;refresh=15m",
+        "url": "https://ceems-demo.myaddr.tools/d/adrenju36n2tcb/cluster-status?orgId=1&from=now-1h&to=now&timezone=browser&var-job=slurm&var-provider=rte&var-country_code=FR&refresh=15m",
         "name": "CEEMS Demo"
       },
       {
@@ -153489,7 +153489,7 @@
     ],
     "links": [
       {
-        "url": "https://www.youtube.com/watch?v=AUrPdOZNsX8&amp;t=1100",
+        "url": "https://www.youtube.com/watch?v=AUrPdOZNsX8&t=1100",
         "name": "Recording"
       },
       {
@@ -176730,7 +176730,7 @@
     ],
     "links": [
       {
-        "url": "https://youtube.com/playlist?list=PLafNlGaxdt67plIZkh-u7b7pbPUNk8cYM&amp;si=t6rgFMbRlf73v2CI",
+        "url": "https://youtube.com/playlist?list=PLafNlGaxdt67plIZkh-u7b7pbPUNk8cYM&si=t6rgFMbRlf73v2CI",
         "name": "We document most of our journey with at least 4 hours of recorded videos per week."
       },
       {
