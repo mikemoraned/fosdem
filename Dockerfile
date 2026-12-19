@@ -1,11 +1,11 @@
-FROM rust:1.100.1-bookworm AS builder
+FROM rust:1.100.1-trixie AS builder
 
 WORKDIR /prod
 
 COPY . .
 RUN cargo build --release
 
-FROM debian:bookworm-slim AS runner
+FROM debian:trixie-slim AS runner
 COPY --from=builder /prod/target/release/fly /bin
 COPY --from=builder /prod/assets/ /assets/
 COPY --from=builder /prod/shared/data/model/ /model/

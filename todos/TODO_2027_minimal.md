@@ -18,7 +18,7 @@ These are todos related to bringing things up-to-date without making any major c
     * [x] fix any compiler warnings
     * [x] apply `cargo clippy` lints
     * [x] extract a shared `base_url_from_host` used by both `webapp/src/router/blog.rs` and `webapp/src/router/sitemap.rs`, based on the `sitemap.rs` version (with host allowlist)
-* [ ] update data for 2027
+* [x] update data for 2027
   * this is a little more complicated this year as the data isn't available in the normal pentabarf format (yet); see https://git.fosdem.org/FOSDEM/website/issues/34. so, we're gonna put in place a workaround:
     * [x] add a small self-contained cli which can read `https://pretalx.fosdem.org/fosdem-{year}/p/schedule.json`, where year = 2027, and convert it to pentabarf format
     * [x] run `just bring_up_to_date` to ensure everything works as-is, before we change what is called
@@ -27,6 +27,6 @@ These are todos related to bringing things up-to-date without making any major c
     * [x] update `current_year` to `2027` and `years` to include `2027` so that `import_schedules` can be run as-is
       * [x] fix: event slugs/urls were guessed from the title in the 2026 style (mostly wrong); fosdem.org uses pretalx's own `slug` e.g. `https://fosdem.org/2027/schedule/event/fosdem-2027-11714-how-open-source-helped-save-uk-web-history/`, so use that
     * everything else *should* then work as-is
-* [ ] update to a newer debian release if needed
+* [x] update to a newer debian release if needed (Bookworm to Trixie)
 * [ ] upgrade to major versions of core libraries
   - note, previously, did not upgrade opentelemetry crates to `0.31` as didn't seem worth it right now given the hassle
