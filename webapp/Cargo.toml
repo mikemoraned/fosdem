@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-axum-valid = "0.24"
+axum-valid = "0.25"
 validator = { version = "0.20", features = ["derive"] }
 askama = "0.14"
 unicode-segmentation = "1.14"

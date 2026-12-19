@@ -43,7 +43,9 @@ These are todos related to bringing things up-to-date without making any major c
   * [x] D: blog
     * [x] `gray_matter` `0.2` to `0.3`
   * [ ] E: search validation
-    * [ ] `axum-valid` `0.24` to `0.25` and `validator` `0.20` to `0.21` (must move together)
+    * [x] `axum-valid` `0.24` to `0.25`
+    * [ ] `validator` `0.20` to `0.21`
+      - deferred: `axum-valid` (latest `0.25`) still requires `validator` `0.20`; upgrade once `axum-valid` supports `0.21`
   * [ ] F: templates
     * [ ] `askama` `0.14` to `0.16`
   * [ ] G: sitemap
