@@ -27982,9 +27982,6 @@ We will show how we tore it apart, how we dumped the ROMs, how we leveraged some
           <person id="1890">giomba</person>
           <person id="2021">giuliof</person>
         </persons>
-        <attachments>
-          <attachment type="slides" href="https://fosdem.org/2024/events/attachments/fosdem-2024-2008-a-journey-documenting-the-sanco-8003-computer/slides/22910/A_journey_documenting_the_Sanco_8003_computer_MnwIxe5.pdf">Presentation</attachment>
-        </attachments>
         <links>
           <link href="https://github.com/GLGPrograms/ceda-home">GitHub home repository</link>
           <link href="https://github.com/GLGPrograms/ceda-cemu">Emulator</link>

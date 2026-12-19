@@ -4742,8 +4742,9 @@ it a try themselves.&lt;/p&gt;</biography>
     <person id="6056">
       <name>Guillaume Tucker</name>
       <slug>guillaume_tucker</slug>
-      <biography>&lt;p&gt;After many years of open-source development at Collabora in system programming and a longstanding involvement with the &lt;a href="https://kernelci.org"&gt;KernelCI&lt;/a&gt; project in particular, I'm now in freelance and moving into the Energy sector.  My favourite projects right now are &lt;a href="https://lf-energy.atlassian.net/wiki/spaces/SEAP/overview"&gt;SEAPATH&lt;/a&gt; for electrical substations and &lt;a href="https://renelick-gtucker-7b1c5d7d50ce51f57b4ff6327302e38a0a8f8c72d652a5.gitlab.io/"&gt;Renelick&lt;/a&gt;, a general-purpose automation framework forked from the KernelCI stack.&lt;/p&gt;
-&lt;p&gt;Find out more on gtucker.io&lt;/p&gt;</biography>
+      <biography>&lt;p&gt;After many years of open-source development at Collabora in system programming and a longstanding involvement with the &lt;a href="https://kernelci.org"&gt;KernelCI&lt;/a&gt; project in particular, I am now freelance and moving into the Energy sector.&lt;/p&gt;
+&lt;p&gt;My two current R&amp;amp;D projects are the &lt;a href="https://open-substation.codeberg.page/"&gt;Open Substation&lt;/a&gt; Devkit to run a &lt;a href="https://lf-energy.atlassian.net/wiki/spaces/SEAP/overview"&gt;SEAPATH&lt;/a&gt; stack on a laptop and &lt;a href="https://renelick.org"&gt;Renelick&lt;/a&gt;, a general-purpose task automation framework forked from the KernelCI API.&lt;/p&gt;
+&lt;p&gt;Find out more on &lt;a href="https://gtucker.io"&gt;gtucker.io&lt;/a&gt;&lt;/p&gt;</biography>
       <extended_biography></extended_biography>
     </person>
     <person id="6057">
@@ -13073,8 +13074,8 @@ Dealing with significant amount of daily change files or oversized historical da
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;And we look at examples of using this fast flow for doing things like pulling from OpenStreetMap, manipulating geoJSON, analyzing with DuckDB,  leveraging PostGIS and using LLMs judiciously.&lt;/p&gt;
-&lt;p&gt;https://github.com/bduggan/raku-samaki&lt;/p&gt;
-&lt;p&gt;https://raku.land/zef:bduggan/App::samaki&lt;/p&gt;</abstract>
+&lt;p&gt;&lt;a href="https://github.com/bduggan/raku-samaki"&gt;https://github.com/bduggan/raku-samaki&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://raku.land/zef:bduggan/App::samaki"&gt;https://raku.land/zef:bduggan/App::samaki&lt;/a&gt;&lt;/p&gt;</abstract>
         <description></description>
         <feedback_url>https://pretalx.fosdem.org/fosdem-2026/talk/EXZ8EJ/feedback/</feedback_url>
         <persons>
@@ -34814,6 +34815,7 @@ The talk concludes with a short, practical reflection on how developers can cont
           <attachment type="slides" href="https://fosdem.org/2026/events/attachments/F7YHNN-from_prototype_to_production_crowdfunding_and_shipping_the_modos_paper_dev_kit/slides/267577/fosdem-20_7yvbid7.pdf">Slides: Presentation [PDF]</attachment>
         </attachments>
         <links>
+          <link href="https://www.crowdsupply.com/modos-tech/modos-flow">Crowdsupply: Modos Flow</link>
           <link href="https://www.crowdsupply.com/modos-tech/modos-paper-monitor">Crowdsupply: Modos Paper Monitor</link>
           <link href="https://www.modos.tech/">Modos Tech</link>
           <link href="https://discord.gg/6ktE6VxSyh">Community Chat</link>

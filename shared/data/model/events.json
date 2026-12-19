@@ -46780,9 +46780,7 @@
     "slug": "fosdem-2024-2008-a-journey-documenting-the-sanco-8003-computer",
     "url": "https://fosdem.org/2024/schedule/event/fosdem-2024-2008-a-journey-documenting-the-sanco-8003-computer/",
     "abstract": "<p>A lot of retrocomputers have been documented by inspecting their boards, disassembling their ROMs, reverse engineering their internals, and documentation is widely available online.\nBut the Sanco 8003 is a French/Japanese computer for which we found no documentation at all, as of 2023: nothing about the hardware, nothing about the software, just a few hints that it has a Z80 and can run the famous CP/M operating system.\nThere are some amateurs here and there, but we virtually found no \"hard scene\" for this computer.</p>\n<p>In this talk, we are going to describe our journey in documenting this computer.\nWe will show how we tore it apart, how we dumped the ROMs, how we leveraged some self-built custom hardware tools, how we followed the traces on the circuit board, how we understood the 74xx logic gates, how we disassembled the ROM and patched it to run our custom bootloader, how we experimented with sideloaded assembly to confirm (or deny) the expectations we thought of by looking at the reconstructed schematics, and, eventually, how we wrote our own emulator.</p>\n<p>Everything we do is freely accessible and publicly available as a git repository, so you can contribute too! There is a lot of work that still needs to be done, so any contribution is welcome!</p>",
-    "slides": [
-      "https://fosdem.org/2024/events/attachments/fosdem-2024-2008-a-journey-documenting-the-sanco-8003-computer/slides/22910/A_journey_documenting_the_Sanco_8003_computer_MnwIxe5.pdf"
-    ],
+    "slides": [],
     "presenters": [
       {
         "id": {
@@ -121662,7 +121660,7 @@
     "title": "Keeping Spatial Scripting Sane",
     "slug": "EXZ8EJ-keeping_spatial_scripting_sane",
     "url": "https://fosdem.org/2026/schedule/event/EXZ8EJ-keeping_spatial_scripting_sane/",
-    "abstract": "<p>Writing scripts that involve spatial data often gets messy fast, because of the number of formats, plethora of tools, and volume of data.</p>\n<p>Jupyter and similar notebook environments help with some of these problems, but can tend to favor one language at a time, and require a GUI or other environment for execution rather than a single \"script\".   </p>\n<p>In this talk we introduce a new experimental console-based tool -- samaki -- which provides</p>\n<ul>\n<li>\n<p>a simple text format for combining source code and tools from multiple languages</p>\n</li>\n<li>\n<p>a flow for iteratively generating files in many data formats that are interdependent</p>\n</li>\n<li>\n<p>a mechanism for adding bespoke visualization and other tooling during the coding lifecycle</p>\n</li>\n</ul>\n<p>And we look at examples of using this fast flow for doing things like pulling from OpenStreetMap, manipulating geoJSON, analyzing with DuckDB,  leveraging PostGIS and using LLMs judiciously.</p>\n<p>https://github.com/bduggan/raku-samaki</p>\n<p>https://raku.land/zef:bduggan/App::samaki</p>",
+    "abstract": "<p>Writing scripts that involve spatial data often gets messy fast, because of the number of formats, plethora of tools, and volume of data.</p>\n<p>Jupyter and similar notebook environments help with some of these problems, but can tend to favor one language at a time, and require a GUI or other environment for execution rather than a single \"script\".   </p>\n<p>In this talk we introduce a new experimental console-based tool -- samaki -- which provides</p>\n<ul>\n<li>\n<p>a simple text format for combining source code and tools from multiple languages</p>\n</li>\n<li>\n<p>a flow for iteratively generating files in many data formats that are interdependent</p>\n</li>\n<li>\n<p>a mechanism for adding bespoke visualization and other tooling during the coding lifecycle</p>\n</li>\n</ul>\n<p>And we look at examples of using this fast flow for doing things like pulling from OpenStreetMap, manipulating geoJSON, analyzing with DuckDB,  leveraging PostGIS and using LLMs judiciously.</p>\n<p><a href=\"https://github.com/bduggan/raku-samaki\">https://github.com/bduggan/raku-samaki</a></p>\n<p><a href=\"https://raku.land/zef:bduggan/App::samaki\">https://raku.land/zef:bduggan/App::samaki</a></p>",
     "slides": [
       "https://fosdem.org/2026/events/attachments/EXZ8EJ-keeping_spatial_scripting_sane/slides/266853/geo-sane_btak5qp.pdf"
     ],
@@ -157710,6 +157708,10 @@
       }
     ],
     "links": [
+      {
+        "url": "https://www.crowdsupply.com/modos-tech/modos-flow",
+        "name": "Crowdsupply: Modos Flow"
+      },
       {
         "url": "https://www.crowdsupply.com/modos-tech/modos-paper-monitor",
         "name": "Crowdsupply: Modos Paper Monitor"
