@@ -1,10 +1,10 @@
 model_dir := "./shared/data/model"
-years := "2024 2025 2026"
-current_year := "2026"
 pentabarf_years := "2024 2025 2026"
 # years with no pentabarf schedule on fosdem.org yet, so are converted from pretalx instead
 # (see https://git.fosdem.org/FOSDEM/website/issues/34)
 pretalx_years := "2027"
+years := pentabarf_years + " " + pretalx_years
+current_year := "2027"
 pentabarf_dir := "./content/schedule"
 assets_dir := "./assets"
 blog_content_dir := "./blog/content/posts"

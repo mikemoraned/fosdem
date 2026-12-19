@@ -24,7 +24,7 @@ These are todos related to bringing things up-to-date without making any major c
     * [x] run `just bring_up_to_date` to ensure everything works as-is, before we change what is called
       * [x] fix: `import_events` panics when an event has no `<attachments>` element (2024 schedule now omits it for an event whose slides were removed); `persons`, `attachments` and `links` now default to empty when missing
     * [x] call this cli from `fetch_schedules` so that it acts as if it was natively written in pentabarf
-    * [ ] update `current_year` to `2027` and `years` to include `2027` so that `import_schedules` can be run as-is
+    * [x] update `current_year` to `2027` and `years` to include `2027` so that `import_schedules` can be run as-is
     * everything else *should* then work as-is
 * [ ] update to a newer debian release if needed
 * [ ] upgrade to major versions of core libraries
