@@ -7,7 +7,7 @@ edition = "2021"
 axum-valid = "0.24"
 validator = { version = "0.20", features = ["derive"] }
 askama = "0.14"
-unicode-segmentation = "1.12"
+unicode-segmentation = "1.14"
 reqwest = { workspace = true }
 axum = { workspace = true }
 tokio = { workspace = true }
@@ -25,8 +25,8 @@ content = { path = "../content" }
 planning = { path = "../planning" }
 blog = { path = "../blog" }
 sitemap-rs = "0.4.0"
-rss = "2.0"
-axum-extra = "0.12.3"
+rss = "2.1"
+axum-extra = "0.12.6"
 
 [dev-dependencies]
 test_shared = { path = "../test_shared" }
