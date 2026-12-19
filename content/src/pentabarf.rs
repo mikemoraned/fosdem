@@ -53,7 +53,8 @@ pub struct Event {
 
 #[derive(XmlDeserialize, Default, Debug)]
 pub struct Text {
-    #[xmlserde(ty = "text")]
+    // empty elements e.g. `<abstract></abstract>` have no text
+    #[xmlserde(ty = "text", default = "String::new")]
     pub value: String,
 }
 

@@ -2,10 +2,10 @@
 
 These are todos related to bringing things up-to-date without making any major changes in architecture or how it functions.
 
-* [ ] bring up to date with latest rust / libraries
+* [x] bring up to date with latest rust / libraries
   * [x] upgrade to latest Rust stable release (`1.92` to `1.100.1`)
-  * [ ] update dependencies:
-    * [ ] for each of these, running following to confirm still working:
+  * [x] update dependencies:
+    * [x] for each of these, running following to confirm still working:
       ```
       cargo clean
       cargo build
@@ -20,7 +20,7 @@ These are todos related to bringing things up-to-date without making any major c
     * [x] extract a shared `base_url_from_host` used by both `webapp/src/router/blog.rs` and `webapp/src/router/sitemap.rs`, based on the `sitemap.rs` version (with host allowlist)
 * [ ] update data for 2027
   * this is a little more complicated this year as the data isn't available in the normal pentabarf format (yet); see https://git.fosdem.org/FOSDEM/website/issues/34. so, we're gonna put in place a workaround:
-    * [ ] add a small self-contained cli which can read `https://pretalx.fosdem.org/fosdem-{year}/p/schedule.json`, where year = 2027, and convert it to pentabarf format
+    * [x] add a small self-contained cli which can read `https://pretalx.fosdem.org/fosdem-{year}/p/schedule.json`, where year = 2027, and convert it to pentabarf format
     * [ ] call this cli from `fetch_schedules` so that it acts as if it was natively written in pentabarf
     * [ ] update `current_year` to `2027` and `years` to include `2027` so that `import_schedules` can be run as-is
     * everything else *should* then work as-is
