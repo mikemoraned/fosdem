@@ -1,0 +1,28 @@
+# Fosdem 2027 Minimal
+
+These are todos related to bringing things up-to-date without making any major changes in architecture or how it functions.
+
+* [ ] bring up to date with latest rust / libraries
+  * [ ] upgrade to latest Rust stable release
+  * [ ] update dependencies:
+    * [ ] for each of these, running following to confirm still working:
+      ```
+      cargo clean
+      cargo build
+      cargo test
+      ``` 
+    * [ ] do `cargo update` on libraries
+    * [ ] update all libraries to latest compatible minor version
+      * [ ] run `cargo upgrade --compatible`
+  * code tidy
+    * [ ] fix any compiler warnings
+    * [ ] apply `cargo clippy` lints
+* [ ] update data for 2027
+  * this is a little more complicated this year as the data isn't available in the normal pentabarf format (yet); see https://git.fosdem.org/FOSDEM/website/issues/34. so, we're gonna put in place a workaround:
+    * [ ] add a small self-contained cli which can read `https://pretalx.fosdem.org/fosdem-{year}/p/schedule.json`, where year = 2027, and convert it to pentabarf format
+    * [ ] call this cli from `fetch_schedules` so that it acts as if it was natively written in pentabarf
+    * [ ] update `current_year` to `2027` and `years` to include `2027` so that `import_schedules` can be run as-is
+    * everything else *should* then work as-is
+* [ ] update to a newer debian release if needed
+* [ ] upgrade to major versions of core libraries
+  - note, previously, did not upgrade opentelemetry crates to `0.31` as didn't seem worth it right now given the hassle
