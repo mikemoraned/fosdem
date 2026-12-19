@@ -21,6 +21,14 @@
     section.compact table {
         font-size: x-small;
     }
+
+    .top-scroll {
+        overflow-x: auto;
+    }
+
+    .top-scroll div {
+        height: 1px;
+    }
 </style>
 <section class="section compact">
     <div class="column is-flex is-justify-content-flex-end">
@@ -38,6 +46,7 @@
                 <span>{{ timetable.day.format("%A, %B %e, %Y") }}</span>
             </span>
         </h2>
+        <div class="top-scroll"><div></div></div>
         <div class="table-container">
             <table class="table is-bordered is-narrow is-fullwidth highlight-bookmarked">
                 <thead>
@@ -118,6 +127,22 @@
         document.querySelectorAll('section').forEach(function (section) {
             section.classList.toggle('compact');
         });
+        this.closest('.container').classList.toggle('is-fluid');
+        resizeTopScrolls();
     });
+
+    // mirror each table's horizontal scrollbar at the top
+    function resizeTopScrolls() {
+        document.querySelectorAll('.top-scroll').forEach(function (topScroll) {
+            topScroll.firstElementChild.style.width = topScroll.nextElementSibling.scrollWidth + 'px';
+        });
+    }
+    document.querySelectorAll('.top-scroll').forEach(function (topScroll) {
+        const tableContainer = topScroll.nextElementSibling;
+        topScroll.addEventListener('scroll', function () { tableContainer.scrollLeft = topScroll.scrollLeft; });
+        tableContainer.addEventListener('scroll', function () { topScroll.scrollLeft = tableContainer.scrollLeft; });
+    });
+    window.addEventListener('resize', resizeTopScrolls);
+    resizeTopScrolls();
 </script>
 {% endblock %}
