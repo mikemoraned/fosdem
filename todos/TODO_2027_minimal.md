@@ -30,3 +30,27 @@ These are todos related to bringing things up-to-date without making any major c
 * [x] update to a newer debian release if needed (Bookworm to Trixie)
 * [ ] upgrade to major versions of core libraries
   - note, previously, did not upgrade opentelemetry crates to `0.31` as didn't seem worth it right now given the hassle
+  * [ ] A: small upgrades
+    * [ ] `nalgebra` `0.34` to `0.35`
+    * [ ] `tower-http` `0.6` to `0.7`
+    * [ ] `quick-xml` `0.41` to `0.42`
+    * [ ] `tiktoken-rs` `0.9` to `0.12`
+  * [ ] B: http client
+    * [ ] `reqwest` `0.12` to `0.13`
+  * [ ] C: pentabarf parsing
+    * [ ] `xmlserde` and `xmlserde_derives` `0.12` to `0.14`
+  * [ ] D: blog
+    * [ ] `gray_matter` `0.2` to `0.3`
+  * [ ] E: search validation
+    * [ ] `axum-valid` `0.24` to `0.25` and `validator` `0.20` to `0.21` (must move together)
+  * [ ] F: templates
+    * [ ] `askama` `0.14` to `0.16`
+  * [ ] G: sitemap
+    * [ ] `sitemap-rs` `0.4` to `0.7`
+  * [ ] H: tracing (currently on `0.22`, not `0.31`)
+    * [ ] `opentelemetry` `0.22` to `0.33`
+    * [ ] `opentelemetry_sdk` `0.22` to `0.33`
+    * [ ] `opentelemetry-otlp` `0.15` to `0.33`
+    * [ ] `opentelemetry-http` `0.11` to `0.33`
+    * [ ] `opentelemetry-semantic-conventions` `0.14` to `0.33`
+    * [ ] `tracing-opentelemetry` `0.23` to `0.34`
