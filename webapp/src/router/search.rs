@@ -22,7 +22,7 @@ pub struct SearchParams {
     q: String,
     #[validate(range(min = 1, max = 20))]
     limit: u8,
-    #[validate(range(min = 2024, max = 2026))]
+    #[validate(range(min = 2024, max = 2027))]
     #[serde(default, deserialize_with = "empty_string_as_none")]
     year: Option<u32>,
 }

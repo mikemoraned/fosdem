@@ -3,16 +3,21 @@ use axum::{
     http::{header, StatusCode},
     response::{IntoResponse, Response},
 };
-use axum_extra::extract::Host;
+use axum_extra::{headers, TypedHeader};
 use shared::queryable::Queryable;
+use sitemap_rs::jiff::{tz::TimeZone, Timestamp};
 use sitemap_rs::url::{ChangeFrequency, Url};
 use sitemap_rs::url_set::UrlSet;
 
+use super::base_url::base_url_from_host;
 use crate::state::AppState;
 
 #[tracing::instrument(skip(state))]
-pub async fn sitemap(Host(host): Host, State(state): State<AppState>) -> Response {
-    let base_url = if let Ok(url) = base_url_from_host(&host) {
+pub async fn sitemap(
+    TypedHeader(host): TypedHeader<headers::Host>,
+    State(state): State<AppState>,
+) -> Response {
+    let base_url = if let Ok(url) = base_url_from_host(&host.to_string()) {
         url
     } else {
         return (StatusCode::BAD_REQUEST, "Invalid host").into_response();
@@ -23,6 +28,10 @@ pub async fn sitemap(Host(host): Host, State(state): State<AppState>) -> Respons
             return (StatusCode::INTERNAL_SERVER_ERROR, "Failed to load events").into_response()
         }
     };
+    let last_modified = match Timestamp::from_second(state.current_fosdem.updated_at.timestamp()) {
+        Ok(timestamp) => timestamp.to_zoned(TimeZone::UTC),
+        Err(_) => return (StatusCode::INTERNAL_SERVER_ERROR, "Invalid updated_at").into_response(),
+    };
     let event_urls = events.into_iter().map(|event| {
         let mut builder = Url::builder(format!(
             "{}/{}/event/{}/",
@@ -30,7 +39,7 @@ pub async fn sitemap(Host(host): Host, State(state): State<AppState>) -> Respons
             event.id.year(),
             event.id.event_in_year()
         ));
-        builder.last_modified(state.current_fosdem.updated_at.fixed_offset());
+        builder.last_modified(last_modified.clone());
 
         if event.year == state.current_fosdem.year {
             builder
@@ -75,15 +84,4 @@ pub async fn sitemap(Host(host): Host, State(state): State<AppState>) -> Respons
         buf,
     )
         .into_response()
-}
-
-fn base_url_from_host(host: &str) -> Result<String, Box<dyn std::error::Error>> {
-    let allowlist = ["fosdem.houseofmoran.io", "fosdem2024-staging.fly.dev"];
-    if host == "localhost" || host.starts_with("localhost:") {
-        Ok(format!("http://{}", host))
-    } else if allowlist.contains(&host) {
-        Ok(format!("https://{}", host))
-    } else {
-        Err("Host not allowed".into())
-    }
 }

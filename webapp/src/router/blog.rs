@@ -4,8 +4,9 @@ use axum::{
     http::{header, StatusCode},
     response::{Html, IntoResponse, Response},
 };
-use axum_extra::extract::Host;
+use axum_extra::{headers, TypedHeader};
 
+use super::base_url::base_url_from_host;
 use crate::state::AppState;
 
 #[derive(Template)]
@@ -46,8 +47,15 @@ pub async fn blog_post(Path(date): Path<String>, State(state): State<AppState>) 
 }
 
 #[tracing::instrument(skip(state))]
-pub async fn rss_feed(Host(host): Host, State(state): State<AppState>) -> Response {
-    let base_url = base_url_from_host(&host);
+pub async fn rss_feed(
+    TypedHeader(host): TypedHeader<headers::Host>,
+    State(state): State<AppState>,
+) -> Response {
+    let base_url = if let Ok(url) = base_url_from_host(&host.to_string()) {
+        url
+    } else {
+        return (StatusCode::BAD_REQUEST, "Invalid host").into_response();
+    };
 
     let mut channel = rss::ChannelBuilder::default()
         .title(format!("FOSDEM {}", state.current_fosdem.year))
@@ -84,12 +92,4 @@ pub async fn rss_feed(Host(host): Host, State(state): State<AppState>) -> Respon
         xml,
     )
         .into_response()
-}
-
-fn base_url_from_host(host: &str) -> String {
-    if host == "localhost" || host.starts_with("localhost:") {
-        format!("http://{}", host)
-    } else {
-        format!("https://{}", host)
-    }
 }

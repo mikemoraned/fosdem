@@ -44,10 +44,10 @@ fn test_homepage_contains_expected_content() {
 
     let body = response.text().expect("Failed to read body");
     assert!(body.contains("<!DOCTYPE html>"), "doctype");
-    assert!(body.contains("<title>FOSDEM 2026</title>"), "title");
+    assert!(body.contains("<title>FOSDEM 2027</title>"), "title");
     assert!(
-        body.contains("href=\"https://fosdem.org/2026/\""),
-        "2026 link"
+        body.contains("href=\"https://fosdem.org/2027/\""),
+        "2027 link"
     );
     assert!(
         body.contains(
@@ -175,10 +175,32 @@ fn test_timetable_2025_exists() {
 }
 
 #[test]
+fn test_search_for_unselectable_year_is_rejected() {
+    let response = client()
+        .get(format!(
+            "{}/search?q={}&limit=20&year=2023",
+            get_base_url(),
+            SEARCH_TERM
+        ))
+        .send()
+        .expect("Failed to send request");
+
+    assert_eq!(response.status(), 400);
+}
+
+#[test]
 fn test_timetable_2026_exists() {
     let response = exists_at_path("/2026/timetable/").expect("exists");
     let body = response.text().expect("Failed to read body");
     assert!(body.contains("2026"));
+    assert_generic_timetable_content(&body);
+}
+
+#[test]
+fn test_timetable_2027_exists() {
+    let response = exists_at_path("/2027/timetable/").expect("exists");
+    let body = response.text().expect("Failed to read body");
+    assert!(body.contains("2027"));
     assert_generic_timetable_content(&body);
 }
 
@@ -213,7 +235,7 @@ fn test_rss_feed_exists() {
     let response = exists_at_path("/rss.xml").expect("exists");
     let body = response.text().expect("Failed to read body");
     assert!(body.contains("<rss"));
-    assert!(body.contains("FOSDEM 2026"));
+    assert!(body.contains("FOSDEM 2027"));
     assert!(body.contains("Data Update"));
     assert!(body.contains("/blog/2026-02-02/"));
 }
@@ -236,5 +258,5 @@ fn test_next_redirects_to_current_year_timetable() {
         .headers()
         .get("location")
         .expect("Missing Location header");
-    assert_eq!(location, "/2026/timetable/");
+    assert_eq!(location, "/2027/timetable/");
 }

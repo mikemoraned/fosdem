@@ -12,6 +12,7 @@ use tower_http::{
 
 use crate::state::AppState;
 
+mod base_url;
 mod blog;
 mod bookmark;
 mod event;

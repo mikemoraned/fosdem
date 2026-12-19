@@ -14,11 +14,11 @@
 <div class="columns highlight-bookmarked">
     <div class="column">
         <div class="card" data-event-id="{{ event.id }}" data-bookmark-status="false" data-has-video="{{ event.has_video() }}">
-            {% call expandable_card_details(event) %}
+            {% call expandable_card_details(event) %}{% endcall %}
             <footer class="card-footer">
-                {% call bookmark::bookmark_footer_item(event) %}
-                {% call external::sojourner_event(event) %}
-                {% call external::fosdem_event(event) %}
+                {% call bookmark::bookmark_footer_item(event) %}{% endcall %}
+                {% call external::sojourner_event(event) %}{% endcall %}
+                {% call external::fosdem_event(event) %}{% endcall %}
             </footer>
         </div>
     </div>
@@ -37,7 +37,7 @@
             {% for year_group in items|group_items_by_year %}
             <div class="box">
                 <div>
-                    {% call event_year(year_group.year) %}
+                    {% call event_year(year_group.year) %}{% endcall %}
                 </div>
                 <ul>
                     {% for item in year_group.items %}
@@ -65,7 +65,7 @@
     <p class="title is-5">
         <span>
             <i class="fa-duotone fa-calendar-clock"></i>&nbsp;<span data-event-title>"{{ event.title }}"</span> ({% call
-            event_year(event.year) %})
+            event_year(event.year) %}{% endcall %})
         </span>
     </p>
     <p class="subtitle is-7">
@@ -92,7 +92,7 @@
 
 {% macro expandable_card_details(event) %}
 <details class="event">
-    <summary>{% call card_header(event) %}</summary>
+    <summary>{% call card_header(event) %}{% endcall %}</summary>
     <div class="card-content">
         <div class="content">
             {{ event.abstract|safe }}

@@ -6,14 +6,12 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-quick-xml = { version = "0.38", features = ["serialize"] }
-xmlserde = "0.12"
-xmlserde_derives = "0.12"
-env_logger = "0.11"
-bytes = "1.11"
-tiktoken-rs = "0.9"
-async-process = "2.5"
-regex = "1.12"
+xmlserde = "0.14"
+xmlserde_derives = "0.14"
+bytes = "1.12"
+tiktoken-rs = "0.12"
+async-process = "2.6"
+regex = "1.13"
 subtp = "0.2"
 reqwest = { workspace = true }
 futures = { workspace = true }
@@ -29,3 +27,4 @@ tracing-subscriber = { workspace = true }
 url = { workspace = true }
 serde_json = { workspace = true }
 shared = { path = "../shared" }
+quick-xml = "0.42"

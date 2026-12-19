@@ -23,6 +23,7 @@ pub struct Room {
     pub events: Vec<crate::pentabarf::Event>,
 }
 
+// lists of children (persons, attachments, links) may be omitted when empty
 #[derive(XmlDeserialize, Default, Debug)]
 pub struct Event {
     #[xmlserde(name = b"id", ty = "attr")]
@@ -37,7 +38,7 @@ pub struct Event {
     pub track: Text,
     #[xmlserde(name = b"title", ty = "child")]
     pub title: Text,
-    #[xmlserde(name = b"persons", ty = "child")]
+    #[xmlserde(name = b"persons", ty = "child", default = "Persons::default")]
     pub persons: Persons,
     #[xmlserde(name = b"slug", ty = "child")]
     pub slug: Text,
@@ -45,15 +46,16 @@ pub struct Event {
     pub url: Text,
     #[xmlserde(name = b"abstract", ty = "child")]
     pub r#abstract: Text,
-    #[xmlserde(name = b"attachments", ty = "child")]
+    #[xmlserde(name = b"attachments", ty = "child", default = "Attachments::default")]
     pub attachments: Attachments,
-    #[xmlserde(name = b"links", ty = "child")]
+    #[xmlserde(name = b"links", ty = "child", default = "Links::default")]
     pub links: Links,
 }
 
 #[derive(XmlDeserialize, Default, Debug)]
 pub struct Text {
-    #[xmlserde(ty = "text")]
+    // empty elements e.g. `<abstract></abstract>` have no text
+    #[xmlserde(ty = "text", default = "String::new")]
     pub value: String,
 }
 
@@ -97,4 +99,35 @@ pub struct Link {
     pub href: String,
     #[xmlserde(ty = "text")]
     pub name: String,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use xmlserde::xml_deserialize_from_str;
+
+    #[test]
+    fn test_event_without_optional_lists() {
+        let xml = r#"<schedule>
+  <day date="2024-02-03">
+    <room name="Janson">
+      <event id="1" guid="guid">
+        <start>09:30</start>
+        <duration>00:20</duration>
+        <track>Main Track</track>
+        <title>Title</title>
+        <slug>slug</slug>
+        <url>https://fosdem.org/2024/schedule/event/slug/</url>
+        <abstract>Abstract</abstract>
+      </event>
+    </room>
+  </day>
+</schedule>"#;
+        let schedule: Schedule = xml_deserialize_from_str(xml).unwrap();
+        let event = &schedule.days[0].rooms[0].events[0];
+
+        assert!(event.persons.persons.is_empty());
+        assert!(event.attachments.attachments.is_empty());
+        assert!(event.links.links.is_empty());
+    }
 }
