@@ -19,6 +19,7 @@ fn count_graphemes(s: &str) -> usize {
     UnicodeSegmentation::graphemes(s, true).count()
 }
 
+#[askama::filter_fn]
 pub fn truncate_title(
     title: &str,
     _: &dyn askama::Values,
@@ -47,11 +48,13 @@ pub fn truncate_title(
     Ok(limited.join(""))
 }
 
+#[askama::filter_fn]
 pub fn distance_similarity(distance: &f64, _: &dyn askama::Values) -> ::askama::Result<String> {
     let similarity = 1.0 - distance;
     Ok(format!("{:.2}", similarity))
 }
 
+#[askama::filter_fn]
 pub fn distance_icon(distance: &f64, _: &dyn askama::Values) -> ::askama::Result<String> {
     let similarity = 1.0 - distance;
     let assumed_max_typical_similarity = 0.60;
@@ -62,6 +65,7 @@ pub fn distance_icon(distance: &f64, _: &dyn askama::Values) -> ::askama::Result
     ))
 }
 
+#[askama::filter_fn]
 pub fn order_event_by_time_then_place(
     events: &[Event],
     _: &dyn askama::Values,
@@ -77,6 +81,7 @@ pub fn order_event_by_time_then_place(
     Ok(ordered)
 }
 
+#[askama::filter_fn]
 pub fn group_items_by_year(
     items: &[SearchItem],
     _: &dyn askama::Values,
@@ -100,6 +105,7 @@ pub fn group_items_by_year(
     Ok(result)
 }
 
+#[askama::filter_fn]
 pub fn group_events_by_day(
     events: &[Event],
     _: &dyn askama::Values,

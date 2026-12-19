@@ -46,8 +46,8 @@ These are todos related to bringing things up-to-date without making any major c
     * [x] `axum-valid` `0.24` to `0.25`
     * [ ] `validator` `0.20` to `0.21`
       - deferred: `axum-valid` (latest `0.25`) still requires `validator` `0.20`; upgrade once `axum-valid` supports `0.21`
-  * [ ] F: templates
-    * [ ] `askama` `0.14` to `0.16`
+  * [x] F: templates
+    * [x] `askama` `0.14` to `0.16`
   * [ ] G: sitemap
     * [ ] `sitemap-rs` `0.4` to `0.7`
   * [ ] H: tracing (currently on `0.22`, not `0.31`)

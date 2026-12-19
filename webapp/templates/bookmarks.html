@@ -24,16 +24,16 @@
             </div>
         </div>
     </div>
-    {% call video_player::player("bookmarks-video") %}
+    {% call video_player::player("bookmarks-video") %}{% endcall %}
     {% for event in events %}
     <div class="columns" data-event-id="{{ event.id }}" data-bookmark-status="false">
         <div class="column">
             <div class="card" >
-                {% call event::expandable_card_details(event) %}
+                {% call event::expandable_card_details(event) %}{% endcall %}
                 <footer class="card-footer">
-                    {% call bookmark::bookmark_footer_item(event) %}
-                    {% call external::sojourner_event(event) %}
-                    {% call external::fosdem_event(event) %}
+                    {% call bookmark::bookmark_footer_item(event) %}{% endcall %}
+                    {% call external::sojourner_event(event) %}{% endcall %}
+                    {% call external::fosdem_event(event) %}{% endcall %}
                 </footer>
             </div>
         </div>

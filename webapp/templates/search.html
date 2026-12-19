@@ -9,7 +9,7 @@
 <section class="section" data-has-videos="{{ has_videos }}">
     <div class="columns">
         <div class="column">
-            {% call search::form(query, year, current_fosdem.selectable_years) %}
+            {% call search::form(query, year, current_fosdem.selectable_years) %}{% endcall %}
         </div>
     </div>
 
@@ -35,13 +35,13 @@
     <div id="events-tab" class="tab-content">
         {% for item in items %}
         <a name="{{item.event.id}}"></a>
-        {% call event::card(item.event, item.related) %}
+        {% call event::card(item.event, item.related) %}{% endcall %}
         {% endfor %}
     </div>
 
     {% if has_videos %}
     <div id="videos-tab" class="tab-content" style="display: none;">
-        {% call video_player::player("search-video") %}
+        {% call video_player::player("search-video") %}{% endcall %}
     </div>
     {% endif %}
 </section>
