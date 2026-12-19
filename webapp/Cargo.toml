@@ -24,7 +24,7 @@ shared = { path = "../shared" }
 content = { path = "../content" }
 planning = { path = "../planning" }
 blog = { path = "../blog" }
-sitemap-rs = "0.4.0"
+sitemap-rs = "0.7.1"
 rss = "2.1"
 axum-extra = { version = "0.12.6", features = ["typed-header"] }
 

@@ -48,8 +48,8 @@ These are todos related to bringing things up-to-date without making any major c
       - deferred: `axum-valid` (latest `0.25`) still requires `validator` `0.20`; upgrade once `axum-valid` supports `0.21`
   * [x] F: templates
     * [x] `askama` `0.14` to `0.16`
-  * [ ] G: sitemap
-    * [ ] `sitemap-rs` `0.4` to `0.7`
+  * [x] G: sitemap
+    * [x] `sitemap-rs` `0.4` to `0.7`
   * [ ] H: tracing (currently on `0.22`, not `0.31`)
     * [ ] `opentelemetry` `0.22` to `0.33`
     * [ ] `opentelemetry_sdk` `0.22` to `0.33`

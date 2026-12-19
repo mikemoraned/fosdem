@@ -5,6 +5,7 @@ use axum::{
 };
 use axum_extra::{headers, TypedHeader};
 use shared::queryable::Queryable;
+use sitemap_rs::jiff::{tz::TimeZone, Timestamp};
 use sitemap_rs::url::{ChangeFrequency, Url};
 use sitemap_rs::url_set::UrlSet;
 
@@ -27,6 +28,10 @@ pub async fn sitemap(
             return (StatusCode::INTERNAL_SERVER_ERROR, "Failed to load events").into_response()
         }
     };
+    let last_modified = match Timestamp::from_second(state.current_fosdem.updated_at.timestamp()) {
+        Ok(timestamp) => timestamp.to_zoned(TimeZone::UTC),
+        Err(_) => return (StatusCode::INTERNAL_SERVER_ERROR, "Invalid updated_at").into_response(),
+    };
     let event_urls = events.into_iter().map(|event| {
         let mut builder = Url::builder(format!(
             "{}/{}/event/{}/",
@@ -34,7 +39,7 @@ pub async fn sitemap(
             event.id.year(),
             event.id.event_in_year()
         ));
-        builder.last_modified(state.current_fosdem.updated_at.fixed_offset());
+        builder.last_modified(last_modified.clone());
 
         if event.year == state.current_fosdem.year {
             builder
