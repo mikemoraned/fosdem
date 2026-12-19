@@ -17,7 +17,7 @@ These are todos related to bringing things up-to-date without making any major c
   * code tidy
     * [x] fix any compiler warnings
     * [x] apply `cargo clippy` lints
-    * [ ] extract a shared `base_url_from_host` used by both `webapp/src/router/blog.rs` and `webapp/src/router/sitemap.rs`, based on the `sitemap.rs` version (with host allowlist)
+    * [x] extract a shared `base_url_from_host` used by both `webapp/src/router/blog.rs` and `webapp/src/router/sitemap.rs`, based on the `sitemap.rs` version (with host allowlist)
 * [ ] update data for 2027
   * this is a little more complicated this year as the data isn't available in the normal pentabarf format (yet); see https://git.fosdem.org/FOSDEM/website/issues/34. so, we're gonna put in place a workaround:
     * [ ] add a small self-contained cli which can read `https://pretalx.fosdem.org/fosdem-{year}/p/schedule.json`, where year = 2027, and convert it to pentabarf format

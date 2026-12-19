@@ -8,6 +8,7 @@ use shared::queryable::Queryable;
 use sitemap_rs::url::{ChangeFrequency, Url};
 use sitemap_rs::url_set::UrlSet;
 
+use super::base_url::base_url_from_host;
 use crate::state::AppState;
 
 #[tracing::instrument(skip(state))]
@@ -78,15 +79,4 @@ pub async fn sitemap(
         buf,
     )
         .into_response()
-}
-
-fn base_url_from_host(host: &str) -> Result<String, Box<dyn std::error::Error>> {
-    let allowlist = ["fosdem.houseofmoran.io", "fosdem2024-staging.fly.dev"];
-    if host == "localhost" || host.starts_with("localhost:") {
-        Ok(format!("http://{}", host))
-    } else if allowlist.contains(&host) {
-        Ok(format!("https://{}", host))
-    } else {
-        Err("Host not allowed".into())
-    }
 }
