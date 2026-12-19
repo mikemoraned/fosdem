@@ -52,13 +52,13 @@ pub fn parse_post(filename: &str, content: &str) -> Result<Post, BlogError> {
 
     // Parse frontmatter
     let matter = Matter::<YAML>::new();
-    let parsed = matter.parse(content);
-
-    let frontmatter: PostFrontmatter = parsed
-        .data
-        .ok_or_else(|| BlogError::MissingFrontmatter("title".to_string()))?
-        .deserialize()
+    let parsed = matter
+        .parse::<PostFrontmatter>(content)
         .map_err(|e| BlogError::InvalidFrontmatter(e.to_string()))?;
+
+    let frontmatter = parsed
+        .data
+        .ok_or_else(|| BlogError::MissingFrontmatter("title".to_string()))?;
 
     // Convert markdown to HTML
     let content_markdown = parsed.content.clone();
