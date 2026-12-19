@@ -14,8 +14,13 @@ async fn test_can_find_expected_content() {
     let expected_event_ids_found = vec![EVENT_ID_2025, EVENT_ID_2026];
     let mut actual_event_ids_found = vec![];
     for event_id in expected_event_ids_found.iter() {
-        if let Some(_) = queryable.find_event_by_id(event_id.clone()).await.unwrap() {
-            actual_event_ids_found.push(event_id.clone());
+        if queryable
+            .find_event_by_id(*event_id)
+            .await
+            .unwrap()
+            .is_some()
+        {
+            actual_event_ids_found.push(*event_id);
         }
     }
 

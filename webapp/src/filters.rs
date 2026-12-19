@@ -95,7 +95,7 @@ pub fn group_items_by_year(
         .into_iter()
         .map(|(year, items)| ItemsInYear { year, items })
         .collect();
-    result.sort_by(|a, b| b.year.cmp(&a.year));
+    result.sort_by_key(|r| std::cmp::Reverse(r.year));
 
     Ok(result)
 }

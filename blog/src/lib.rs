@@ -127,7 +127,7 @@ impl BlogIndex {
         }
 
         // Sort by date, newest first
-        posts.sort_by(|a, b| b.date.cmp(&a.date));
+        posts.sort_by_key(|p| std::cmp::Reverse(p.date));
 
         Ok(Self { posts })
     }

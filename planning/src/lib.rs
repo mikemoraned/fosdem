@@ -415,10 +415,10 @@ mod tests {
     fn get_slot_coverage_for_event(timetable: &Timetable, event_id: EventId) -> Option<usize> {
         for slot in &timetable.slots {
             for overlap in slot.overlaps.values() {
-                if let EventOverlap::Beginning { slot_coverage, .. } = overlap {
-                    if overlap.event().id == event_id {
-                        return Some(*slot_coverage);
-                    }
+                if let EventOverlap::Beginning { slot_coverage, .. } = overlap
+                    && overlap.event().id == event_id
+                {
+                    return Some(*slot_coverage);
                 }
             }
         }
@@ -431,7 +431,7 @@ mod tests {
         let day = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();
         let start = NaiveTime::from_hms_opt(10, 0, 0).unwrap();
 
-        let events = vec![make_event(1, day, start, 15, "Room1")];
+        let events = [make_event(1, day, start, 15, "Room1")];
         let event_refs: Vec<&Event> = events.iter().collect();
 
         let result = create_timetable_for_day(day, &event_refs, Duration::minutes(5));
@@ -449,7 +449,7 @@ mod tests {
         let day = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();
         let start = NaiveTime::from_hms_opt(10, 0, 0).unwrap();
 
-        let events = vec![make_event(1, day, start, 30, "Room1")];
+        let events = [make_event(1, day, start, 30, "Room1")];
         let event_refs: Vec<&Event> = events.iter().collect();
 
         let result = create_timetable_for_day(day, &event_refs, Duration::minutes(15));
@@ -467,7 +467,7 @@ mod tests {
         let day = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();
         let start = NaiveTime::from_hms_opt(10, 0, 0).unwrap();
 
-        let events = vec![make_event(1, day, start, 60, "Room1")];
+        let events = [make_event(1, day, start, 60, "Room1")];
         let event_refs: Vec<&Event> = events.iter().collect();
 
         let result = create_timetable_for_day(day, &event_refs, Duration::minutes(15));

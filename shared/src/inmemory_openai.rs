@@ -204,7 +204,7 @@ mod parsing {
         let reader = reader_for_path(events_path)?;
         match serde_json::from_reader::<BufReader<Box<dyn std::io::Read>>, Vec<Event>>(reader) {
             Ok(mut events) => {
-                events.sort_by(|a, b| a.id.cmp(&b.id));
+                events.sort_by_key(|a| a.id);
                 info!("Loaded events data from {:?}", events_path);
                 Ok(events)
             }
