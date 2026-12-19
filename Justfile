@@ -6,6 +6,9 @@ assets_dir := "./assets"
 blog_content_dir := "./blog/content/posts"
 export OPENAI_API_KEY := `op read "op://Dev/fosdem-local-openai-key/password"`
 
+claude:
+    safehouse claude --permission-mode auto
+
 fresh_test:
     cargo clean
     cargo build --release
@@ -56,4 +59,4 @@ deploy_prod_app:
     fly deploy --config fly.prod.toml
 
 test_prod:
-    TEST_BASE_URL=https://fosdem.houseofmoran.io cargo test -p webapp --test integration_tests 
+    TEST_BASE_URL=https://fosdem.houseofmoran.io cargo test -p webapp --test integration_tests
