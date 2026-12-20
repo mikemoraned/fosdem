@@ -91,11 +91,11 @@
         if (document.readyState === "loading") {
             console.log("deferring inits");
             document.addEventListener("DOMContentLoaded", async () => {
-                await bookmarkInit(document.bookmarksCallbacks);
+                await bookmarkInit(document.bookmarksCallbacks ?? []);
                 eventInit();
             });
         } else {
-            await bookmarkInit(document.bookmarksCallbacks);
+            await bookmarkInit(document.bookmarksCallbacks ?? []);
             eventInit();
         }
     </script>
