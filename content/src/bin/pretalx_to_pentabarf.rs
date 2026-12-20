@@ -5,6 +5,7 @@
 use std::{collections::HashMap, fs, path::PathBuf};
 
 use clap::Parser;
+use pulldown_cmark::{html, Event as MarkdownEvent, Options};
 use quick_xml::{
     events::{BytesDecl, BytesText, Event},
     Writer,
@@ -156,7 +157,7 @@ fn write_event(
             text_element(
                 w,
                 "abstract",
-                talk.r#abstract.as_deref().unwrap_or_default(),
+                &markdown_to_html(talk.r#abstract.as_deref().unwrap_or_default()),
             )?;
             w.create_element("persons").write_inner_content(|w| {
                 for person in &talk.persons {
@@ -198,6 +199,39 @@ fn text_element(w: &mut Writer<Vec<u8>>, name: &str, text: &str) -> std::io::Res
     w.create_element(name)
         .write_text_content(BytesText::new(text))?;
     Ok(())
+}
+
+/// pretalx abstracts are markdown, whereas fosdem.org Pentabarf abstracts are already html,
+/// so render to html; abstracts can also contain raw html, and are shown unescaped, so sanitise
+fn markdown_to_html(markdown: &str) -> String {
+    if markdown.trim().is_empty() {
+        return String::new();
+    }
+    let sanitiser = ammonia::Builder::default();
+    let allowed_tags = sanitiser.clone_tags();
+    // inline tags that would be stripped are more likely to be talking about html (e.g. `<a-box>`)
+    // than using it, so show them as text rather than lose them
+    let parser =
+        pulldown_cmark::Parser::new_ext(markdown, Options::ENABLE_STRIKETHROUGH).map(|event| {
+            match event {
+                MarkdownEvent::InlineHtml(tag) if !allowed_tags.contains(inline_tag_name(&tag)) => {
+                    MarkdownEvent::Text(tag)
+                }
+                event => event,
+            }
+        });
+    let mut unsafe_html = String::new();
+    html::push_html(&mut unsafe_html, parser);
+    sanitiser.clean(&unsafe_html).to_string()
+}
+
+/// e.g. `<a href="...">` -> `a`, `</em>` -> `em`
+fn inline_tag_name(tag: &str) -> &str {
+    tag.trim_start_matches('<')
+        .trim_start_matches('/')
+        .split(|c: char| c.is_whitespace() || c == '>' || c == '/')
+        .next()
+        .unwrap_or_default()
 }
 
 /// Pentabarf person ids are numeric, but pretalx uses 6 character codes (e.g. `37RA83`);
@@ -281,6 +315,36 @@ mod tests {
         let xml = to_pentabarf(&pretalx, 2027).unwrap();
 
         assert!(xml_deserialize_from_str::<Schedule>(&xml).is_ok());
+    }
+
+    #[test]
+    fn test_abstract_markdown_is_converted_to_html() {
+        let markdown = "Some **bold** text.\r\n\r\n* [a link](https://example.com)\r\n* item";
+        assert_eq!(
+            markdown_to_html(markdown),
+            "<p>Some <strong>bold</strong> text.</p>\n<ul>\n<li><a href=\"https://example.com\" rel=\"noopener noreferrer\">a link</a></li>\n<li>item</li>\n</ul>\n"
+        );
+    }
+
+    #[test]
+    fn test_abstract_html_is_sanitised() {
+        assert_eq!(
+            markdown_to_html("<p>Hi<script>alert(1)</script></p>"),
+            "<p>Hi</p>"
+        );
+    }
+
+    #[test]
+    fn test_abstract_unknown_inline_tags_are_shown_as_text() {
+        assert_eq!(
+            markdown_to_html("we write <a-box color=green> and <em>see</em>"),
+            "<p>we write &lt;a-box color=green&gt; and <em>see</em></p>\n"
+        );
+    }
+
+    #[test]
+    fn test_empty_abstract_stays_empty() {
+        assert_eq!(markdown_to_html(""), "");
     }
 
     #[test]

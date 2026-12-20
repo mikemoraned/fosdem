@@ -22,6 +22,9 @@ These are todos related to things to do before the actual conference.
       * [ ] follow-up: record a timestamp at import time (`import_events`), and use it for current-year events
     * [x] (optional) drop `<changefreq>` and `<priority>`: Google ignores both, and removing them shrinks the file ~35% (Bing still makes light use of them)
     * [x] (related, page-level) add `<link rel="canonical">` to event pages, and canonicalise or permanently redirect the legacy `/event/{id}/` route, which duplicates `/2025/event/{id}/`
+  * [x] assume content of abstracts is formatted as markdown and convert it to html
+    * only 2027 abstracts are markdown, as they come from pretalx; earlier years come from fosdem.org Pentabarf already as html
+    * done in `pretalx_to_pentabarf`, sanitised with `ammonia`, as abstracts are rendered with `|safe`
 * ideas:
   * "I'm feeling lucky" / "Spin the wheel": add a random choice
 * ...
