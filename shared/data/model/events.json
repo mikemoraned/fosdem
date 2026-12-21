@@ -174856,34 +174856,6 @@
   {
     "id": {
       "year": 2027,
-      "id": 13562
-    },
-    "guid": "01bf9f29-fc02-5acc-ba5b-6a82405f8e46",
-    "year": 2027,
-    "date": "2027-01-30",
-    "start": "09:30:00",
-    "duration": 20,
-    "room": "Janson",
-    "track": "Main Track",
-    "title": "Welcome to FOSDEM 2027",
-    "slug": "fosdem-2027-13562-welcome-to-fosdem-2027",
-    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-13562-welcome-to-fosdem-2027/",
-    "abstract": "<p>FOSDEM welcome and opening talk.</p>\n",
-    "slides": [],
-    "presenters": [
-      {
-        "id": {
-          "year": 2027,
-          "id": 194428803
-        },
-        "name": "FOSDEM Staff"
-      }
-    ],
-    "links": []
-  },
-  {
-    "id": {
-      "year": 2027,
       "id": 11714
     },
     "guid": "5559fbfa-9b9f-5d9b-9589-295819ddd018",
@@ -190359,34 +190331,6 @@
   {
     "id": {
       "year": 2027,
-      "id": 13564
-    },
-    "guid": "a6eda007-836a-597c-8933-3fc8b066b22f",
-    "year": 2027,
-    "date": "2027-01-31",
-    "start": "17:50:00",
-    "duration": 25,
-    "room": "Janson",
-    "track": "Main Track",
-    "title": "Closing FOSDEM 2027",
-    "slug": "fosdem-2027-13564-closing-fosdem-2027",
-    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-13564-closing-fosdem-2027/",
-    "abstract": "<p>Some closing words. Don't miss it!</p>\n",
-    "slides": [],
-    "presenters": [
-      {
-        "id": {
-          "year": 2027,
-          "id": 194428803
-        },
-        "name": "FOSDEM Staff"
-      }
-    ],
-    "links": []
-  },
-  {
-    "id": {
-      "year": 2027,
       "id": 10765
     },
     "guid": "c7512350-2009-548e-b228-0a3ae054be9a",
@@ -198012,7 +197956,7 @@
     "title": "So, you wanted a collaborative spreadsheet?",
     "slug": "fosdem-2027-11400-so-you-wanted-a-collaborative-spreadsheet",
     "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-11400-so-you-wanted-a-collaborative-spreadsheet/",
-    "abstract": "<p>In this presentation we'll cover some of the challenges, that we can encounter if we want to extend our spreadsheets to support real-time, multi-user (or multi-agent) collaboration. What kinds of optimisations can we propose to make them work efficiently and support working with or without available network?</p>\n",
+    "abstract": "<p>In this presentation we'll cover some of the challenges, that we can encounter if we want to extend our spreadsheets to support real-time, local-first, multi-user (or multi-agent) collaboration. We'll answer how to:</p>\n<ul>\n<li>Architect local-first design into an already existing project.</li>\n<li>Solve common conflicts present in spreadsheets without coordination: guarantee unique names, non-overlapping merges etc.</li>\n<li>Compress millions of timestamps onto a handful of bytes.</li>\n<li>Keep track of addresses and ranges across concurrent edits using fractional indexes...</li>\n<li>... and make them work across millions of records in an environment where resources are constrained.</li>\n</ul>\n",
     "slides": [],
     "presenters": [
       {
@@ -198096,7 +198040,7 @@
     "title": "Yrs: were are we and what's next?",
     "slug": "fosdem-2027-13438-yrs-were-are-we-and-what-s-next",
     "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-13438-yrs-were-are-we-and-what-s-next/",
-    "abstract": "<p>In this presentation we'll go over the current state of Yjs and it's sibling Yrs, which are one among the most popular libraries for building collaborative applications. We'll also cover some of the use cases and ideas for future directions.</p>\n",
+    "abstract": "<p>In this presentation we'll go over the current state of Yjs and it's sibling Yrs, which are one among the most popular libraries for building collaborative applications. We'll cover a new node and delta API, attributions and ID sets. We'll also see some new and exciting data structures and optimisations they offer.</p>\n",
     "slides": [],
     "presenters": [
       {
@@ -198224,19 +198168,19 @@
   {
     "id": {
       "year": 2027,
-      "id": 13475
+      "id": 12989
     },
-    "guid": "0bc6473b-28d9-5976-9e44-f53d1c75683d",
+    "guid": "67ce76e7-bc1b-5000-ae4c-dcf5fb7f9bd7",
     "year": 2027,
     "date": "2027-01-31",
     "start": "16:00:00",
     "duration": 15,
     "room": "K.4.401",
     "track": "Local-First, Sync engines, CRDTs",
-    "title": "What comes after CRDTs? Domain conflicts and composable data types",
-    "slug": "fosdem-2027-13475-what-comes-after-crdts-domain-conflicts-and-composable-data-types",
-    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-13475-what-comes-after-crdts-domain-conflicts-and-composable-data-types/",
-    "abstract": "<p>CRDTs feel close to magic when you first use them: peers edit offline, merge in any order without a central server, and always converge. Yet anyone who tries to build a complete application on CRDTs quickly runs into two problems. First, CRDTs only solve <em>accidental</em> conflicts (like concurrent edits to a list or set) where operations can be made to commute, while real applications are full of <em>essential</em> domain conflicts (like revoking a user's access while they are offline, or enforcing a constraint) that should not commute. Second, CRDTs do not compose: you cannot easily take a working permissions CRDT and a working document CRDT and make one enforce rules on the other.</p>\n<p>In this talk, we explore how the same principles that make CRDTs work inside a single data type can be extended to solve both problems without bringing back a server. Just as an observed-remove set resolves conflicts by tracking precisely which additions were present when a deletion happened, richer types can use explicit causal history to resolve much harder cases deterministically. Operations that do not commute, like revocations, can be marked explicitly and applied systematically as a replica's causal horizon widens, revising concurrent edits the same way on every peer. And by recording observations of <em>other</em> objects' versions as data, separate types can enforce rules on each other and compose like regular modules, opening up a general model for coordination-free application state.</p>\n",
+    "title": "Rethinking a Local First Database: Rdb & MemoBlocks",
+    "slug": "fosdem-2027-12989-rethinking-a-local-first-database-rdb-memoblocks",
+    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-12989-rethinking-a-local-first-database-rdb-memoblocks/",
+    "abstract": "<p>Local-first sync engines usually force a choice: drop relational invariants—foreign keys, strict schemas,\nrevocable permissions—for pure CRDT convergence, or bring back a central server to enforce them. We present Rdb, a peer-to-peer causal/relational database engine where signed schemas are the authority and concurrent conflicts reconcile deterministically without coordination, projecting straight into SQLite or IndexedDB—paired with MemoBlocks, an open editor, package manager, and registry for composable, versioned schemas across applications.</p>\n",
     "slides": [],
     "presenters": [
       {
@@ -198252,19 +198196,19 @@
   {
     "id": {
       "year": 2027,
-      "id": 12989
+      "id": 13475
     },
-    "guid": "67ce76e7-bc1b-5000-ae4c-dcf5fb7f9bd7",
+    "guid": "0bc6473b-28d9-5976-9e44-f53d1c75683d",
     "year": 2027,
     "date": "2027-01-31",
     "start": "16:15:00",
     "duration": 15,
     "room": "K.4.401",
     "track": "Local-First, Sync engines, CRDTs",
-    "title": "Rethinking a Local First Database: Rdb & MemoBlocks",
-    "slug": "fosdem-2027-12989-rethinking-a-local-first-database-rdb-memoblocks",
-    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-12989-rethinking-a-local-first-database-rdb-memoblocks/",
-    "abstract": "<p>Local-first sync engines usually force a choice: drop relational invariants—foreign keys, strict schemas,\nrevocable permissions—for pure CRDT convergence, or bring back a central server to enforce them. We present Rdb, a peer-to-peer causal/relational database engine where signed schemas are the authority and concurrent conflicts reconcile deterministically without coordination, projecting straight into SQLite or IndexedDB—paired with MemoBlocks, an open editor, package manager, and registry for composable, versioned schemas across applications.</p>\n",
+    "title": "What comes after CRDTs? Domain conflicts and composable data types",
+    "slug": "fosdem-2027-13475-what-comes-after-crdts-domain-conflicts-and-composable-data-types",
+    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-13475-what-comes-after-crdts-domain-conflicts-and-composable-data-types/",
+    "abstract": "<p>CRDTs feel close to magic when you first use them: peers edit offline, merge in any order without a central server, and always converge. Yet anyone who tries to build a complete application on CRDTs quickly runs into two problems. First, CRDTs only solve <em>accidental</em> conflicts (like concurrent edits to a list or set) where operations can be made to commute, while real applications are full of <em>essential</em> domain conflicts (like revoking a user's access while they are offline, or enforcing a constraint) that should not commute. Second, CRDTs do not compose: you cannot easily take a working permissions CRDT and a working document CRDT and make one enforce rules on the other.</p>\n<p>In this talk, we explore how the same principles that make CRDTs work inside a single data type can be extended to solve both problems without bringing back a server. Just as an observed-remove set resolves conflicts by tracking precisely which additions were present when a deletion happened, richer types can use explicit causal history to resolve much harder cases deterministically. Operations that do not commute, like revocations, can be marked explicitly and applied systematically as a replica's causal horizon widens, revising concurrent edits the same way on every peer. And by recording observations of <em>other</em> objects' versions as data, separate types can enforce rules on each other and compose like regular modules, opening up a general model for coordination-free application state.</p>\n",
     "slides": [],
     "presenters": [
       {
@@ -198345,12 +198289,40 @@
   {
     "id": {
       "year": 2027,
+      "id": 13387
+    },
+    "guid": "b5a46a9f-0ec9-5e25-b969-e155e159bff4",
+    "year": 2027,
+    "date": "2027-01-31",
+    "start": "09:00:00",
+    "duration": 25,
+    "room": "K.4.601",
+    "track": "Graphics",
+    "title": "GPUISP in libcamera - using the GPU to fill hardware gaps in FOSS cameras",
+    "slug": "fosdem-2027-13387-gpuisp-in-libcamera-using-the-gpu-to-fill-hardware-gaps-in-foss-cameras",
+    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-13387-gpuisp-in-libcamera-using-the-gpu-to-fill-hardware-gaps-in-foss-cameras/",
+    "abstract": "<p>GPUISP is a feature in libcamera which implements a software ISP on the GPU.</p>\n<p>Several camera implementations in upstream Linux deliver raw unprocessed Bayer\ndata to userspace. This talk is about how we have used the GPU to deliver a\nreasonably standard ISP experience on these platforms, detailing the choice of\nGLES version, the construction of the multi-pass shader system, performance\nmetrics, features and some of the tradeoffs involved in processing CSI-2 packed\nand unpacked data on the GPU.</p>\n<p>Plus of course a demo !</p>\n",
+    "slides": [],
+    "presenters": [
+      {
+        "id": {
+          "year": 2027,
+          "id": 1577552847
+        },
+        "name": "Bryan O'Donoghue"
+      }
+    ],
+    "links": []
+  },
+  {
+    "id": {
+      "year": 2027,
       "id": 13518
     },
     "guid": "2e53ca53-2c78-5a2a-9c31-dfade6d999aa",
     "year": 2027,
     "date": "2027-01-31",
-    "start": "09:00:00",
+    "start": "09:30:00",
     "duration": 25,
     "room": "K.4.601",
     "track": "Graphics",
@@ -198380,12 +198352,40 @@
   {
     "id": {
       "year": 2027,
+      "id": 11008
+    },
+    "guid": "845c220e-5054-5723-991d-03d41ff87ee6",
+    "year": 2027,
+    "date": "2027-01-31",
+    "start": "10:00:00",
+    "duration": 25,
+    "room": "K.4.601",
+    "track": "Graphics",
+    "title": "Reliable Job Dependency Management for GPU Drivers with drm::JobQueue",
+    "slug": "fosdem-2027-11008-reliable-job-dependency-management-for-gpu-drivers-with-drm-jobqueue",
+    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-11008-reliable-job-dependency-management-for-gpu-drivers-with-drm-jobqueue/",
+    "abstract": "<p>userspace's command buffers (jobs) often have dependencies on other jobs submitted in parallel. Moreover, GPU rings have limited capacity. Thus, drivers need a dependency manager and a load balancer. For that purpose both C and Rust drivers in the past could only rely on the DRM GPU scheduler (drm_sched), a notoriously unreliable code base.</p>\n<p>The presenter, as the primary maintainer of drm_sched, briefly presents why it was deemed a fundament too unstable to set Rust abstractions on, and what design criteria informed the community members (engineers working on the Nova, Tyr and Asahi GPU drivers) who decided to write a successor for Rust drivers: drm::JobQueue.</p>\n<p>JobQueue is a simple, straightforward component that leaves the complexity and unreliability of drm_sched behind. It is specifically designed for Rust drivers for GPUs with firmware scheduling. The talk shows how Rust's type system prevents API misuse and how the overall architecture clarifies the respective responsibilities of individual GPU drivers and shared infrastructure.</p>\n",
+    "slides": [],
+    "presenters": [
+      {
+        "id": {
+          "year": 2027,
+          "id": 1631493556
+        },
+        "name": "Philipp Stanner"
+      }
+    ],
+    "links": []
+  },
+  {
+    "id": {
+      "year": 2027,
       "id": 13445
     },
     "guid": "95c06810-a7d3-5305-a335-391e5e1e6b0d",
     "year": 2027,
     "date": "2027-01-31",
-    "start": "09:30:00",
+    "start": "10:30:00",
     "duration": 25,
     "room": "K.4.601",
     "track": "Graphics",
@@ -198413,7 +198413,7 @@
     "guid": "5a429556-6ea9-5d0d-ab59-79ed10f6b35e",
     "year": 2027,
     "date": "2027-01-31",
-    "start": "10:00:00",
+    "start": "11:00:00",
     "duration": 25,
     "room": "K.4.601",
     "track": "Graphics",
@@ -198436,40 +198436,12 @@
   {
     "id": {
       "year": 2027,
-      "id": 12095
-    },
-    "guid": "6a1237a1-928f-5f26-8384-7807f504951a",
-    "year": 2027,
-    "date": "2027-01-31",
-    "start": "10:30:00",
-    "duration": 25,
-    "room": "K.4.601",
-    "track": "Graphics",
-    "title": "The state of Rust GPU drivers: what’s ready, and what’s next",
-    "slug": "fosdem-2027-12095-the-state-of-rust-gpu-drivers-what-s-ready-and-what-s-next",
-    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-12095-the-state-of-rust-gpu-drivers-what-s-ready-and-what-s-next/",
-    "abstract": "<p>Rust GPU drivers in the Linux kernel are no longer an experiment. Tyr (a Rust port of the Arm Mali Panthor driver), Nova (NVIDIA) and AGX (Apple) are being built and upstreamed today. Together they’ve done much of the hard groundwork, and their abstractions now live in the kernel where any new driver can use them.</p>\n<p>In this talk, we'll look at the current state of the Rust GPU ecosystem, both in the Linux kernel and in Mesa. We’ll highlight which components are ready to use upstream to build new drivers, and what’s still on the roadmap for this year.</p>\n<p>On the kernel side, we’ll cover GPU memory management, power management and job scheduling, and at what Rust adds on top of the existing C infrastructure. In userspace, we’ll give an update on how Rust is being used to power shader compilers in Mesa.</p>\n<p>We’ll then go through what’s still missing: abstractions that haven’t been written yet, the open problem of verifying that “safe” abstractions really are safe, and the review bottleneck. We’ll finish with how developers and companies can get involved.</p>\n<p>Attendees will come away with an up-to-date panorama of how to use Rust in new drivers.</p>\n",
-    "slides": [],
-    "presenters": [
-      {
-        "id": {
-          "year": 2027,
-          "id": 216108308
-        },
-        "name": "Daniel Almeida"
-      }
-    ],
-    "links": []
-  },
-  {
-    "id": {
-      "year": 2027,
       "id": 11588
     },
     "guid": "0da2339d-5ae8-540e-8937-c20035aff26c",
     "year": 2027,
     "date": "2027-01-31",
-    "start": "11:00:00",
+    "start": "11:30:00",
     "duration": 25,
     "room": "K.4.601",
     "track": "Graphics",
@@ -198497,7 +198469,7 @@
     "guid": "33058b9e-38a0-54ac-983a-0ead2498a559",
     "year": 2027,
     "date": "2027-01-31",
-    "start": "11:30:00",
+    "start": "12:00:00",
     "duration": 25,
     "room": "K.4.601",
     "track": "Graphics",
@@ -198513,34 +198485,6 @@
           "id": 1991339637
         },
         "name": "Andreas Wendleder"
-      }
-    ],
-    "links": []
-  },
-  {
-    "id": {
-      "year": 2027,
-      "id": 11008
-    },
-    "guid": "845c220e-5054-5723-991d-03d41ff87ee6",
-    "year": 2027,
-    "date": "2027-01-31",
-    "start": "12:00:00",
-    "duration": 25,
-    "room": "K.4.601",
-    "track": "Graphics",
-    "title": "Reliable Job Dependency Management for GPU Drivers with drm::JobQueue",
-    "slug": "fosdem-2027-11008-reliable-job-dependency-management-for-gpu-drivers-with-drm-jobqueue",
-    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-11008-reliable-job-dependency-management-for-gpu-drivers-with-drm-jobqueue/",
-    "abstract": "<p>userspace's command buffers (jobs) often have dependencies on other jobs submitted in parallel. Moreover, GPU rings have limited capacity. Thus, drivers need a dependency manager and a load balancer. For that purpose both C and Rust drivers in the past could only rely on the DRM GPU scheduler (drm_sched), a notoriously unreliable code base.</p>\n<p>The presenter, as the primary maintainer of drm_sched, briefly presents why it was deemed a fundament too unstable to set Rust abstractions on, and what design criteria informed the community members (engineers working on the Nova, Tyr and Asahi GPU drivers) who decided to write a successor for Rust drivers: drm::JobQueue.</p>\n<p>JobQueue is a simple, straightforward component that leaves the complexity and unreliability of drm_sched behind. It is specifically designed for Rust drivers for GPUs with firmware scheduling. The talk shows how Rust's type system prevents API misuse and how the overall architecture clarifies the respective responsibilities of individual GPU drivers and shared infrastructure.</p>\n",
-    "slides": [],
-    "presenters": [
-      {
-        "id": {
-          "year": 2027,
-          "id": 1631493556
-        },
-        "name": "Philipp Stanner"
       }
     ],
     "links": []
@@ -198808,27 +198752,27 @@
   {
     "id": {
       "year": 2027,
-      "id": 13387
+      "id": 12819
     },
-    "guid": "b5a46a9f-0ec9-5e25-b969-e155e159bff4",
+    "guid": "e66489dd-4420-56dc-b99b-38cc6c1bb33e",
     "year": 2027,
     "date": "2027-01-31",
     "start": "16:30:00",
     "duration": 25,
     "room": "K.4.601",
     "track": "Graphics",
-    "title": "GPUISP in libcamera - using the GPU to fill hardware gaps in FOSS cameras",
-    "slug": "fosdem-2027-13387-gpuisp-in-libcamera-using-the-gpu-to-fill-hardware-gaps-in-foss-cameras",
-    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-13387-gpuisp-in-libcamera-using-the-gpu-to-fill-hardware-gaps-in-foss-cameras/",
-    "abstract": "<p>GPUISP is a feature in libcamera which implements a software ISP on the GPU.</p>\n<p>Several camera implementations in upstream Linux deliver raw unprocessed Bayer\ndata to userspace. This talk is about how we have used the GPU to deliver a\nreasonably standard ISP experience on these platforms, detailing the choice of\nGLES version, the construction of the multi-pass shader system, performance\nmetrics, features and some of the tradeoffs involved in processing CSI-2 packed\nand unpacked data on the GPU.</p>\n<p>Plus of course a demo !</p>\n",
+    "title": "RenderFS: A 3d rendering filesystem",
+    "slug": "fosdem-2027-12819-renderfs-a-3d-rendering-filesystem",
+    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-12819-renderfs-a-3d-rendering-filesystem/",
+    "abstract": "<p>When talking about filesystems, the first thing that can come to mind is a format used to store files in a hard drive or USB stick, like FAT32, ext4 or zfs. We might also think about operations that these filesystems must support, such as opening, reading, writing, closing, renaming and removing files. But what if we took this concept further than just serving files from a disk, and tried to make a 3d rendering filesystem!? This is the core idea behind renderfs.</p>\n<p>Using a filesystem for things other than disk files is not a novel idea. For example, Unix V8 introduced procfs, a filesystem that represents each system process as a \"synthetic file\", since it doesn't come from the disk. Today, operating systems like Plan 9, Linux and FreeBSD also offer their own versions of procfs for process information. This provides some benefits such as allowing users to inspect and control processes with simple shell tools like cat and echo, making good on the \"everything is a file\" motto of Unix.</p>\n<p>This presentation will go over a brief background on the Plan 9 operating system and software rasterization, the design and philosophy behind renderfs and how it differs from Vulkan and OpenGL, and then a deep dive on the software rasterizer itself!</p>\n<p>If you're curious to learn how a software rasterizer works in technical detail, or are interested in a novel approach to 3d rendering, this presentation is for you!</p>\n",
     "slides": [],
     "presenters": [
       {
         "id": {
           "year": 2027,
-          "id": 1577552847
+          "id": 2054354203
         },
-        "name": "Bryan O'Donoghue"
+        "name": "Revan Edfrey"
       }
     ],
     "links": []
