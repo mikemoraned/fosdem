@@ -45,6 +45,7 @@ Camille Picard, Inria&lt;/p&gt;
 </abstract>
         <persons>
           <person id="841187332">Mathilde Fichen</person>
+          <person id="647339628">Camille Picard</person>
         </persons>
         <attachments>
         </attachments>
@@ -524,6 +525,7 @@ Tool: https://impact-visualizer.wmcloud.org&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1736086959">Gloria Gonzalez Curto</person>
+          <person id="1803782833">Heidi Seibold</person>
         </persons>
         <attachments>
         </attachments>
@@ -5102,6 +5104,7 @@ AI4REALNET as a cross industry approach: https://ai4realnet.eu/&lt;/p&gt;
 </abstract>
         <persons>
           <person id="930112315">Daniel Boos</person>
+          <person id="1791189010">Lorena Weder</person>
         </persons>
         <attachments>
         </attachments>
@@ -7543,6 +7546,7 @@ https://github.com/servo/servo/pull/45882&lt;/p&gt;
 </abstract>
         <persons>
           <person id="535725921">Sunil Mayya</person>
+          <person id="1785878167">Sky Ning</person>
         </persons>
         <attachments>
         </attachments>
@@ -8262,8 +8266,46 @@ https://gist.github.com/saniyafatima07/221503b4ecb18e29a519395b242b23f3&lt;/p&gt
       </event>
     </room>
     <room name="UB4.132">
+      <event id="11531" guid="d6a53f9d-3e34-5a62-bcec-4f38b9c1d0a3">
+        <start>11:15</start>
+        <duration>00:25</duration>
+        <slug>fosdem-2027-11531-making-a-long-form-audio-documentary-exclusively-with-foss-tools</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11531-making-a-long-form-audio-documentary-exclusively-with-foss-tools/</url>
+        <title>Making a long form audio documentary exclusively with FOSS tools</title>
+        <track>Audio, Video, Graphics and Podcast</track>
+        <abstract>&lt;p&gt;Podcasts are becoming more and more popular. They are there in all forms and styles. From short inputs to evocative, dramatic and emotionally touching formats engaging the listeners on a journey.&lt;/p&gt;
+&lt;p&gt;In this talk Øjvind Fritjof Arnfred - editor of the FSFE&apos;s Software Freedom Podcast - will walk you through the planning, recording, editing and publishing of such long-form audio documentary podcasts, using a fully FOSS toolchain.&lt;/p&gt;
+&lt;p&gt;He will map out the process and tools, from sound field recordings and interview methods over &quot;logging the tape&quot; with &lt;a href=&quot;https://www.nongnu.org/gtranscribe/&quot; rel=&quot;noopener noreferrer&quot;&gt;gTranscribe&lt;/a&gt; and Emacs, to scripting, speaking, organising clips, editing and mixing voices and music in &lt;a href=&quot;https://ardour.org&quot; rel=&quot;noopener noreferrer&quot;&gt;Ardour&lt;/a&gt; and finally publishing to various platforms with &lt;a href=&quot;https://castopod.org/&quot; rel=&quot;noopener noreferrer&quot;&gt;Castopod&lt;/a&gt;.
+The goal is to show that FOSS is not only OK, but excellent for this work and to inspire more people to try it out.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="2104296982">Øjvind Fritjof Arnfred</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11824" guid="890fb625-1ba7-5ad1-8981-620bacde8030">
+        <start>11:45</start>
+        <duration>00:25</duration>
+        <slug>fosdem-2027-11824-one-interview-two-stories-how-not-to-cut-out-the-truth</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11824-one-interview-two-stories-how-not-to-cut-out-the-truth/</url>
+        <title>One Interview, Two Stories: How Not to Cut Out the Truth</title>
+        <track>Audio, Video, Graphics and Podcast</track>
+        <abstract>&lt;p&gt;Can two edits of the same interview make a speaker appear to hold opposite views without changing a single word? I’ll show two short cuts of a staged interview, then open the timeline to reveal exactly where the meaning changes. Using Kdenlive and FFmpeg, I’ll walk through a simple review workflow: mark the original source ranges, keep a source-time reference on each excerpt, and generate a short context clip that an editor can play before approving a cut. Attendees leave with a reproducible example, sample commands, and a checklist for reviewing interview excerpts before publication. The example uses original, cleared media and does not depend on proprietary software or newsroom assets.&lt;/p&gt;
+&lt;p&gt;Tools: &lt;a href=&quot;https://kdenlive.org/&quot; rel=&quot;noopener noreferrer&quot;&gt;Kdenlive&lt;/a&gt; and &lt;a href=&quot;https://ffmpeg.org/&quot; rel=&quot;noopener noreferrer&quot;&gt;FFmpeg&lt;/a&gt;.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1238976493">Omar Alshal (Ömer Şaloğlu)</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
       <event id="11962" guid="56539aa4-bc86-5d0e-9543-b3fa97192226">
-        <start>10:40</start>
+        <start>12:15</start>
         <duration>00:25</duration>
         <slug>fosdem-2027-11962-littleweirdo-adventures-in-designing-a-resource-constrained-open-hardware-software-synthesizer-in-rust</slug>
         <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11962-littleweirdo-adventures-in-designing-a-resource-constrained-open-hardware-software-synthesizer-in-rust/</url>
@@ -8291,7 +8333,7 @@ was born!
         </links>
       </event>
       <event id="12996" guid="2a03f6d4-02d8-53f0-8a99-d6cd29c29b5c">
-        <start>11:10</start>
+        <start>12:45</start>
         <duration>00:25</duration>
         <slug>fosdem-2027-12996-graphite-1-0-and-the-file-format-behind-its-collaborative-editing</slug>
         <url>https://fosdem.org/2027/schedule/event/fosdem-2027-12996-graphite-1-0-and-the-file-format-behind-its-collaborative-editing/</url>
@@ -8309,7 +8351,7 @@ was born!
         </links>
       </event>
       <event id="13227" guid="5782c2dd-f89f-5b4c-8d4b-2f96f342bc6c">
-        <start>11:40</start>
+        <start>13:15</start>
         <duration>00:25</duration>
         <slug>fosdem-2027-13227-sound-and-graphics-the-future-of-free-software-discussion</slug>
         <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13227-sound-and-graphics-the-future-of-free-software-discussion/</url>
@@ -8326,7 +8368,7 @@ was born!
         </links>
       </event>
       <event id="12526" guid="7223083c-c53d-5ede-87e2-d801108a7ad7">
-        <start>12:10</start>
+        <start>13:45</start>
         <duration>00:25</duration>
         <slug>fosdem-2027-12526-exploring-how-to-push-performance-of-tile-based-raster-graphics-engine</slug>
         <url>https://fosdem.org/2027/schedule/event/fosdem-2027-12526-exploring-how-to-push-performance-of-tile-based-raster-graphics-engine/</url>
@@ -8344,19 +8386,18 @@ was born!
         <links>
         </links>
       </event>
-      <event id="11288" guid="f30b9d58-358a-5298-97dd-717bd2b050b4">
+      <event id="13471" guid="0a7b1a7c-3128-54ef-a48c-b0c4046773a4">
         <start>15:00</start>
         <duration>00:30</duration>
-        <slug>fosdem-2027-11288-good-docs-less-guesswork-templates-as-open-source-documentation-tooling</slug>
-        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11288-good-docs-less-guesswork-templates-as-open-source-documentation-tooling/</url>
-        <title>Good Docs, Less Guesswork: Templates as Open-Source Documentation Tooling</title>
+        <slug>fosdem-2027-13471-templates-are-the-contract-testing-agent-written-docs-with-open-tools-and-open-models</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13471-templates-are-the-contract-testing-agent-written-docs-with-open-tools-and-open-models/</url>
+        <title>Templates are the contract: testing agent-written docs with open tools and open models</title>
         <track>Tool the Docs</track>
-        <abstract>&lt;p&gt;Writing good documentation often begins with a blank page and too many unanswered questions: Who is this for? What do they need to accomplish? What background do they need? What should they do next? &lt;a href=&quot;https://www.thegooddocsproject.dev/&quot; rel=&quot;noopener noreferrer&quot;&gt;The Good Docs Project&lt;/a&gt; addresses this with a collection of open-source, community-developed templates and template guides for common documentation deliverables, including READMEs, tutorials, how-to guides, reference material, contributing guides, and style guides.&lt;/p&gt;
-&lt;p&gt;This talk presents &lt;a href=&quot;https://www.thegooddocsproject.dev/template&quot; rel=&quot;noopener noreferrer&quot;&gt;documentation templates&lt;/a&gt; as practical tooling for open-source communities. Rather than prescribing rigid documents, templates make the expectations behind good documentation visible and repeatable: they help writers structure their thinking, help reviewers give focused feedback, and help new contributors understand not only what to write, but why each section exists.&lt;/p&gt;
-&lt;p&gt;I believe this topic is timely because, despite the growing role of AI agents in reading and working with documentation, the human in the loop remains essential. The Good Docs Project templates provide an excellent foundation for creating documentation that is clear, useful, and accessible to both people and agents. The session will highlight how templates support the newcomer trying to get started, the contributor making a first change, the maintainer reviewing a pull request, and the technical writer keeping documentation sustainable.&lt;/p&gt;
+        <abstract>&lt;p&gt;Developers who never wrote a README now write AGENTS.md files, and coding agents open pull requests full of documentation. Maintainers get more docs, faster, from contributors who may not be human, and someone still has to review them: is the page complete, does it follow the project&apos;s structure, does it give readers what they need?&lt;/p&gt;
+&lt;p&gt;The Good Docs Project&apos;s user research found that people already give our templates to AI to produce first drafts. This talk treats a template as a contract that people and agents both have to meet, and asks how much of that contract open tools can check. I&apos;ll run Good Docs templates through an open source model such as OLMo, check the output with open linters like Vale and markdownlint, and show which parts of a template a machine can enforce, where the model kept to the contract and where it didn&apos;t, and how to run the same checks in CI on every docs contribution, whoever wrote it. Along the way we&apos;ll look at what agents change about how we design templates in the first place. You&apos;ll leave with a demo repo you can copy and an honest list of what still needs a human reviewer.&lt;/p&gt;
+&lt;p&gt;Links: The Good Docs Project https://www.thegooddocsproject.dev · OLMo https://allenai.org/olmo · Vale https://vale.sh · markdownlint https://github.com/DavidAnson/markdownlint · AGENTS.md https://agents.md&lt;/p&gt;
 </abstract>
         <persons>
-          <person id="2137820623">Faith Uniter Nyakerario</person>
           <person id="1872344659">Lana Novikova</person>
         </persons>
         <attachments>
@@ -8390,7 +8431,7 @@ was born!
         <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11357-automating-the-toil-not-the-community-lessons-from-localizing-opentelemetry-s-documentation/</url>
         <title>Automating the Toil, Not the Community: Lessons from Localizing OpenTelemetry&apos;s Documentation</title>
         <track>Tool the Docs</track>
-        <abstract>&lt;p&gt;AI can translate a documentation page in seconds. But translating that page might also be someone’s first contribution to an open-source project. That was how I started contributing to &lt;a href=&quot;https://opentelemetry.io/&quot; rel=&quot;noopener noreferrer&quot;&gt;OpenTelemetry&lt;/a&gt;, where I now help maintain the Spanish localization.&lt;/p&gt;
+        <abstract>&lt;p&gt;AI can translate a documentation page in seconds. But translating that page might also be someone’s first contribution to an open-source project.&lt;/p&gt;
 &lt;p&gt;This talk explores where automation helps and what we might lose by automating too much. Using examples from OpenTelemetry, we’ll look at two tasks: translating a new page and updating an existing translation when the English source changes.&lt;/p&gt;
 &lt;p&gt;Our current approach automates keeping translations up to date while keeping new translations available for people getting started. I’ll share what this could look like, from automatically detecting source changes to preparing updates for human review, and the trade-offs involved.&lt;/p&gt;
 &lt;p&gt;Attendees will leave with practical questions to help decide what to automate in their own documentation, considering both maintenance work and opportunities for new contributors.&lt;/p&gt;
@@ -11396,22 +11437,30 @@ To take it to extremes, we recently extracted the USB host-controller driver out
 &lt;p&gt;Description
 Accurate facility data underpins health planning, resource allocation and emergency response. Yet the same facility often appears under different names and locations in Ministry lists, emergency operations centre records and OpenStreetMap.&lt;/p&gt;
 &lt;p&gt;The campaign method has five steps:&lt;/p&gt;
-&lt;p&gt;Define priorities in human-centred design workshops with health workers and district health offices.
-Audit existing data from the Ministry, the statistics office and OpenStreetMap. A reusable R building block harmonises facility names across sources and shows where the gaps are.
-Train regional health offices in QGIS so they can manage their own data.
-Validate in the field with trusted local validators.
-Return the validated data to the Ministry of Health, which stays the validator of record, and save it to OpenStreetMap so later projects can build on it after programmes end.&lt;/p&gt;
+&lt;p&gt;1 - Define priorities in human-centred design workshops with health workers and district health offices.
+2 - Harmonise the naming convention between the Ministry of Health, National Statistics Office and OpenStreetMap.
+In Saint-Louis, no facility names matched exactly between the Ministry&apos;s list and the OpenStreetMap survey. Standardising abbreviations, accents and spelling began to link them, and showed which facilities still needed checking.
+3 - Support local Geospatial capacity through a QGIS workshop. Support best practice and access to newly validated OPenStreetmap data.
+4 - Validate in the field with local data stewards.
+5 - Return the validated data to the Ministry of Health, which stays the validator of record, and save it to OpenStreetMap so all projects can build on it.&lt;/p&gt;
 &lt;p&gt;Attendees will leave with:&lt;/p&gt;
-&lt;p&gt;a field-tested method and open code they can reuse in their own country or programme a model for working with a Ministry of Health as data owner while keeping the data open lessons on keeping open health data maintained over the long term: a free API tier, paid subscriptions for heavy users, and partnerships with UN agencies and donors&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A human-centred way to set local priorities: health workers and district health offices decide what matters most before any mapping starts.&lt;/li&gt;
+&lt;li&gt;A field-tested campaign method, openly documented, to adapt in their own country or programme.&lt;/li&gt;
+&lt;li&gt;A model for working with a Ministry of Health as data owner while keeping the data open.&lt;/li&gt;
+&lt;li&gt;Lessons on maintaining open health data over the long term: a free API tier, paid subscriptions for heavy users, and partnerships with UN agencies and donors.&lt;/li&gt;
+&lt;/ul&gt;
 &lt;p&gt;healthsites.io holds more than 1.3 million facility records across 204 countries. Code is BSD-3-Clause, content is CC BY 4.0 and data is ODbL 1.0. The method is described in a peer-reviewed, open-access paper (OSM Science 2023).&lt;/p&gt;
 &lt;p&gt;Links&lt;/p&gt;
 &lt;p&gt;Campaign site: https://campaigns.healthsites.io/
 healthsites.io: https://healthsites.io/
-OSM wiki, Global Healthsites Mapping Project: https://wiki.openstreetmap.org/wiki/Global_Healthsites_Mapping_Project
-Campaign site source: https://github.com/healthsites/campaign-site-2026
 Campaign method (wiki): https://github.com/healthsites/emergency-health-data/wiki/Emergency-health-mapping-campaign
-Paper: https://doi.org/10.5281/zenodo.10443334
-OpenStreetMap Senegal: https://wiki.openstreetmap.org/wiki/WikiProject_Senegal&lt;/p&gt;
+Facility name comparison, Saint-Louis 2022 (R, draft, contributions welcome): https://github.com/afrimapr/senegal-healthsites-2022/blob/main/senegal-healthsites-compare.pdf
+Source code for the comparison: https://github.com/afrimapr/senegal-healthsites-2022/blob/main/senegal-healthsites-compare.Rmd
+Campaign site source: https://github.com/healthsites/campaign-site-2026
+OSM wiki, Global Healthsites Mapping Project: https://wiki.openstreetmap.org/wiki/Global_Healthsites_Mapping_Project
+OpenStreetMap Senegal: https://wiki.openstreetmap.org/wiki/WikiProject_Senegal
+Paper: https://doi.org/10.5281/zenodo.10443334&lt;/p&gt;
 </abstract>
         <persons>
           <person id="812239142">Mark Herringer</person>
@@ -13324,6 +13373,346 @@ Expect a close look at where this design leaned hardest on Rust’s type system,
           <link href="https://github.com/zlfn/rust-gb">Rust-GB</link>
           <link href="https://github.com/llvm-z80/llvm-z80">LLVM-Z80</link>
           <link href="https://github.com/llvm-z80/rust-z80">Rust-Z80</link>
+        </links>
+      </event>
+    </room>
+    <room name="B1.315 (Lallemand)">
+      <event id="10840" guid="cb187bb2-2866-58e8-982e-c8b09fa574d9">
+        <start>09:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-10840-manyfold-a-self-hosted-federated-model-sharing-platform</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-10840-manyfold-a-self-hosted-federated-model-sharing-platform/</url>
+        <title>Manyfold: a self-hosted, federated, model sharing platform</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;&lt;a href=&quot;https://manyfold.app&quot; rel=&quot;noopener noreferrer&quot;&gt;Manyfold&lt;/a&gt; is a self-hosted web application designed for 3D model management and hosting (somewhat like having your own Thingiverse). With the recent addition of FreeCAD rendering, along with built-in slicing for FDM, SLA and CAM, it&apos;s also becoming a useful tool for the open hardware community. This talk will explain how you can use Manyfold (either self-hosted or on a public instance) to self-publish your content, share it across the Fediverse, and more!&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="705044496">James Smith</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13272" guid="4e38b20e-9e86-557e-9304-d0875eaa2aa5">
+        <start>09:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13272-drafting-code-cad-with-exact-solids-and-technical-drawings-in-gnu-octave</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13272-drafting-code-cad-with-exact-solids-and-technical-drawings-in-gnu-octave/</url>
+        <title>drafting: code-CAD with exact solids and technical drawings in GNU Octave</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;Many engineers compute a design in a numerical environment and then draw it again by hand in a CAD program. &lt;strong&gt;drafting&lt;/strong&gt; is a package for GNU Octave that keeps the whole path in one language: compute the geometry, model the part as an exact solid, turn it in a viewer, draw it to scale, and send it to a slicer for 3D printing, to CAM software for machining or to another CAD program.&lt;/p&gt;
+&lt;p&gt;Solids are exact, built on the Open CASCADE kernel: extrusions, revolutions, lofts and sweeps, booleans, fillets and chamfers. Where the kernel stops, drafting extends it: a full round, for one, replaces the end face of a wall with a half cylinder, a shape Open CASCADE&apos;s fillet refuses to make. drafting also adds standard features of its own: ISO metric threads, tapped holes and clearance holes, sized from the standards, each value cited. Parts and assemblies are written to STEP and 3MF. Drawings have a layer table, dimensions, hatches, blocks and an ISO title block; they print to scale, and they are read and written as DXF, R12 to R2018, by compiled code that needs nothing but Octave.&lt;/p&gt;
+&lt;p&gt;The talk follows one printed part from its first number to the slicer and to its drawing, shows a catalogue of standard machine parts built on drafting, and tells what a small project learns from building on Open CASCADE, including a fix of its own to Open CASCADE. drafting is free software under the GPL, runs on Linux, macOS, Windows and FreeBSD, and is indexed in the Octave Packages.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="704104551">Andreas Bertsatos</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="10954" guid="17556064-17e7-507a-880b-f8e4991bfd53">
+        <start>10:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-10954-live-coding-the-fosdem-logo-with-cad</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-10954-live-coding-the-fosdem-logo-with-cad/</url>
+        <title>Live-Coding the FOSDEM Logo with µcad</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;Code-driven parametric CAD is essential for open hardware, but in this domain, designers are often stuck between two worlds: domain specific languages like OpenSCAD with dated syntaxes and missing language primitives, or Python-based tools like CadQuery and build123d that are less expressive due to their general purpose language syntax.&lt;/p&gt;
+&lt;p&gt;µcad (mucad) started as a Rust project aimed at rethinking OpenSCAD from the ground up, evolving into its own language built specifically for CAD. It comes up with language features like first-class physical units, a static type system, a module system, modern IDE tooling and WASM support.
+In this session, instead of showing many slides, I will live-code the FOSDEM logo from scratch in µcad to show and explain how 2D sketches, 3D parts, and operators work in real time.&lt;/p&gt;
+&lt;p&gt;Following talks I gave at RustWeek 2026 and RustLab.it 2026,  I want to get in touch with the open-source CAD community to discuss real-world requirements, and figure out what features or shortcuts are still missing.&lt;/p&gt;
+&lt;p&gt;Website: https://mucad.org
+Playground: https://play.mucad.org&lt;br&gt;
+Source code: https://codeberg.org/mucad/mucad
+A live coding video of the µcad logo: https://fair.tube/w/uEv81k1Xq97SRRHBtZLQZb
+RustWeek 2026 talk: https://www.youtube.com/watch?v=Kl0aiTSDpSQ&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1532545810">Micha Winkelmann</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="12723" guid="5e415787-4e67-59ff-adb7-18257ccb53d7">
+        <start>10:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-12723-how-i-vibe-coded-a-hardware-project</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-12723-how-i-vibe-coded-a-hardware-project/</url>
+        <title>How I Vibe-Coded a Hardware Project</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;I&apos;m a software developer with over 20 years of experience, mostly working on embedded Linux and security. I also have some background in electronics, although I haven&apos;t touched a soldering iron in years.&lt;/p&gt;
+&lt;p&gt;So I decided to try an experiment: how far could I get building a hardware project with the help of AI?&lt;/p&gt;
+&lt;p&gt;The project was a weather station, with a Raspberry Pi running Linux built with the Yocto Project, remote sensors using Zephyr, and eventually battery and solar power.&lt;/p&gt;
+&lt;p&gt;Instead of following a ready-made tutorial, I used AI to help select components, help design the architecture, understand hardware constraints, write firmware, and troubleshoot problems.&lt;/p&gt;
+&lt;p&gt;But hardware introduces an interesting challenge: how do you know whether an AI recommendation is actually valid?&lt;/p&gt;
+&lt;p&gt;In this talk, I&apos;ll share what happened when AI-generated suggestions met physical reality.&lt;/p&gt;
+&lt;p&gt;We&apos;ll look at:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Choosing components&lt;/li&gt;
+&lt;li&gt;Checking compatibility&lt;/li&gt;
+&lt;li&gt;From software to electronics&lt;/li&gt;
+&lt;li&gt;Writing firmware&lt;/li&gt;
+&lt;li&gt;Debugging&lt;/li&gt;
+&lt;li&gt;The human factor&lt;/li&gt;
+&lt;/ul&gt;
+</abstract>
+        <persons>
+          <person id="1807232878">Marta Rybczynska</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="10547" guid="21db2b7e-7603-5cd4-8a25-08d71dddd5ee">
+        <start>11:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-10547-total-buzzkill-how-we-engineered-and-trained-a-bee-saving-machine</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-10547-total-buzzkill-how-we-engineered-and-trained-a-bee-saving-machine/</url>
+        <title>Total Buzzkill: How We Engineered and Trained a Bee-Saving Machine</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;Oriental hornets are wiping out Malta&apos;s beehives. They hover at the hive entrance and snatch bees as they fly home, and this autumn a single apiary in Birżebbuġa lost 30 hives.&lt;/p&gt;
+&lt;p&gt;So we gave ourselves three weeks and off-the-shelf AI tools to answer one question: could we build a turret that shoots hornets with gel balls and leaves the bees alone?&lt;/p&gt;
+&lt;p&gt;The talk follows the build in three parts:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Design it.&amp;nbsp;Claude drives FreeCAD to design a 3D-printable turret that slots together with joints borrowed from woodworking, then checks its strength with finite-element analysis.&lt;/li&gt;
+&lt;li&gt;Simulate it.&amp;nbsp;The turret, hives, bees and hornets move into a 3D simulator on an Android phone that matches our Python prototype step for step.&lt;/li&gt;
+&lt;li&gt;Train it.&amp;nbsp;Reinforcement learning teaches the turret to aim one lesson at a time, from perfect conditions to sloppy motors, scattered shots and moving targets. Our first learning method stalled, and we&apos;ll show why the second one got through.  Safety isn&apos;t left to learning: a hard-coded rule stops it firing whenever a person walks into view.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Come for the hornets, leave with the Android app and train your own turret. The tools Silicon Valley uses are now within reach of anyone in the room.
+Simulation only. No insects or beekeepers were harmed.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1807776736">James Gatt</person>
+          <person id="583729615">Joseph Trapani</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11053" guid="63b829a3-5131-57ff-be3b-edf3a6fa38de">
+        <start>11:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11053-openscan-developing-3d-scanners-since-2018</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11053-openscan-developing-3d-scanners-since-2018/</url>
+        <title>OpenScan - developing 3D Scanners since 2018</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;OpenScan started in 2018 as a low-cost, open source 3D scanner for photogrammetry. Eight years later it is a small ecosystem of hardware, Raspberry Pi firmware, optional (!) cloud processing and community-built add-ons. This talk shares what we learned along the way: design decisions, what community contributions changed, and what it really costs to keep open hardware sustainable as a small business.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="538071937">Thomas Megel</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13485" guid="43f8df8c-d7c2-57ca-a2a6-bc37fb09de35">
+        <start>12:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13485-next-level-algorithmic-differentiation-ad-of-the-open-cascade-technology-geometry-modeling-kernel</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13485-next-level-algorithmic-differentiation-ad-of-the-open-cascade-technology-geometry-modeling-kernel/</url>
+        <title>Next-level Algorithmic Differentiation (AD) of the Open CASCADE Technology geometry modeling kernel</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;Algorithmic Differentiation (AD) is applied to Open CASCADE Technology (OCCT) to enable the computation of geometric sensitivities - such as derivatives of surface nodes with respect to design parameters (e.g., control points). It is a key ingredient to gradient-based, CAD-centered Multidisciplinary Design-Analyses and Optimizations (MDAO). The differentiated CAD kernel, named &lt;a href=&quot;https://github.com/dlr-sp/adOCCT&quot; rel=&quot;noopener noreferrer&quot;&gt;adOCCT&lt;/a&gt;, is developed by a generalized integration of the AD software tools ADOL-C and CoDiPack into OCCT’s source code. The differentiation process required extensive modifications, which will be discussed in detail. Furthermore, the talk demonstrates the practical use of AD tools with adOCCT, and presents a validation for the computed geometric sensitivities for selected aeronautic configurations.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="692676083">Mladen Banovic</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13476" guid="78cb9160-2b1c-58d0-85c0-08016f3f06d1">
+        <start>12:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13476-an-affordable-open-source-3d-groundwater-flow-sensor-for-environmental-applications</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13476-an-affordable-open-source-3d-groundwater-flow-sensor-for-environmental-applications/</url>
+        <title>An affordable, open-source 3D groundwater flow sensor for environmental applications</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;Given increasing demand for groundwater from industrial and agricultural uses, data on groundwater movement are perhaps more needed than ever. Three-dimensional (3D) groundwater flow measurements can be used to track contaminant plumes, evaluate the extent of groundwater salinization, monitor the impacts of groundwater extraction, and measure rates of groundwater recharge and discharge. Groundwater flow sensors are commercially available, but cost tens of thousands of dollars each and cannot reliably measure vertical groundwater movement. To address these shortcomings, we have developed an open-source 3D groundwater flow sensor. This device generates a pulse of heat and uses an array of 24 temperature sensors to track the movement of the heat pulse. These measurements are converted into a 3D groundwater flow vector that indicates both the direction and velocity of flow. In contrast to existing systems, our device is built using a 3D-printed housing and modern manufacturing techniques. The result is a device that is at least ten times cheaper than existing sensors. We present data on the sensor&apos;s accuracy and precision, evaluated using a laboratory groundwater flow simulator. Live data from evaluation systems measuring groundwater flow in active monitoring wells will also be presented. With this affordable 3D sensor, monitoring organizations and researchers can access groundwater flow data that were previously out of reach.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="662323157">JakeHosen</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13456" guid="db07e53c-b25d-5b7a-ab3d-3cbbc2a24940">
+        <start>13:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13456-free-form-shape-modeling-using-cadquery</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13456-free-form-shape-modeling-using-cadquery/</url>
+        <title>Free-form shape modeling using CadQuery</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;CadQuery (CQ) is a scripted CAD Python library built using the OCCT kernel and the OCP wrapper. I will present its design, demonstrate its capabilities, and give an update on the project status as well as the upcoming plans. I will focus on the new free-form shape modeling capabilities that allow users to construct curves or surfaces at the control-point level. Additionally, I will show how to precisely trim and assemble such surfaces into complex solids.&lt;/p&gt;
+&lt;p&gt;[1] cadquery.org
+[2] https://github.com/CadQuery/cadquery
+[2] https://github.com/CadQuery/OCP&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1178459907">Adam Urbanczyk</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13503" guid="0cedecac-2dc3-5bbd-8c57-dd0882784cb1">
+        <start>13:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13503-occt-8-1-new-features-and-roadmap</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13503-occt-8-1-new-features-and-roadmap/</url>
+        <title>OCCT 8.1: New Features and Roadmap</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;Open CASCADE Technology (OCCT) is an open-source geometry kernel for 3D modeling, visualization, and CAD data exchange.&lt;/p&gt;
+&lt;p&gt;This talk presents OCCT 8.1, planned for January 2027, and shares an update on the project roadmap.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;OCCT 8.1: New features and changes for developers building on OCCT.&lt;/li&gt;
+&lt;li&gt;Modeling and data exchange: Improvements in modeling algorithms, meshing, and CAD interoperability.&lt;/li&gt;
+&lt;li&gt;Roadmap: What’s in development and what comes next.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Project https://github.com/Open-Cascade-SAS/OCCT
+OCCT3D https://occt3d.com/&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1357554796">Dmitrii Pasukhin</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="10546" guid="7b35defb-6800-59ee-bb1a-d0bc03645f76">
+        <start>14:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-10546-kicad-project-status</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-10546-kicad-project-status/</url>
+        <title>KiCad Project Status</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;An update on all things new with the KiCad project including version 11 features and feature goals for version 12.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1266396559">Wayne Stambaugh</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13481" guid="ef4eeb9d-8b86-563e-ab9e-421cdb9c09e3">
+        <start>14:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13481-open-source-hardware-and-digital-sovereignty</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13481-open-source-hardware-and-digital-sovereignty/</url>
+        <title>Open Source Hardware and Digital Sovereignty</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;Digital sovereignty is about keeping control of one&apos;s own destiny in the digital world. There is currently a lot of discussion on the role that Free and Open Source Software (FOSS) plays in this realm. This presentation extends the scope of that discussion to explore how lock-in affects sovereignty also in the hardware domain. It capitalises on 18 years of experience in practising Open Source Hardware (OSHW) at CERN to provide tentative answers to these questions:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;How does proprietary hardware affect sovereignty?&lt;/li&gt;
+&lt;li&gt;How can OSHW help and what are some OSHW best practices?&lt;/li&gt;
+&lt;li&gt;What to wish for in the age of Artificial Intelligence?&lt;/li&gt;
+&lt;li&gt;How to foster public/private collaboration and partnerships around OSHW?&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The presentation finishes with a call to action for practitioners of OSHW and FOSS.&lt;/p&gt;
+&lt;p&gt;https://ohwr.org/
+https://ospo.docs.cern.ch/
+https://orellut.net/posts/oshw-in-public-institutions/
+https://orellut.net/posts/foss-for-hardware-design/
+https://www.techpolicy.press/without-opensource-hardware-there-is-no-eu-tech-sovereignty/&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="896838935">Javier Serrano</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13493" guid="447d789d-2e98-5481-9328-11a914c67a0b">
+        <start>15:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13493-community-led-hardware-development-with-the-openflexure-microscope</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13493-community-led-hardware-development-with-the-openflexure-microscope/</url>
+        <title>Community-Led Hardware Development with the OpenFlexure Microscope</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;What happens when you empower every user of a scientific instrument to become a hardware developer?&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;https://openflexure.org/projects/microscope/&quot; rel=&quot;noopener noreferrer&quot;&gt;OpenFlexure Microscope&lt;/a&gt; is a high-performance, open-source scientific instrument built using customisable &lt;a href=&quot;https://openscad.org/&quot; rel=&quot;noopener noreferrer&quot;&gt;OpenSCAD&lt;/a&gt; designs, 3D printing and widely available components. Its development has been shaped by an international community of doctors, teachers, researchers, engineers and hobbyists. Community feedback, new ideas and the integration of carefully characterised hardware have helped transform the microscope into an increasingly capable, accessible and versatile scientific instrument. With high-resolution imaging, automated sample positioning and autofocus, the microscope now underpins a growing body of &lt;a href=&quot;https://openflexure.org/about/publications&quot; rel=&quot;noopener noreferrer&quot;&gt;peer-reviewed research&lt;/a&gt; spanning medical research, life sciences and optical physics.&lt;/p&gt;
+&lt;p&gt;The same design principles that have enabled the microscope to evolve also make it a platform for further hardware development. Our community continues to explore experimental designs, alternative components and entirely new applications, which we actively support, share and learn from.&lt;/p&gt;
+&lt;p&gt;In this talk, we will take a whistle-stop tour of the OpenFlexure hardware ecosystem, showcasing how community contributions and hardware integration have improved the microscope itself, as well as some of the more unexpected directions the hardware has taken, from atomic force microscopy (AFM) and micron-scale 3D printing with RepRapMicron (µRepRap) to hardware adapted for low Earth orbit.&lt;/p&gt;
+&lt;p&gt;From developing a scientific instrument and working towards medical certification to supporting a community with the freedom to modify the hardware in ways we never imagined, we will explore how all of this is part of what makes OpenFlexure the open hardware platform it is today.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="812652652">Joe Knapper</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13469" guid="669569ee-0183-519a-8c8d-c3ac1a2af82e">
+        <start>15:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13469-slow-and-steady-progressing-towards-an-open-source-flow-battery-and-the-tools-needed-for-its-development</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13469-slow-and-steady-progressing-towards-an-open-source-flow-battery-and-the-tools-needed-for-its-development/</url>
+        <title>Slow and steady: progressing towards an open-source flow battery and the tools needed for its development</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;The &lt;a href=&quot;https://fbrc.dev&quot; rel=&quot;noopener noreferrer&quot;&gt;Flow Battery Research Collective&lt;/a&gt; has been working to develop open-source battery hardware for stationary storage applications. A scrappy collective distributed far and wide, we rely on open source tools to perform our R&amp;amp;D in bare-bones electrochemistry labs that we’ve built ourselves. While we don’t (yet!) have a system that can power your house (often the first question people ask), we have developed a robust standardized &lt;a href=&quot;https://codeberg.org/FBRC/RFB-dev-kit&quot; rel=&quot;noopener noreferrer&quot;&gt;kit&lt;/a&gt; for performing flow and static battery tests that has been externally replicated both inside and outside of academia, have studied various chemistries, and we have become the active maintainers of a separate open-source &lt;a href=&quot;https://codeberg.org/FBRC/mystat&quot; rel=&quot;noopener noreferrer&quot;&gt;potentiostat&lt;/a&gt; for electrochemical measurements . We would also like to share the roadmap we have to research promising all-iron flow battery electrolytes and larger cell designs, made possible by a recent &lt;a href=&quot;https://nlnet.nl/project/HybridFlowBattery/&quot; rel=&quot;noopener noreferrer&quot;&gt;grant&lt;/a&gt; from NLnet . Finally, we’d like to briefly give some insight into our initial adventure into commercializing some of our work in order to fund our research activities through the creation of a small open-hardware &lt;a href=&quot;https://smithandfernandezlabs.com&quot; rel=&quot;noopener noreferrer&quot;&gt;business&lt;/a&gt; by the main developers.&lt;/p&gt;
+&lt;p&gt;Anyone curious is welcome to participate and say hello on our &lt;a href=&quot;https://fbrc.nodebb.com&quot; rel=&quot;noopener noreferrer&quot;&gt;forum&lt;/a&gt;!&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="597746067">Kirk Smith</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11915" guid="c1d00327-2838-54d9-bb61-801abd2d3551">
+        <start>16:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11915-tiny-fabulous-fpga-boat-edition</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11915-tiny-fabulous-fpga-boat-edition/</url>
+        <title>Tiny FABulous FPGA – BOAT Edition</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;Tiny FABulous FPGA is an open-source FPGA down to the silicon.&lt;/p&gt;
+&lt;p&gt;Previous versions were taped out on all three types of Tiny Tapeout shuttle (ihp-sg13, sky130, and gf180mcu). In this talk, I will introduce a version of Tiny FABulous FPGA for BOAT. Tiny Tapeout BOAT (Best Of All Time) is a chip comprised of a curated selection of the best open-source silicon designs from the Tiny Tapeout community.&lt;/p&gt;
+&lt;p&gt;For BOAT, I upgraded Tiny FABulous FPGA to be better than ever: The FPGA fabric features 128 logic cells (LUT4 + FF) and 4 SRAMs (256x8) with initialization mechanism. It also uses the new, community-created standard cell library, which allows for a lower core voltage and higher clock frequencies. This is sufficient to implement digital designs that display cool graphics via VGA or do whatever else you would like – it&apos;s reconfigurable, after all!&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="2152418579">Leo Moser</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+          <link href="https://github.com/mole99/tt-fabulous-boat-26">The repository for Tiny FABulous FPGA (BOAT 26)</link>
+          <link href="https://tinytapeout.com/news/ttboat26/">Tiny Tapeout News about BOAT 2026</link>
+        </links>
+      </event>
+      <event id="12998" guid="72fe5000-fc7a-58da-be4e-c74b8b93f41a">
+        <start>16:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-12998-freecad-for-fixed-wing-drone-design-and-production</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-12998-freecad-for-fixed-wing-drone-design-and-production/</url>
+        <title>FreeCAD for Fixed Wing Drone Design and Production</title>
+        <track>Open Hardware and CAD/CAM</track>
+        <abstract>&lt;p&gt;In the past year I&apos;ve been developing some fixed wing plane designs, from small free flight models to larger drone designs. FreeCAD has numerous new tools and environments that enable the design process to be quite innovative: open macro&apos;s enabling the importing of selig format airfoil files - through to Curved Array tools that help the design of complex wing elements.  Also FreeCAD increasingly has new tooling to enable the production of small fixed wing drones. In this talk we&apos;ll discuss not only how FreeCAD enabled the design of FoamO https://codeberg.org/concretedog/FoamO, an open source 4 axis CNC foam cutting machine, but also how the community developed &quot;FoamCut&quot; workbench add on creates a GUI CAM approach for toolpath creation enabling lightweight and highly accurate parts to be produced.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1920747896">jo hinchliffe</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
         </links>
       </event>
     </room>
@@ -18595,6 +18984,7 @@ the system that are running upstream or moving upstream.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1577552847">Bryan O&apos;Donoghue</person>
+          <person id="2102645613">Vladimir Zapolskiy</person>
         </persons>
         <attachments>
         </attachments>
@@ -18639,6 +19029,123 @@ the system that are running upstream or moving upstream.&lt;/p&gt;
       </event>
     </room>
     <room name="UB2.147">
+      <event id="13517" guid="9668329a-e73b-54b6-928d-66317af4b31e">
+        <start>09:15</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13517-a-truly-programmable-radio</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13517-a-truly-programmable-radio/</url>
+        <title>A Truly Programmable Radio !</title>
+        <track>Amateur Radio</track>
+        <abstract>&lt;p&gt;Take a small Linux System-On-Module, add a small HF receiver, add your application, and you have a standalone radio you can program and connect to your laptop or mobile phone. Plug a battery, let it receive and run your HF application on its own. This is not &quot;yet another SDR&quot;, this is a truly programmable radio, running Linux, even when you are away.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="215964878">Sylvain Azarian - F4GKR</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11892" guid="580c809e-52fc-5671-a475-dc8e9ec8a981">
+        <start>09:50</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11892-openrtx-project-status-update</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11892-openrtx-project-status-update/</url>
+        <title>OpenRTX project status update</title>
+        <track>Amateur Radio</track>
+        <abstract>&lt;p&gt;Since its introduction at FOSDEM 2024 and the follow-up presentation in 2025, the OpenRTX project has continued to evolve: this talk will present the current state of the project and review the most significant developments since the previous FOSDEM presentation.&lt;/p&gt;
+&lt;p&gt;In the presentation we will cover the evolution of supported hardware platforms, improvements to the firmware infrastructure, the progress in the M17 implementation as well as the experimental support for other digital modes like APRS, P25 and TETRA. We will also look at the project&apos;s current development priorities, upcoming features and opportunities for community contributions.&lt;/p&gt;
+&lt;p&gt;The goal is to provide a practical snapshot of OpenRTX today: what works, what has changed, what remains challenging, and what comes next.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1054731234">Silvano Seva</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13522" guid="0f088a91-f8d8-543d-9923-59f1f3c6ebad">
+        <start>10:25</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13522-reception-decoding-and-processing-of-high-resolution-satellite-imagery-other-things-satdump</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13522-reception-decoding-and-processing-of-high-resolution-satellite-imagery-other-things-satdump/</url>
+        <title>Reception, Decoding and processing of high resolution satellite imagery &amp; other things (SatDump)</title>
+        <track>Amateur Radio</track>
+        <abstract>&lt;p&gt;SatDump supports a vast array of satellite downlinks from Low-Earth Orbit to Deep-Space, and it usually always follows roughly the same process : Reception with an SDR, demodulation, decoding and then parsing the received data and further processing it into something usable. However, when it comes to much higher resolutions there&apos;s further challenges involved, in large due to differently operational schemes onboard these satellites, the amount of data and the way those instruments function. This talk will begin with a more general introduction to the project to then focus on the specifics challenges of processing this specific type of data.&lt;/p&gt;
+&lt;p&gt;https://satdump.org
+https://github.com/SatDump/SatDump&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1730536558">Alan</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13529" guid="1b340a88-25e7-55aa-b434-5d7ecfe4591b">
+        <start>11:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13529-3d-printing-for-microwave-and-millimeter-wave-amateur-radio-techniques-materials-and-early-experiences</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13529-3d-printing-for-microwave-and-millimeter-wave-amateur-radio-techniques-materials-and-early-experiences/</url>
+        <title>3D printing for microwave and millimeter-wave amateur radio: techniques, materials, and early experiences</title>
+        <track>Amateur Radio</track>
+        <abstract>&lt;p&gt;Additive manufacturing has reached the point where amateurs can print useful microwave and millimeter-wave hardware at home or order it from a service bureau: lenses, radomes, feed horns, waveguide components, fixtures and absorbers. This talk is a brief, practical overview of the options and of one amateur&apos;s experience with them so far.&lt;/p&gt;
+&lt;p&gt;The first part surveys the techniques and materials and where each fits: FDM [1] with standard and engineering filaments, including low-loss dielectrics and EMI [2] shielding filaments; resin printing for fine features, absorbers and plating masters; and metal printing for waveguide parts. The second part covers my own work in progress: characterizing printed dielectrics and EMI shielding filaments with surplus and home-built test fixtures, a waveguide transition printed in stainless steel, printed dielectric lenses for a mm-wave feed horn, and planned tests of printed horns metallized with conductive spray paint and plating.&lt;/p&gt;
+&lt;p&gt;This talk presents early results, lessons learned about printing for RF, and what remains to be done, with the aim of helping others start their own experiments.&lt;/p&gt;
+&lt;p&gt;My 3D printer profiles developed for this and other projects: https://github.com/xjamesmorris/fff-profiles
+Calibration &amp;amp; test models: https://www.printables.com/@James_W7TXT&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;[1] Fused Deposition Modeling (FDM) aka FFF, the most common form of hobby 3D printing.&lt;/em&gt;
+&lt;em&gt;[2] Electromagnetic Interference (EMI), unwanted RF signals &amp;amp; noise.&lt;/em&gt;&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="815604982">James Morris</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="12023" guid="a0aed36a-153c-5b70-8e17-5367be24d3dd">
+        <start>11:35</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-12023-grc-agent-an-open-source-llm-agent-that-edits-your-gnu-radio-flowgraph</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-12023-grc-agent-an-open-source-llm-agent-that-edits-your-gnu-radio-flowgraph/</url>
+        <title>GRC-Agent: an open-source LLM agent that edits your GNU Radio flowgraph</title>
+        <track>Amateur Radio</track>
+        <abstract>&lt;p&gt;GRC-Agent is an open-source (AGPL) LLM agent built into GNU Radio Companion. A chat sidebar sits beside the canvas, and the agent works directly on the live flowgraph GRC is drawing. It finds the right blocks in your installed catalog, out-of-tree modules included, then wires and configures them. Each edit is validated by GRC itself and applied as one transaction once you approve it. It runs the flowgraph through GRC&apos;s own Execute button, reads the console output, and measures captured samples to confirm the result does what you asked. It works with local models through Ollama or llama.cpp, or with hosted models.&lt;/p&gt;
+&lt;p&gt;The talk is built around a live demo on a laptop and an ADALM-Pluto. We go from a one-sentence request to a working FM receiver, fix a broken flowgraph, and modify an existing one, all on the canvas in front of you. Then we cover how it works and what was hard. General-purpose language models write convincing GNU Radio that doesn&apos;t run: invented block names, Hz where radians per sample are expected, mismatched types and sample rates. We&apos;ll show how GRC-Agent makes the model reliable by grounding every step in GNU Radio itself, through its block catalog, type system, validator and runner, and what we learned building it.&lt;/p&gt;
+&lt;p&gt;Code: https://github.com/qoherent/grc-agent&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="640825154">Muq Hussain</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="10550" guid="f9672d72-0f98-58f1-aab2-b459fe4d0b08">
+        <start>12:10</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-10550-radiant-radio-amateur-delay-tolerant-interplanetary-networking-testbed</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-10550-radiant-radio-amateur-delay-tolerant-interplanetary-networking-testbed/</url>
+        <title>RADIANT — Radio Amateur Delay-tolerant Interplanetary Networking Testbed</title>
+        <track>Amateur Radio</track>
+        <abstract>&lt;p&gt;From amateur packet radio to CubeSat relay to cislunar networking.&lt;/p&gt;
+&lt;p&gt;RADIANT brings Delay-Tolerant Networking (DTN) to amateur radio, enabling store-and-forward messaging across disrupted links from terrestrial ground stations to Low Earth Orbit (LEO) and ultimately to cislunar space
+https://radiant.amsat-uk.org&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="2053925382">David Johnson</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
       <event id="10549" guid="1a602efa-7416-5d3d-8ec0-f97f3f6697dd">
         <start>13:15</start>
         <duration>00:20</duration>
@@ -21910,6 +22417,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
 </abstract>
         <persons>
           <person id="1745710989">Kathy Giori</person>
+          <person id="2165837557">Bjarke Gotfredsen</person>
         </persons>
         <attachments>
         </attachments>
