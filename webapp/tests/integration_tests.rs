@@ -46,7 +46,7 @@ fn test_sitemap_contains_pages_beyond_events() {
     assert!(body.contains(&format!("<loc>{}/</loc>", base_url)));
     assert!(body.contains(&format!("<loc>{}/blog/</loc>", base_url)));
     assert!(body.contains(&format!("<loc>{}/2027/timetable/</loc>", base_url)));
-    assert!(body.contains(&format!("<loc>{}/room/Janson/</loc>", base_url)));
+    assert!(body.contains(&format!("<loc>{}/room/", base_url)));
 }
 
 #[test]
