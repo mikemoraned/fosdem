@@ -1,4 +1,4 @@
-# Completed Slices: FOSDEM 2025
+# Completed Slices: 2025
 
 ## up to date, and repeatable
 

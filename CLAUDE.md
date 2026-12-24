@@ -47,8 +47,9 @@ A Stop hook enforces this. [prose-gate](https://github.com/mikemoraned/prose-gat
 Work is planned as slices, in `docs/`:
 
 - `docs/current-slice.md` — the slice in progress and its remaining tasks
-- `docs/next-slices.md` — upcoming slices, grouped by milestone
-- `docs/completed-slices-<year>.md` — the finished slices of each year's conference
+- `docs/next-slices.md` — upcoming slices, grouped by milestone. Each milestone is a year's
+  conference, named by its year, such as `2027`
+- `docs/completed-slices-<milestone>.md` — the finished slices of each milestone
 
 `/choose-slice`, `/decompose-slice` and `/complete-slice` work on these files.
 

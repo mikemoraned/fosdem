@@ -1,4 +1,4 @@
-# Completed Slices: FOSDEM 2024
+# Completed Slices: 2024
 
 ## similar events from embeddings
 
