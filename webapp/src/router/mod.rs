@@ -48,6 +48,9 @@ pub async fn app_state(
             year: current_year,
             selectable_years,
             updated_at: started_at,
+            events_updated_at: shared::model::Import::load(model_dir)
+                .unwrap()
+                .events_updated_at,
         },
         blog_index: Arc::new(BlogIndex::load_from_dir(blog_content_dir).unwrap()),
     }

@@ -6,9 +6,9 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use axum_extra::{headers, TypedHeader};
-use chrono::NaiveTime;
+use chrono::{DateTime, NaiveTime, Utc};
 use shared::queryable::Queryable;
-use sitemap_rs::jiff::{tz::TimeZone, Timestamp};
+use sitemap_rs::jiff::{tz::TimeZone, Timestamp, Zoned};
 use sitemap_rs::url::Url;
 use sitemap_rs::url_set::UrlSet;
 
@@ -63,22 +63,24 @@ pub async fn sitemap(
     }
 
     let event_urls = events.into_iter().map(|event| {
-        Url::builder(format!(
+        let mut builder = Url::builder(format!(
             "{}/{}/event/{}/",
             base_url,
             event.id.year(),
             event.id.event_in_year()
-        ))
-        .build()
-        .unwrap()
+        ));
+        if event.year == state.current_fosdem.year {
+            if let Some(last_modified) = last_modified(state.current_fosdem.events_updated_at) {
+                builder.last_modified(last_modified);
+            }
+        }
+        builder.build().unwrap()
     });
 
     let blog_urls = state.blog_index.all_posts().iter().map(|post| {
         let mut builder = Url::builder(format!("{}{}", base_url, post.url_path()));
-        if let Ok(timestamp) =
-            Timestamp::from_second(post.date.and_time(NaiveTime::MIN).and_utc().timestamp())
-        {
-            builder.last_modified(timestamp.to_zoned(TimeZone::UTC));
+        if let Some(last_modified) = last_modified(post.date.and_time(NaiveTime::MIN).and_utc()) {
+            builder.last_modified(last_modified);
         }
         builder.build().unwrap()
     });
@@ -110,4 +112,10 @@ pub async fn sitemap(
         buf,
     )
         .into_response()
+}
+
+fn last_modified(at: DateTime<Utc>) -> Option<Zoned> {
+    Timestamp::from_second(at.timestamp())
+        .ok()
+        .map(|timestamp| timestamp.to_zoned(TimeZone::UTC))
 }

@@ -33,8 +33,9 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
 - [x] Make an event's `<lastmod>` meaningful. It was `current_fosdem.updated_at`, the server's start
   time, so every event, 2024's included, claimed to change on each deploy or restart. Events now
   omit `<lastmod>`, since no reliable timestamp exists yet
-- [ ] Record a timestamp when `import_events` runs, and use it as the `<lastmod>` of the current
-  year's events
+- [x] Record a timestamp when `import_events` runs, and use it as the `<lastmod>` of the current
+  year's events. The timestamp, in `import.json`, moves only when a run changes `events.json`, so
+  a run that changes nothing leaves `<lastmod>` alone
 - [x] Drop `<changefreq>` and `<priority>`. Google ignores both, Bing makes light use of them, and
   dropping them shrinks the file by about 35%
 - [x] Add `<link rel="canonical">` to event pages, and canonicalise or permanently redirect the

@@ -1,14 +1,9 @@
-use std::{
-    fs::File,
-    io::{BufWriter, Write},
-    path::PathBuf,
-    vec,
-};
+use std::{path::PathBuf, vec};
 
-use chrono::{NaiveDate, NaiveTime, Timelike};
+use chrono::{DateTime, NaiveDate, NaiveTime, Timelike, Utc};
 use clap::Parser;
 use content::pentabarf::{Attachment, Schedule};
-use shared::model::{self, Event};
+use shared::model::{self, Event, Import};
 use tracing::{debug, info, warn};
 use url::Url;
 use xmlserde::xml_deserialize_from_str;
@@ -75,12 +70,41 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let event_path = args.model_dir.join("events").with_extension("json");
-    let event_file = File::create(event_path)?;
-    let mut writer = BufWriter::new(event_file);
-    serde_json::to_writer_pretty(&mut writer, &model_events)?;
-    writer.flush()?;
+    let events_json = serde_json::to_string_pretty(&model_events)?;
+    let previous_events_json = std::fs::read_to_string(&event_path).ok();
+    let previous_import = Import::load(&args.model_dir).ok();
+    let import = Import {
+        events_updated_at: events_updated_at(
+            previous_events_json.as_deref(),
+            previous_import.as_ref(),
+            &events_json,
+            Utc::now(),
+        ),
+    };
+    info!("Events last updated at {}", import.events_updated_at);
+    std::fs::write(&event_path, &events_json)?;
+    std::fs::write(
+        Import::path(&args.model_dir),
+        serde_json::to_string_pretty(&import)?,
+    )?;
 
     Ok(())
+}
+
+fn events_updated_at(
+    previous_events_json: Option<&str>,
+    previous_import: Option<&Import>,
+    events_json: &str,
+    now: DateTime<Utc>,
+) -> DateTime<Utc> {
+    match (previous_events_json, previous_import) {
+        (Some(previous_events_json), Some(previous_import))
+            if previous_events_json == events_json =>
+        {
+            previous_import.events_updated_at
+        }
+        _ => now,
+    }
 }
 
 fn apply_fixups(event: &mut Event, year: u32) -> Result<(), Box<dyn std::error::Error>> {
@@ -170,6 +194,44 @@ mod tests {
     #[test]
     fn test_parse_into_minutes_max_value() {
         assert_eq!((23 * 60) + 59, parse_into_minutes("23:59").unwrap());
+    }
+
+    const EARLIER: &str = "2026-12-01T09:00:00Z";
+    const NOW: &str = "2026-12-24T12:00:00Z";
+
+    fn at(timestamp: &str) -> DateTime<Utc> {
+        timestamp.parse().unwrap()
+    }
+
+    #[test]
+    fn test_events_updated_at_keeps_previous_when_events_unchanged() {
+        let previous_import = Import {
+            events_updated_at: at(EARLIER),
+        };
+        assert_eq!(
+            at(EARLIER),
+            events_updated_at(Some("[1]"), Some(&previous_import), "[1]", at(NOW))
+        );
+    }
+
+    #[test]
+    fn test_events_updated_at_is_now_when_events_changed() {
+        let previous_import = Import {
+            events_updated_at: at(EARLIER),
+        };
+        assert_eq!(
+            at(NOW),
+            events_updated_at(Some("[1]"), Some(&previous_import), "[2]", at(NOW))
+        );
+    }
+
+    #[test]
+    fn test_events_updated_at_is_now_without_previous_import() {
+        assert_eq!(
+            at(NOW),
+            events_updated_at(Some("[1]"), None, "[1]", at(NOW))
+        );
+        assert_eq!(at(NOW), events_updated_at(None, None, "[1]", at(NOW)));
     }
 
     #[test]

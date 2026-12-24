@@ -3,6 +3,7 @@ use nalgebra::DVector;
 use openai_dive::v1::resources::embedding::{EmbeddingOutput, EmbeddingResponse};
 use serde::{Deserialize, Serialize};
 use std::fmt::{Display, Formatter};
+use std::path::{Path, PathBuf};
 use url::Url;
 
 #[derive(Debug, Clone)]
@@ -10,6 +11,23 @@ pub struct CurrentFosdem {
     pub year: u32,
     pub selectable_years: Vec<u32>,
     pub updated_at: DateTime<Utc>,
+    pub events_updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
+pub struct Import {
+    pub events_updated_at: DateTime<Utc>,
+}
+
+impl Import {
+    pub fn path(model_dir: &Path) -> PathBuf {
+        model_dir.join("import").with_extension("json")
+    }
+
+    pub fn load(model_dir: &Path) -> Result<Import, Box<dyn std::error::Error>> {
+        let json = std::fs::read_to_string(Import::path(model_dir))?;
+        Ok(serde_json::from_str(&json)?)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
