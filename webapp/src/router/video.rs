@@ -9,6 +9,7 @@ use serde::Deserialize;
 use shared::model::{self, Event};
 use validator::Validate;
 
+use super::error::RouteError;
 use crate::state::AppState;
 use shared::queryable::Queryable;
 
@@ -30,12 +31,9 @@ struct EventVideoTemplate {
 pub async fn event_video(
     State(state): State<AppState>,
     Path((year, event_in_year_id)): Path<(u32, u32)>,
-) -> axum::response::Result<Html<String>> {
-    match state
-        .queryable
-        .find_event_by_id(model::EventId::new(year, event_in_year_id))
-        .await
-    {
+) -> Result<Html<String>, RouteError> {
+    let event_id = model::EventId::new(year, event_in_year_id);
+    match state.queryable.find_event_by_id(event_id).await {
         Ok(Some(event)) => {
             let page = EventVideoTemplate {
                 event,
@@ -44,7 +42,8 @@ pub async fn event_video(
             let html = page.render().unwrap();
             Ok(Html(html))
         }
-        _ => Err("failed".into()),
+        Ok(None) => Err(RouteError::EventNotFound(event_id)),
+        Err(error) => Err(RouteError::EventLookupFailed(error)),
     }
 }
 

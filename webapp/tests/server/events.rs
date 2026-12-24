@@ -6,6 +6,9 @@ use test_shared::{
 
 use crate::support::{app, get};
 
+const MISSING_EVENT_PATH: &str = "/2027/event/999999/";
+const MISSING_EVENT_VIDEO_PATH: &str = "/2027/video/999999/";
+
 #[tokio::test]
 async fn test_2025_content_in_backwards_compatible_place() {
     let app = app().await;
@@ -40,6 +43,20 @@ async fn test_event_has_canonical_link() {
     assert!(reply.text().contains(&format!(
         "<link rel=\"canonical\" href=\"http://localhost{EVENT_ID_2025_CANONICAL_PATH}\">"
     )));
+}
+
+#[tokio::test]
+async fn test_missing_event_answers_404() {
+    let reply = get(&app().await, MISSING_EVENT_PATH).await;
+
+    assert_eq!(reply.status, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn test_missing_event_video_answers_404() {
+    let reply = get(&app().await, MISSING_EVENT_VIDEO_PATH).await;
+
+    assert_eq!(reply.status, StatusCode::NOT_FOUND);
 }
 
 #[tokio::test]

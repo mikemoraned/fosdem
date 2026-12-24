@@ -4,9 +4,9 @@ use axum::{
     response::{Html, Redirect},
 };
 use axum_extra::{headers, TypedHeader};
-use tracing::warn;
 
 use super::base_url::base_url_from_host;
+use super::error::RouteError;
 use crate::filters;
 use crate::state::AppState;
 use serde::Deserialize;
@@ -42,7 +42,7 @@ pub async fn event(
     TypedHeader(host): TypedHeader<headers::Host>,
     State(state): State<AppState>,
     Path((year, event_in_year_id)): Path<(u32, u32)>,
-) -> axum::response::Result<Html<String>> {
+) -> Result<Html<String>, RouteError> {
     // TODO: this is all a bit contorted, for a couple of reasons:
     // - InMemoryOpenAIQueryable should really natively support finding related events, as opposed to
     // us having to find by event.title in `find_related_events`
@@ -67,8 +67,7 @@ pub async fn event(
         let html = page.render().unwrap();
         Ok(Html(html))
     } else {
-        warn!("Could not find event: {}", event_id);
-        Err("Could not find event".into())
+        Err(RouteError::EventNotFound(event_id))
     }
 }
 

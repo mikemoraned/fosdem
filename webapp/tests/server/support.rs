@@ -34,8 +34,12 @@ impl Reply {
 }
 
 pub async fn app() -> Router {
+    app_with(Box::new(CapturedQueryEmbedder)).await
+}
+
+pub async fn app_with(query_embedder: Box<dyn QueryEmbedder>) -> Router {
     let state = app_state(
-        Box::new(CapturedQueryEmbedder),
+        query_embedder,
         &in_repo("shared/data/model"),
         &None,
         &in_repo("blog/content/posts"),
@@ -89,5 +93,15 @@ impl QueryEmbedder for CapturedQueryEmbedder {
         let response: EmbeddingResponse =
             serde_json::from_str(&captured).expect("a captured EmbeddingResponse");
         OpenAIEmbedding::embedding_from_response(&response)
+    }
+}
+
+#[derive(Debug)]
+pub struct FailingQueryEmbedder;
+
+#[async_trait]
+impl QueryEmbedder for FailingQueryEmbedder {
+    async fn embed(&self, _query: &str) -> Result<OpenAIVector, Box<dyn std::error::Error>> {
+        Err("no embedding".into())
     }
 }

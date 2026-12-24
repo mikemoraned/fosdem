@@ -1,3 +1,4 @@
+use super::error::RouteError;
 use crate::filters;
 use crate::state::AppState;
 use askama::Template;
@@ -23,8 +24,11 @@ pub struct RoomIdParam(String);
 pub async fn room(
     State(state): State<AppState>,
     Path(RoomIdParam(room_id)): Path<RoomIdParam>,
-) -> axum::response::Result<Html<String>> {
+) -> Result<Html<String>, RouteError> {
     let all_events = state.queryable.load_all_events().await.unwrap();
+    if !all_events.iter().any(|e| e.room == room_id) {
+        return Err(RouteError::RoomNotFound(RoomId::new(room_id)));
+    }
     let mut events: Vec<Event> = all_events
         .into_iter()
         .filter(|e| e.room == room_id && e.year == state.current_fosdem.year)

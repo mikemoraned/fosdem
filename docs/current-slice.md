@@ -90,11 +90,13 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   findings to "tidy the web app", which holds them already: `current_event`, `RoomId` and finding
   related events
 - [ ] Make the surveyed changes, only after the survey lands
-  - [ ] Give `webapp`'s routes a `thiserror` error that maps each failure to a status. Axum turns
+  - [x] Give `webapp`'s routes a `thiserror` error that maps each failure to a status. Axum turns
     a `&str` error into a 200 response, so these answer 200 today:
-    - [ ] a missing event, in the `event` and `video` routes
-    - [ ] a failed search
-    - [ ] an unknown room, which renders an empty page
+    - [x] a missing event, in the `event` and `video` routes
+    - [x] a failed search
+    - [x] an unknown room, which renders an empty page. A room is unknown when no event of any
+      year uses it. A room that only earlier years use still renders, since their event pages
+      and timetables link to it
   - [ ] Replace `Box<dyn std::error::Error>` and string errors with `thiserror` enums outside the
     binaries. This covers `shared`, `content`'s library modules, `webapp/src/router/base_url.rs`,
     `fly/src/tracing.rs` and `planning`'s `AllocationError`, which implements no `Error`

@@ -17,6 +17,7 @@ use crate::state::AppState;
 mod base_url;
 mod blog;
 mod bookmark;
+mod error;
 mod event;
 mod health;
 mod index;

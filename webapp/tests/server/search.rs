@@ -1,7 +1,7 @@
 use axum::http::StatusCode;
 use test_shared::{event_id_as_anchor_text, EVENT_ID_2025, EVENT_ID_2026, SEARCH_TERM};
 
-use crate::support::{app, get};
+use crate::support::{app, app_with, get, FailingQueryEmbedder};
 
 async fn assert_any_year_search(path_and_query: &str) {
     let reply = get(&app().await, path_and_query).await;
@@ -34,6 +34,17 @@ async fn test_search_for_2025_only() {
     let body = reply.text();
     assert!(body.contains(&event_id_as_anchor_text(EVENT_ID_2025)));
     assert!(!body.contains(&event_id_as_anchor_text(EVENT_ID_2026)));
+}
+
+#[tokio::test]
+async fn test_failed_search_answers_500() {
+    let reply = get(
+        &app_with(Box::new(FailingQueryEmbedder)).await,
+        &format!("/search?q={SEARCH_TERM}&limit=20"),
+    )
+    .await;
+
+    assert_eq!(reply.status, StatusCode::INTERNAL_SERVER_ERROR);
 }
 
 #[tokio::test]

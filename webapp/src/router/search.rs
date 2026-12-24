@@ -12,6 +12,7 @@ use shared::model::{Event, SearchItem};
 use tracing::info;
 use validator::Validate;
 
+use super::error::RouteError;
 use crate::filters;
 use crate::state::AppState;
 use shared::queryable::Queryable;
@@ -56,7 +57,7 @@ struct SearchTemplate {
 pub async fn search(
     State(state): State<AppState>,
     Valid(Query(params)): Valid<Query<SearchParams>>,
-) -> axum::response::Result<Html<String>> {
+) -> Result<Html<String>, RouteError> {
     info!("search params: {:?}", params);
     match state
         .queryable
@@ -76,6 +77,6 @@ pub async fn search(
             let html = page.render().unwrap();
             Ok(Html(html))
         }
-        Err(_) => Err("search failed".into()),
+        Err(error) => Err(RouteError::SearchFailed(error)),
     }
 }
