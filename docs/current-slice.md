@@ -56,6 +56,29 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   [lookout's Justfile](https://github.com/mikemoraned/geo/blob/main/apps/lookout/Justfile) does.
   The global `export` runs `op read` for every recipe, so `just test` needs 1Password and fails
   without it
+- [ ] Run the web app's integration tests against the app built in the test, so `just test` needs
+  no separately started `webapp`. The tests call the `Router` without a port, as
+  [lookout](https://github.com/mikemoraned/geo/tree/main/apps/lookout/crates/server/tests/server)'s
+  server tests do
+  - [ ] Build the app in each test with `app_state` and `router`, and send each request through
+    `tower`'s `oneshot`. A `support` module holds the `get` helper and the reply it returns, as
+    lookout's `support.rs` does. The tests become `#[tokio::test]`s. Under nextest, which runs
+    each test in its own process, each test loads the model files, about 40 MB
+  - [ ] Give each request a `Host` header of `localhost`. The sitemap, `robots.txt` and the event
+    routes read it, and a request built in the test carries none
+  - [ ] Find the model, blog posts and assets from `CARGO_MANIFEST_DIR`, not the working
+    directory. Tests run in `webapp/`, where `ServeDir::new("assets")` finds nothing. Pass the
+    assets directory to `router`, as lookout's `build_app` takes its site directory
+  - [ ] Move `/health` from `fly.rs` into `webapp::router`, so the app built in the test answers it
+  - [ ] Give search a stand-in for OpenAI, which needs a key. The three search tests embed their
+    query through OpenAI. A stand-in that answers with a captured OpenAI embedding of the search
+    term keeps the results the same as OpenAI's. `AppState` holds a concrete
+    `InMemoryOpenAIQueryable`, so the stand-in replaces the step that embeds the query. In
+    lookout, `ScriptedAuthStore` stands in for the passkey store in the same way
+  - [ ] Keep a few checks of the deployed sites for `test_staging` and `test_prod`, as tests that
+    send real requests to `TEST_BASE_URL`. A search among them checks OpenAI, which the stand-in
+    replaces in `just test`. As in lookout, name them `end_to_end`, so `just test` leaves them out
+    and a recipe of their own runs them
 
 #### The shared rules
 
