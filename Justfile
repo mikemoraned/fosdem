@@ -15,6 +15,14 @@ claude:
 
 prerequisites:
     cargo install --git https://github.com/mikemoraned/prose-gate
+    cargo install --git https://github.com/mikemoraned/doclinks
+
+test: test-doc-links
+    cargo test --release
+
+# Check that every link between the docs resolves.
+test-doc-links:
+    doclinks .
 
 fresh_test:
     cargo clean

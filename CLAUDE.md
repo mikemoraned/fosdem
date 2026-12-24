@@ -61,4 +61,6 @@ message for review, and commit only once the user says to.
 
     just prerequisites
     cargo build --release
-    cargo test --release
+    just test
+
+`just test` checks the links between the docs, then runs the Rust tests.
