@@ -13,6 +13,9 @@ export OPENAI_API_KEY := `op read "op://Dev/fosdem-local-openai-key/password"`
 claude:
     safehouse claude --permission-mode auto
 
+prerequisites:
+    cargo install --git https://github.com/mikemoraned/prose-gate
+
 fresh_test:
     cargo clean
     cargo build --release
