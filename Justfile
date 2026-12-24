@@ -20,9 +20,9 @@ prerequisites:
 test: test-doc-links
     cargo test --release
 
-# Check that every link between the docs resolves.
+# Check that every link between the docs, and between the shared Claude Code files, resolves.
 test-doc-links:
-    doclinks .
+    doclinks . .claude/shared
 
 fresh_test:
     cargo clean
