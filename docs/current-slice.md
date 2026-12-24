@@ -5,7 +5,9 @@ Milestone: 2027
 ### Target
 
 The site is ready for FOSDEM 2027. The timetable pages fit their content, search engines find
-every page and can trust each page's date, and 2027's abstracts render as HTML.
+every page and can trust each page's date, and 2027's abstracts render as HTML. The code follows
+every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares in
+`.claude/shared/rules/`.
 
 ### Tasks
 
@@ -43,3 +45,10 @@ every page and can trust each page's date, and 2027's abstracts render as HTML.
 - [x] Treat an abstract as markdown, and convert it to HTML. Only 2027's abstracts are markdown,
   since they come from pretalx. Earlier years' come from Pentabarf as HTML already. Done in
   `pretalx_to_pentabarf`, and sanitised with `ammonia`, since abstracts render with `|safe`
+
+#### The shared rules
+
+- [ ] Survey the code against each rule in `.claude/shared/rules/`, and list the changes it finds
+  as subtasks of the next task
+- [ ] Make the surveyed changes, only after the survey lands
+- [ ] Run `just test` and `cargo clippy`
