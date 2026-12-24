@@ -10,9 +10,9 @@ use super::error::RouteError;
 use crate::filters;
 use crate::state::AppState;
 use serde::Deserialize;
+use shared::model;
 use shared::model::{Event, SearchItem};
 use shared::queryable::Queryable;
-use shared::{inmemory_openai::InMemoryOpenAIQueryable, model};
 use validator::Validate;
 
 #[derive(Deserialize, Validate, Debug)]
@@ -29,7 +29,7 @@ struct EventTemplate {
     pub related: Option<Vec<SearchItem>>,
     pub current_event: Option<Event>, // TODO: remove this
     pub current_fosdem: shared::model::CurrentFosdem,
-    pub canonical_url: Option<String>,
+    pub canonical_url: String,
 }
 
 #[tracing::instrument]
@@ -47,31 +47,26 @@ pub async fn event(
     // finding related events, as opposed to us having to find by event.title in
     // `find_related_events`. Best thing is to move more of the responsibility into
     // `InMemoryOpenAIQueryable` out of here
+    let base_url = base_url_from_host(&host.to_string())?;
     let event_id = model::EventId::new(year, event_in_year_id);
-    let possible_event: Option<Event> =
-        (state.queryable.find_event_by_id(event_id).await).unwrap_or_default();
-    if let Some(event) = possible_event {
-        let current_event = None;
-        let related = find_related_events(&state.queryable, &event).await;
-        let page = EventTemplate {
-            event,
-            related,
-            current_event,
-            current_fosdem: state.current_fosdem.clone(),
-            canonical_url: base_url_from_host(&host.to_string())
-                .ok()
-                .map(|base_url| format!("{}/{}/event/{}/", base_url, year, event_in_year_id)),
-        };
-        let html = page.render().unwrap();
-        Ok(Html(html))
-    } else {
-        Err(RouteError::EventNotFound(event_id))
-    }
-}
-
-async fn find_related_events(
-    queryable: &InMemoryOpenAIQueryable,
-    event: &Event,
-) -> Option<Vec<SearchItem>> {
-    (queryable.find_related_events(&event.title, 10, None).await).ok()
+    let event = state
+        .queryable
+        .find_event_by_id(event_id)
+        .await
+        .map_err(RouteError::EventLookupFailed)?
+        .ok_or(RouteError::EventNotFound(event_id))?;
+    let related = state
+        .queryable
+        .find_related_events(&event.title, 10, None)
+        .await
+        .map_err(RouteError::RelatedEventsFailed)?;
+    let page = EventTemplate {
+        event,
+        related: Some(related),
+        current_event: None,
+        current_fosdem: state.current_fosdem.clone(),
+        canonical_url: format!("{}/{}/event/{}/", base_url, year, event_in_year_id),
+    };
+    let html = page.render().unwrap();
+    Ok(Html(html))
 }

@@ -4,10 +4,11 @@ use test_shared::{
     EVENT_ID_2025_CONTENT_SAMPLE, EVENT_ID_2026_CANONICAL_PATH, EVENT_ID_2026_CONTENT_SAMPLE,
 };
 
-use crate::support::{app, get};
+use crate::support::{app, get, get_with_host};
 
 const MISSING_EVENT_PATH: &str = "/2027/event/999999/";
 const MISSING_EVENT_VIDEO_PATH: &str = "/2027/video/999999/";
+const DISALLOWED_HOST: &str = "example.com";
 
 #[tokio::test]
 async fn test_2025_content_in_backwards_compatible_place() {
@@ -43,6 +44,13 @@ async fn test_event_has_canonical_link() {
     assert!(reply.text().contains(&format!(
         "<link rel=\"canonical\" href=\"http://localhost{EVENT_ID_2025_CANONICAL_PATH}\">"
     )));
+}
+
+#[tokio::test]
+async fn test_event_from_a_disallowed_host_answers_400() {
+    let reply = get_with_host(&app().await, EVENT_ID_2025_CANONICAL_PATH, DISALLOWED_HOST).await;
+
+    assert_eq!(reply.status, StatusCode::BAD_REQUEST);
 }
 
 #[tokio::test]

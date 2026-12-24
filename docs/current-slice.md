@@ -102,13 +102,16 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     `fly/src/tracing.rs` and `planning`'s `AllocationError`, which implements no `Error`. Where
     one library's error is a function's only failure, the function returns that error:
     `TempFile` returns `std::io::Error`, and `get_embedding` returns openai_dive's `APIError`
-  - [ ] Stop turning a failure into `None` or a default:
-    - [ ] the `event` route's lookup, where a failure reads as a missing event
-    - [ ] the `event` route's related events and canonical link, which a failure drops
-    - [ ] `import_events`'s reads of the previous `events.json` and `import.json`. Any failure to
+  - [x] Stop turning a failure into `None` or a default:
+    - [x] the `event` route's lookup, where a failure reads as a missing event
+    - [x] the `event` route's related events and canonical link, which a failure drops. A host
+      that `base_url_from_host` refuses answers 400, as the sitemap, `robots.txt` and the RSS
+      feed already do
+    - [x] `import_events`'s reads of the previous `events.json` and `import.json`. Any failure to
       read them resets `events_updated_at`, not only a missing file
-    - [ ] the sitemap's `last_modified`, which drops a date outside `jiff`'s range
-    - [ ] `pretalx_to_pentabarf`'s `person_id`, which maps a code that is not base-36 to `0`
+    - [x] the sitemap's `last_modified`, which drops a date outside `jiff`'s range. A date it
+      cannot convert answers 500
+    - [x] `pretalx_to_pentabarf`'s `person_id`, which maps a code that is not base-36 to `0`
   - [ ] Turn on the clippy lints `unwrap_used`, `expect_used`, `allow_attributes` and
     `allow_attributes_without_reason` for the workspace, and clear what they flag. The integration
     tests and `test_shared` allow the first two at their root:

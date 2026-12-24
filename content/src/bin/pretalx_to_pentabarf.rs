@@ -2,7 +2,7 @@
 //! (see https://git.fosdem.org/FOSDEM/website/issues/34): fetch the pretalx
 //! schedule JSON and write it out in the Pentabarf XML format read by `import_events`.
 
-use std::{collections::HashMap, fs, path::PathBuf};
+use std::{collections::HashMap, fs, num::ParseIntError, path::PathBuf};
 
 use clap::Parser;
 use pulldown_cmark::{html, Event as MarkdownEvent, Options};
@@ -11,6 +11,7 @@ use quick_xml::{
     Writer,
 };
 use serde::Deserialize;
+use thiserror::Error;
 use tracing::info;
 use url::Url;
 
@@ -162,8 +163,11 @@ fn write_event(
             w.create_element("persons").write_inner_content(|w| {
                 for person in &talk.persons {
                     let name = person.public_name.as_deref().unwrap_or(&person.name);
+                    let id = person_id(&person.code).map_err(|error| {
+                        std::io::Error::new(std::io::ErrorKind::InvalidData, error)
+                    })?;
                     w.create_element("person")
-                        .with_attribute(("id", person_id(&person.code).to_string().as_str()))
+                        .with_attribute(("id", id.to_string().as_str()))
                         .write_text_content(BytesText::new(name))?;
                 }
                 Ok(())
@@ -236,8 +240,18 @@ fn inline_tag_name(tag: &str) -> &str {
 
 /// Pentabarf person ids are numeric, but pretalx uses 6 character codes (e.g. `37RA83`);
 /// these are base-36, so map them to a stable number (36^6 fits in a u32)
-fn person_id(code: &str) -> u32 {
-    u32::from_str_radix(code, 36).unwrap_or(0)
+fn person_id(code: &str) -> Result<u32, InvalidPersonCode> {
+    u32::from_str_radix(code, 36).map_err(|source| InvalidPersonCode {
+        code: code.to_string(),
+        source,
+    })
+}
+
+#[derive(Debug, Error)]
+#[error("pretalx person code '{code}' is not base-36")]
+struct InvalidPersonCode {
+    code: String,
+    source: ParseIntError,
 }
 
 #[cfg(test)]
@@ -349,7 +363,12 @@ mod tests {
 
     #[test]
     fn test_person_id_is_base36() {
-        assert_eq!(person_id("10"), 36);
-        assert_eq!(person_id("ZZZZZZ"), 36u32.pow(6) - 1);
+        assert_eq!(person_id("10").unwrap(), 36);
+        assert_eq!(person_id("ZZZZZZ").unwrap(), 36u32.pow(6) - 1);
+    }
+
+    #[test]
+    fn test_person_id_refuses_a_code_that_is_not_base36() {
+        assert!(person_id("37RA8!").is_err());
     }
 }

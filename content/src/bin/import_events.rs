@@ -1,9 +1,13 @@
-use std::{path::PathBuf, vec};
+use std::{
+    io::ErrorKind,
+    path::{Path, PathBuf},
+    vec,
+};
 
 use chrono::{DateTime, NaiveDate, NaiveTime, Timelike, Utc};
 use clap::Parser;
 use content::pentabarf::{Attachment, Schedule};
-use shared::model::{self, Event, Import};
+use shared::model::{self, Event, Import, ImportError};
 use tracing::{debug, info, warn};
 use url::Url;
 use xmlserde::xml_deserialize_from_str;
@@ -71,8 +75,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let event_path = args.model_dir.join("events").with_extension("json");
     let events_json = serde_json::to_string_pretty(&model_events)?;
-    let previous_events_json = std::fs::read_to_string(&event_path).ok();
-    let previous_import = Import::load(&args.model_dir).ok();
+    let previous_events_json = read_previous_events(&event_path)?;
+    let previous_import = load_previous_import(&args.model_dir)?;
     let import = Import {
         events_updated_at: events_updated_at(
             previous_events_json.as_deref(),
@@ -89,6 +93,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     )?;
 
     Ok(())
+}
+
+fn read_previous_events(event_path: &Path) -> std::io::Result<Option<String>> {
+    match std::fs::read_to_string(event_path) {
+        Ok(json) => Ok(Some(json)),
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error),
+    }
+}
+
+fn load_previous_import(model_dir: &Path) -> Result<Option<Import>, ImportError> {
+    match Import::load(model_dir) {
+        Ok(import) => Ok(Some(import)),
+        Err(ImportError::Read { source, .. }) if source.kind() == ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error),
+    }
 }
 
 fn events_updated_at(
@@ -198,6 +218,28 @@ mod tests {
 
     const EARLIER: &str = "2026-12-01T09:00:00Z";
     const NOW: &str = "2026-12-24T12:00:00Z";
+    const MISSING_EVENTS_PATH: &str = "no/such/events.json";
+    const MISSING_MODEL_DIR: &str = "no/such/model";
+    const A_DIRECTORY: &str = ".";
+
+    #[test]
+    fn test_read_previous_events_is_none_for_a_missing_file() {
+        assert!(read_previous_events(Path::new(MISSING_EVENTS_PATH))
+            .unwrap()
+            .is_none());
+    }
+
+    #[test]
+    fn test_read_previous_events_fails_for_a_directory() {
+        assert!(read_previous_events(Path::new(A_DIRECTORY)).is_err());
+    }
+
+    #[test]
+    fn test_load_previous_import_is_none_for_a_missing_file() {
+        assert!(load_previous_import(Path::new(MISSING_MODEL_DIR))
+            .unwrap()
+            .is_none());
+    }
 
     fn at(timestamp: &str) -> DateTime<Utc> {
         timestamp.parse().unwrap()

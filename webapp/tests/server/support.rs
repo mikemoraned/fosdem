@@ -52,8 +52,12 @@ pub async fn app_with(query_embedder: Box<dyn QueryEmbedder>) -> Router {
 }
 
 pub async fn get(app: &Router, path: &str) -> Reply {
+    get_with_host(app, path, "localhost").await
+}
+
+pub async fn get_with_host(app: &Router, path: &str, host: &str) -> Reply {
     let request = Request::get(path)
-        .header(header::HOST, "localhost")
+        .header(header::HOST, host)
         .body(Body::empty())
         .expect("a request");
     let response = app.clone().oneshot(request).await.expect("a response");

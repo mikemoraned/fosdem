@@ -62,6 +62,16 @@ pub async fn sitemap(
         page_urls.push(Url::builder(room_url.to_string()).build().unwrap());
     }
 
+    let events_last_modified = match last_modified(state.current_fosdem.events_updated_at) {
+        Ok(last_modified) => last_modified,
+        Err(_) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Failed to convert the events' update time",
+            )
+                .into_response()
+        }
+    };
     let event_urls = events.into_iter().map(|event| {
         let mut builder = Url::builder(format!(
             "{}/{}/event/{}/",
@@ -70,20 +80,27 @@ pub async fn sitemap(
             event.id.event_in_year()
         ));
         if event.year == state.current_fosdem.year {
-            if let Some(last_modified) = last_modified(state.current_fosdem.events_updated_at) {
-                builder.last_modified(last_modified);
-            }
+            builder.last_modified(events_last_modified.clone());
         }
         builder.build().unwrap()
     });
 
-    let blog_urls = state.blog_index.all_posts().iter().map(|post| {
+    let mut blog_urls = vec![];
+    for post in state.blog_index.all_posts() {
+        let post_last_modified = match last_modified(post.date.and_time(NaiveTime::MIN).and_utc()) {
+            Ok(last_modified) => last_modified,
+            Err(_) => {
+                return (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "Failed to convert a blog post's date",
+                )
+                    .into_response()
+            }
+        };
         let mut builder = Url::builder(format!("{}{}", base_url, post.url_path()));
-        if let Some(last_modified) = last_modified(post.date.and_time(NaiveTime::MIN).and_utc()) {
-            builder.last_modified(last_modified);
-        }
-        builder.build().unwrap()
-    });
+        builder.last_modified(post_last_modified);
+        blog_urls.push(builder.build().unwrap());
+    }
 
     let urls: Vec<Url> = page_urls
         .into_iter()
@@ -114,8 +131,26 @@ pub async fn sitemap(
         .into_response()
 }
 
-fn last_modified(at: DateTime<Utc>) -> Option<Zoned> {
-    Timestamp::from_second(at.timestamp())
-        .ok()
-        .map(|timestamp| timestamp.to_zoned(TimeZone::UTC))
+fn last_modified(at: DateTime<Utc>) -> Result<Zoned, sitemap_rs::jiff::Error> {
+    Ok(Timestamp::from_second(at.timestamp())?.to_zoned(TimeZone::UTC))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_last_modified_keeps_the_time() {
+        let at: DateTime<Utc> = "2026-12-24T20:58:56Z".parse().unwrap();
+
+        assert_eq!(
+            last_modified(at).unwrap().to_string(),
+            "2026-12-24T20:58:56+00:00[UTC]"
+        );
+    }
+
+    #[test]
+    fn test_last_modified_refuses_a_time_beyond_jiff_range() {
+        assert!(last_modified(DateTime::<Utc>::MAX_UTC).is_err());
+    }
 }
