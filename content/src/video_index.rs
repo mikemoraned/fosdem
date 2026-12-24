@@ -1,13 +1,23 @@
-use std::{
-    collections::HashMap,
-    fs::{DirEntry, File},
-    io::Read,
-    path::PathBuf,
-};
+use std::{collections::HashMap, fs::DirEntry, path::PathBuf};
 
 use regex::Regex;
 use shared::model;
+use thiserror::Error;
 use tracing::info;
+
+#[derive(Debug, Error)]
+pub enum VideoIndexError {
+    #[error("failed to read {}", path.display())]
+    Read {
+        path: PathBuf,
+        source: std::io::Error,
+    },
+    #[error("failed to parse the WebVTT in {}", path.display())]
+    Parse {
+        path: PathBuf,
+        source: subtp::ParseError,
+    },
+}
 
 #[derive(Debug)]
 pub struct VideoIndex {
@@ -26,24 +36,31 @@ impl VideoIndex {
         }
     }
 
-    pub fn from_content_area(
-        base_path: &PathBuf,
-    ) -> Result<VideoIndex, Box<dyn std::error::Error>> {
+    pub fn from_content_area(base_path: &PathBuf) -> Result<VideoIndex, VideoIndexError> {
         info!("Building index of video content in {:?} ... ", base_path);
         let mut entries: HashMap<model::EventId, VideoIndexEntry> = HashMap::new();
         let mut video_content_count = 0;
-        let dir_entries: Result<Vec<DirEntry>, _> = std::fs::read_dir(base_path)?.collect();
-        let file_regex = Regex::new(r"fosdem-2024-(?<event_id>\d+)-")?;
-        for entry in dir_entries? {
+        let dir_entries = std::fs::read_dir(base_path)
+            .and_then(|dir| dir.collect::<Result<Vec<DirEntry>, _>>())
+            .map_err(|source| VideoIndexError::Read {
+                path: base_path.clone(),
+                source,
+            })?;
+        let file_regex = Regex::new(r"fosdem-2024-(?<event_id>\d+)-").expect("a valid pattern");
+        for entry in dir_entries {
             let file_name = entry.file_name();
             if let Some(c) = file_regex.captures(file_name.to_str().unwrap()) {
                 if let Some(m) = c.name("event_id") {
                     let event_id: model::EventId =
                         model::EventId::new(2024, m.as_str().parse().unwrap());
-                    let mut file = File::open(entry.path())?;
-                    let mut content = String::new();
-                    file.read_to_string(&mut content)?;
-                    let webvtt = subtp::vtt::WebVtt::parse(&content)?;
+                    let path = entry.path();
+                    let content =
+                        std::fs::read_to_string(&path).map_err(|source| VideoIndexError::Read {
+                            path: path.clone(),
+                            source,
+                        })?;
+                    let webvtt = subtp::vtt::WebVtt::parse(&content)
+                        .map_err(|source| VideoIndexError::Parse { path, source })?;
                     entries.insert(event_id, VideoIndexEntry { webvtt });
                     video_content_count += 1;
                 }

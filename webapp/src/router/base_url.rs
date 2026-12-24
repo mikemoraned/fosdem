@@ -1,11 +1,17 @@
-pub fn base_url_from_host(host: &str) -> Result<String, Box<dyn std::error::Error>> {
+use thiserror::Error;
+
+#[derive(Debug, Error)]
+#[error("host {0} is not allowed")]
+pub struct HostNotAllowed(String);
+
+pub fn base_url_from_host(host: &str) -> Result<String, HostNotAllowed> {
     let allowlist = ["fosdem.houseofmoran.io", "fosdem2024-staging.fly.dev"];
     if host == "localhost" || host.starts_with("localhost:") {
         Ok(format!("http://{}", host))
     } else if allowlist.contains(&host) {
         Ok(format!("https://{}", host))
     } else {
-        Err("Host not allowed".into())
+        Err(HostNotAllowed(host.to_string()))
     }
 }
 

@@ -11,10 +11,7 @@ pub struct TempFile {
 }
 
 impl TempFile {
-    pub fn create(
-        real_path: PathBuf,
-        tmp_path: PathBuf,
-    ) -> Result<TempFile, Box<dyn std::error::Error>> {
+    pub fn create(real_path: PathBuf, tmp_path: PathBuf) -> std::io::Result<TempFile> {
         debug!("using {:?} as tmp file", tmp_path);
 
         let temp_file = TempFile {
@@ -28,7 +25,7 @@ impl TempFile {
         Ok(temp_file)
     }
 
-    pub fn commit(self) -> Result<(), Box<dyn std::error::Error>> {
+    pub fn commit(self) -> std::io::Result<()> {
         debug!(
             "committing, renaming {:?} to {:?}",
             self.tmp_path, self.real_path
@@ -37,13 +34,13 @@ impl TempFile {
         Ok(())
     }
 
-    pub fn abort(self) -> Result<(), Box<dyn std::error::Error>> {
+    pub fn abort(self) -> std::io::Result<()> {
         self.cleanup_tmp_file()?;
 
         Ok(())
     }
 
-    fn cleanup_tmp_file(&self) -> Result<(), Box<dyn std::error::Error>> {
+    fn cleanup_tmp_file(&self) -> std::io::Result<()> {
         if self.tmp_path.exists() {
             debug!("removing tmp file");
             remove_file(self.tmp_path.clone())?;
@@ -51,7 +48,7 @@ impl TempFile {
         Ok(())
     }
 
-    fn cleanup_real_file(&self) -> Result<(), Box<dyn std::error::Error>> {
+    fn cleanup_real_file(&self) -> std::io::Result<()> {
         if self.real_path.exists() {
             debug!("removing real file");
             remove_file(self.real_path.clone())?;

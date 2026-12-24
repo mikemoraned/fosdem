@@ -97,9 +97,11 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     - [x] an unknown room, which renders an empty page. A room is unknown when no event of any
       year uses it. A room that only earlier years use still renders, since their event pages
       and timetables link to it
-  - [ ] Replace `Box<dyn std::error::Error>` and string errors with `thiserror` enums outside the
+  - [x] Replace `Box<dyn std::error::Error>` and string errors with `thiserror` enums outside the
     binaries. This covers `shared`, `content`'s library modules, `webapp/src/router/base_url.rs`,
-    `fly/src/tracing.rs` and `planning`'s `AllocationError`, which implements no `Error`
+    `fly/src/tracing.rs` and `planning`'s `AllocationError`, which implements no `Error`. Where
+    one library's error is a function's only failure, the function returns that error:
+    `TempFile` returns `std::io::Error`, and `get_embedding` returns openai_dive's `APIError`
   - [ ] Stop turning a failure into `None` or a default:
     - [ ] the `event` route's lookup, where a failure reads as a missing event
     - [ ] the `event` route's related events and canonical link, which a failure drops

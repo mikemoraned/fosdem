@@ -1,15 +1,32 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
+use thiserror::Error;
 use tracing::{debug, span};
 
 use crate::model::{Event, EventId, OpenAIVector, SearchItem};
 use crate::query_embedder::QueryEmbedder;
-use crate::queryable::{Queryable, MAX_RELATED_EVENTS};
+use crate::queryable::{QueryError, Queryable, MAX_RELATED_EVENTS};
 
 #[derive(Debug)]
 pub struct InMemoryOpenAIQueryable {
     query_embedder: Box<dyn QueryEmbedder>,
     events: Vec<EmbeddedEvent>,
+}
+
+#[derive(Debug, Error)]
+pub enum LoadError {
+    #[error("failed to open {}", path.display())]
+    Open {
+        path: PathBuf,
+        source: std::io::Error,
+    },
+    #[error("failed to parse {}", path.display())]
+    Parse {
+        path: PathBuf,
+        source: serde_json::Error,
+    },
+    #[error("no embedding for the event titled '{0}'")]
+    NoEmbedding(String),
 }
 
 fn distance(lhs: &OpenAIVector, rhs: &OpenAIVector) -> f64 {
@@ -24,15 +41,12 @@ struct EmbeddedEvent {
 
 impl Queryable for InMemoryOpenAIQueryable {
     #[tracing::instrument(skip(self))]
-    async fn load_all_events(&self) -> Result<Vec<Event>, Box<dyn std::error::Error>> {
+    async fn load_all_events(&self) -> Result<Vec<Event>, QueryError> {
         Ok(self.events.iter().map(|e| e.event.clone()).collect())
     }
 
     #[tracing::instrument(skip(self))]
-    async fn find_event_by_id(
-        &self,
-        event_id: EventId,
-    ) -> Result<Option<Event>, Box<dyn std::error::Error>> {
+    async fn find_event_by_id(&self, event_id: EventId) -> Result<Option<Event>, QueryError> {
         Ok(self
             .events
             .iter()
@@ -46,11 +60,11 @@ impl Queryable for InMemoryOpenAIQueryable {
         title: &str,
         limit: u8,
         year_filter: Option<u32>,
-    ) -> Result<Vec<SearchItem>, Box<dyn std::error::Error>> {
+    ) -> Result<Vec<SearchItem>, QueryError> {
         debug!("Finding embedding for title");
         let event = match self.events.iter().find(|e| e.event.title == *title) {
             Some(e) => e,
-            None => return Err(format!("no embedding for \'{}\'", title).into()),
+            None => return Err(QueryError::NoEventTitled(title.to_string())),
         };
 
         debug!("Finding all distances from embedding");
@@ -83,7 +97,7 @@ impl Queryable for InMemoryOpenAIQueryable {
         limit: u8,
         find_related: bool,
         year_filter: Option<u32>,
-    ) -> Result<Vec<SearchItem>, Box<dyn std::error::Error>> {
+    ) -> Result<Vec<SearchItem>, QueryError> {
         debug!("Getting embedding for query");
         let embedding = self.query_embedder.embed(query).await?;
 
@@ -138,7 +152,7 @@ impl InMemoryOpenAIQueryable {
     pub async fn connect(
         model_dir: &Path,
         query_embedder: Box<dyn QueryEmbedder>,
-    ) -> Result<InMemoryOpenAIQueryable, Box<dyn std::error::Error>> {
+    ) -> Result<InMemoryOpenAIQueryable, LoadError> {
         debug!("Loading data from {:?}", model_dir);
         Ok(InMemoryOpenAIQueryable {
             query_embedder,
@@ -155,15 +169,13 @@ mod parsing {
     };
 
     use flate2::read::GzDecoder;
-    use tracing::{error, info};
+    use tracing::info;
 
     use crate::model::{Event, OpenAIEmbedding};
 
-    use super::EmbeddedEvent;
+    use super::{EmbeddedEvent, LoadError};
 
-    pub fn parse_embedded_events(
-        model_dir: &Path,
-    ) -> Result<Vec<EmbeddedEvent>, Box<dyn std::error::Error>> {
+    pub fn parse_embedded_events(model_dir: &Path) -> Result<Vec<EmbeddedEvent>, LoadError> {
         let events_path = model_dir.join("events").with_extension("json");
         let events = parse_all_events(&events_path)?;
         let embeddings_path = model_dir.join("embeddings").with_extension("json.gz");
@@ -182,71 +194,49 @@ mod parsing {
                     event,
                     openai_embedding: embedding.embedding.clone(),
                 }),
-                None => {
-                    return Err(
-                        format!("failed to find embedding for title \'{}\'", event.title).into(),
-                    );
-                }
+                None => return Err(LoadError::NoEmbedding(event.title)),
             }
         }
         Ok(embedded_events)
     }
 
-    fn parse_all_events(events_path: &Path) -> Result<Vec<Event>, Box<dyn std::error::Error>> {
+    fn parse_all_events(events_path: &Path) -> Result<Vec<Event>, LoadError> {
         info!("Loading events data from {:?}", events_path);
 
         let reader = reader_for_path(events_path)?;
-        match serde_json::from_reader::<BufReader<Box<dyn std::io::Read>>, Vec<Event>>(reader) {
-            Ok(mut events) => {
-                events.sort_by_key(|a| a.id);
-                info!("Loaded events data from {:?}", events_path);
-                Ok(events)
-            }
-            Err(e) => {
-                error!("error: {}", e);
-                Err(format!("Could not parse_all_events: {}", e).into())
-            }
-        }
+        let mut events: Vec<Event> =
+            serde_json::from_reader(reader).map_err(|source| LoadError::Parse {
+                path: events_path.to_path_buf(),
+                source,
+            })?;
+        events.sort_by_key(|a| a.id);
+        info!("Loaded events data from {:?}", events_path);
+        Ok(events)
     }
 
-    fn parse_all_embeddings(
-        embeddings_path: &Path,
-    ) -> Result<Vec<OpenAIEmbedding>, Box<dyn std::error::Error>> {
+    fn parse_all_embeddings(embeddings_path: &Path) -> Result<Vec<OpenAIEmbedding>, LoadError> {
         info!("Loading embeddings data from {:?}", embeddings_path);
 
         let reader = reader_for_path(embeddings_path)?;
-
-        match serde_json::from_reader::<BufReader<Box<dyn std::io::Read>>, Vec<OpenAIEmbedding>>(
-            reader,
-        ) {
-            Ok(embeddings) => {
-                info!("Loaded embeddings data from {:?}", embeddings_path);
-                Ok(embeddings)
-            }
-            Err(e) => {
-                error!("error: {}", e);
-                Err(format!("Could not parse_all_embeddings: {}", e).into())
-            }
-        }
+        let embeddings = serde_json::from_reader(reader).map_err(|source| LoadError::Parse {
+            path: embeddings_path.to_path_buf(),
+            source,
+        })?;
+        info!("Loaded embeddings data from {:?}", embeddings_path);
+        Ok(embeddings)
     }
 
-    fn reader_for_path(
-        path: &Path,
-    ) -> Result<BufReader<Box<dyn Read>>, Box<dyn std::error::Error>> {
-        match File::open(path) {
-            Ok(file) => {
-                let reader: BufReader<Box<dyn Read>> =
-                    BufReader::new(if path.extension().is_some_and(|ext| ext == "gz") {
-                        Box::new(GzDecoder::new(file))
-                    } else {
-                        Box::new(file)
-                    });
-                Ok(reader)
-            }
-            Err(e) => {
-                error!("error: {}", e);
-                Err(format!("Could not choose reader_for_path: {}", e).into())
-            }
-        }
+    fn reader_for_path(path: &Path) -> Result<BufReader<Box<dyn Read>>, LoadError> {
+        let file = File::open(path).map_err(|source| LoadError::Open {
+            path: path.to_path_buf(),
+            source,
+        })?;
+        Ok(BufReader::new(
+            if path.extension().is_some_and(|ext| ext == "gz") {
+                Box::new(GzDecoder::new(file))
+            } else {
+                Box::new(file)
+            },
+        ))
     }
 }

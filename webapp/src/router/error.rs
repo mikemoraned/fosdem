@@ -3,6 +3,7 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use shared::model::{EventId, RoomId};
+use shared::queryable::QueryError;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
@@ -10,11 +11,11 @@ pub enum RouteError {
     #[error("no event {0}")]
     EventNotFound(EventId),
     #[error("failed to look up an event")]
-    EventLookupFailed(#[source] Box<dyn std::error::Error>),
+    EventLookupFailed(#[source] QueryError),
     #[error("no room {0}")]
     RoomNotFound(RoomId),
     #[error("search failed")]
-    SearchFailed(#[source] Box<dyn std::error::Error>),
+    SearchFailed(#[source] QueryError),
 }
 
 impl IntoResponse for RouteError {

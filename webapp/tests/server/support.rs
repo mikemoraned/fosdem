@@ -4,9 +4,10 @@ use async_trait::async_trait;
 use axum::body::{Body, Bytes};
 use axum::http::{header, HeaderMap, Request, StatusCode};
 use axum::Router;
+use openai_dive::v1::error::APIError;
 use openai_dive::v1::resources::embedding::EmbeddingResponse;
 use shared::model::{OpenAIEmbedding, OpenAIVector};
-use shared::query_embedder::QueryEmbedder;
+use shared::query_embedder::{EmbedError, QueryEmbedder};
 use test_shared::SEARCH_TERM;
 use tower::ServiceExt;
 use webapp::router::{app_state, router};
@@ -77,7 +78,7 @@ struct CapturedQueryEmbedder;
 
 #[async_trait]
 impl QueryEmbedder for CapturedQueryEmbedder {
-    async fn embed(&self, query: &str) -> Result<OpenAIVector, Box<dyn std::error::Error>> {
+    async fn embed(&self, query: &str) -> Result<OpenAIVector, EmbedError> {
         assert_eq!(
             query, SEARCH_TERM,
             "the only query with a captured embedding"
@@ -92,7 +93,7 @@ impl QueryEmbedder for CapturedQueryEmbedder {
         });
         let response: EmbeddingResponse =
             serde_json::from_str(&captured).expect("a captured EmbeddingResponse");
-        OpenAIEmbedding::embedding_from_response(&response)
+        Ok(OpenAIEmbedding::embedding_from_response(&response)?)
     }
 }
 
@@ -101,7 +102,9 @@ pub struct FailingQueryEmbedder;
 
 #[async_trait]
 impl QueryEmbedder for FailingQueryEmbedder {
-    async fn embed(&self, _query: &str) -> Result<OpenAIVector, Box<dyn std::error::Error>> {
-        Err("no embedding".into())
+    async fn embed(&self, _query: &str) -> Result<OpenAIVector, EmbedError> {
+        Err(EmbedError::OpenAI(APIError::ServerError(
+            "no embedding".to_string(),
+        )))
     }
 }

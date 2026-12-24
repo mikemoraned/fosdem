@@ -2,9 +2,11 @@ use std::collections::{HashMap, HashSet};
 
 use chrono::{Duration, NaiveDate, NaiveTime};
 use shared::model::Event;
+use thiserror::Error;
 
-#[derive(Debug)]
+#[derive(Debug, Error)]
 pub enum AllocationError {
+    #[error("no slot duration fits the events on {0}")]
     NoValidSlotDuration(NaiveDate),
 }
 

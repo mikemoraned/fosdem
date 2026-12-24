@@ -4,6 +4,7 @@ use openai_dive::v1::resources::embedding::{EmbeddingOutput, EmbeddingResponse};
 use serde::{Deserialize, Serialize};
 use std::fmt::{Display, Formatter};
 use std::path::{Path, PathBuf};
+use thiserror::Error;
 use url::Url;
 
 #[derive(Debug, Clone)]
@@ -18,14 +19,32 @@ pub struct Import {
     pub events_updated_at: DateTime<Utc>,
 }
 
+#[derive(Debug, Error)]
+pub enum ImportError {
+    #[error("failed to read {}", path.display())]
+    Read {
+        path: PathBuf,
+        source: std::io::Error,
+    },
+    #[error("failed to parse {}", path.display())]
+    Parse {
+        path: PathBuf,
+        source: serde_json::Error,
+    },
+}
+
 impl Import {
     pub fn path(model_dir: &Path) -> PathBuf {
         model_dir.join("import").with_extension("json")
     }
 
-    pub fn load(model_dir: &Path) -> Result<Import, Box<dyn std::error::Error>> {
-        let json = std::fs::read_to_string(Import::path(model_dir))?;
-        Ok(serde_json::from_str(&json)?)
+    pub fn load(model_dir: &Path) -> Result<Import, ImportError> {
+        let path = Import::path(model_dir);
+        let json = std::fs::read_to_string(&path).map_err(|source| ImportError::Read {
+            path: path.clone(),
+            source,
+        })?;
+        serde_json::from_str(&json).map_err(|source| ImportError::Parse { path, source })
     }
 }
 
@@ -208,16 +227,18 @@ pub struct OpenAIEmbedding {
     pub embedding: OpenAIVector,
 }
 
+#[derive(Debug, Error)]
+#[error("an embedding encoded as base64 is not supported")]
+pub struct UnsupportedEncoding;
+
 impl OpenAIEmbedding {
     pub fn embedding_from_response(
         response: &EmbeddingResponse,
-    ) -> Result<OpenAIVector, Box<dyn std::error::Error>> {
+    ) -> Result<OpenAIVector, UnsupportedEncoding> {
         let output = response.data[0].embedding.clone();
         match output {
             EmbeddingOutput::Float(parts) => Ok(OpenAIVector::from(parts)),
-            EmbeddingOutput::Base64(base64) => {
-                Err(format!("Base64 encoding not supported: {}", base64).into())
-            }
+            EmbeddingOutput::Base64(_) => Err(UnsupportedEncoding),
         }
     }
 }

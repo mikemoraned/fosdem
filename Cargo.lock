@@ -677,6 +677,7 @@ dependencies = [
  "serde_json",
  "shared",
  "subtp",
+ "thiserror 2.0.21",
  "tiktoken-rs",
  "tokio",
  "tracing",
@@ -1022,6 +1023,7 @@ dependencies = [
  "opentelemetry-semantic-conventions",
  "opentelemetry_sdk",
  "shared",
+ "thiserror 2.0.21",
  "tokio",
  "tracing",
  "tracing-opentelemetry",
@@ -2207,6 +2209,7 @@ version = "0.0.0"
 dependencies = [
  "chrono",
  "shared",
+ "thiserror 2.0.21",
  "url",
 ]
 
@@ -2908,6 +2911,7 @@ dependencies = [
  "serde",
  "serde_json",
  "test_shared",
+ "thiserror 2.0.21",
  "tokio",
  "tracing",
  "url",

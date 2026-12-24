@@ -2,7 +2,10 @@ use std::collections::{BTreeMap, HashSet};
 
 use chrono::Duration;
 
-use crate::{model::PersonId, queryable::Queryable};
+use crate::{
+    model::PersonId,
+    queryable::{QueryError, Queryable},
+};
 
 #[derive(Debug)]
 pub struct Summary {
@@ -21,9 +24,7 @@ pub struct DataSummary {
     pub by_year: BTreeMap<u32, Summary>,
 }
 
-pub async fn load_summary<Q: Queryable>(
-    queryable: &Q,
-) -> Result<DataSummary, Box<dyn std::error::Error>> {
+pub async fn load_summary<Q: Queryable>(queryable: &Q) -> Result<DataSummary, QueryError> {
     let events = queryable.load_all_events().await?;
 
     let mut events_by_year: BTreeMap<u32, usize> = BTreeMap::new();
@@ -98,14 +99,11 @@ mod tests {
     }
 
     impl crate::queryable::Queryable for TestQueryable {
-        async fn load_all_events(&self) -> Result<Vec<Event>, Box<dyn std::error::Error>> {
+        async fn load_all_events(&self) -> Result<Vec<Event>, QueryError> {
             Ok(self.events.clone())
         }
 
-        async fn find_event_by_id(
-            &self,
-            _: EventId,
-        ) -> Result<Option<Event>, Box<dyn std::error::Error>> {
+        async fn find_event_by_id(&self, _: EventId) -> Result<Option<Event>, QueryError> {
             unimplemented!()
         }
 
@@ -114,7 +112,7 @@ mod tests {
             _: &str,
             _: u8,
             _: Option<u32>,
-        ) -> Result<Vec<crate::model::SearchItem>, Box<dyn std::error::Error>> {
+        ) -> Result<Vec<crate::model::SearchItem>, QueryError> {
             unimplemented!()
         }
 
@@ -124,7 +122,7 @@ mod tests {
             _: u8,
             _: bool,
             _: Option<u32>,
-        ) -> Result<Vec<crate::model::SearchItem>, Box<dyn std::error::Error>> {
+        ) -> Result<Vec<crate::model::SearchItem>, QueryError> {
             unimplemented!()
         }
     }

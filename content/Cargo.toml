@@ -6,6 +6,7 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
+thiserror = { workspace = true }
 xmlserde = "0.14"
 xmlserde_derives = "0.14"
 bytes = "1.12"

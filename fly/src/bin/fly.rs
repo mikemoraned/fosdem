@@ -50,11 +50,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     "Failed to initialise Opentelemetry ('{:?}'), falling back to default",
                     e
                 );
-                init_safe_default_from_environment()?;
+                init_safe_default_from_environment();
             }
         }
     } else {
-        init_safe_default_from_environment()?;
+        init_safe_default_from_environment();
     }
 
     let openai_api_key = load_secret("OPENAI_API_KEY")?;

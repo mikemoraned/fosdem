@@ -43,12 +43,10 @@ pub async fn event(
     State(state): State<AppState>,
     Path((year, event_in_year_id)): Path<(u32, u32)>,
 ) -> Result<Html<String>, RouteError> {
-    // TODO: this is all a bit contorted, for a couple of reasons:
-    // - InMemoryOpenAIQueryable should really natively support finding related events, as opposed to
-    // us having to find by event.title in `find_related_events`
-    // - When we are doing the two calls we can't have a nested await as `dyn StdError` isn't
-    // `Send`, which Rust thinks it needs to be on the second call
-    // Best thing is to move more of the responsibility into `InMemoryOpenAIQueryable` out of here
+    // TODO: this is all a bit contorted, as InMemoryOpenAIQueryable should really natively support
+    // finding related events, as opposed to us having to find by event.title in
+    // `find_related_events`. Best thing is to move more of the responsibility into
+    // `InMemoryOpenAIQueryable` out of here
     let event_id = model::EventId::new(year, event_in_year_id);
     let possible_event: Option<Event> =
         (state.queryable.find_event_by_id(event_id).await).unwrap_or_default();
