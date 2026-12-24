@@ -11,6 +11,8 @@ This README is for anyone adding claude-dev to a project, or changing what it ho
 - `rules/`: rules Claude Code loads, each always or for the paths its `paths:` names.
 - `skills/`: skills, each in a directory of its own.
 - `memory/`: notes on working practice, which a project's `CLAUDE.md` indexes.
+- `doclinks.toml`: the links in these files that [doclinks](https://github.com/mikemoraned/doclinks)
+  ignores, each with its reason.
 
 Every project copies all of it, so it holds nothing else.
 
@@ -37,6 +39,9 @@ From the project's repository root:
 The writing rules require two skills before any prose is drafted.
 [prose-gate](https://github.com/mikemoraned/prose-gate) is a Stop hook that blocks a session which
 changed prose without invoking them. Its README covers installing it and wiring it in.
+
+doclinks checks that the links between these files resolve. doclinks skips a dotted directory, so
+a project passes `.claude/shared` to it as a root of its own, beside the project's own docs.
 
 ## Keeping it in step
 
