@@ -1,18 +1,24 @@
 ---
 paths:
-  - "**/docs/completed-slices.md"
+  - "**/docs/completed-slices*.md"
   - "**/docs/current-slice.md"
 ---
 
 # Slice Documentation Rules
 
-- **completed-slices.md is append-only history**: never edit existing slice entries. Only add new entries when archiving a completed slice.
+- **Each completed-slices doc is append-only history**: never edit existing slice entries. Only add new entries when archiving a completed slice.
 - **Milestones group the slices in next-slices.md**: a milestone is a `# Milestone: <name>`
   heading, then a `## Target` stating what its slices achieve together, then its `## Slice:`
   blocks. Slices with no milestone sit under `# Unassigned`, the last heading in the doc. To
   move a slice into a milestone, out of one, or between two, move its whole block and change
-  nothing inside it. Only `next-slices.md` names milestones. `current-slice.md` and
-  `completed-slices.md` carry no milestone line.
+  nothing inside it.
+- **A slice is chosen only from a milestone**: a slice under `# Unassigned` moves into a milestone
+  before it can be chosen.
+- **The current slice names its milestone**: `current-slice.md` holds a `Milestone: <name>` line
+  under its heading, naming the milestone the slice was chosen from.
+- **Each milestone has its own completed-slices doc**: a finished slice is archived to
+  `docs/completed-slices-<milestone>.md`, where `<milestone>` is the milestone's name lowercased,
+  with each run of spaces turned into a hyphen. `V1 MVP` becomes `completed-slices-v1-mvp.md`.
 - **Checking off a task in current-slice.md**: just flip `[ ]` to `[x]`, leaving the task text as written. Don't append a summary of what you changed or where — the diff and commit history already record that. Add a note only when it conflicts with the task as written (e.g. you did it differently than described) or meaningfully enriches it (a decision or caveat a future reader needs).
 - **A task with subtasks is ticked last**: a parent stays `[ ]` until every subtask under it is
   `[x]` or `[-]`. Work that produces subtasks, such as a review that finds refactors, is a task of

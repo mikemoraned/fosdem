@@ -31,6 +31,11 @@ How docs under `docs/` (as opposed to slice docs) are written in a project.
   link or by name. A research doc disappears once what holds of it moves into reference docs, and
   a slice disappears once it completes. A reference doc restates any fact it needs from either.
 
+- **A doc records nothing of its own history.** It can state its purpose and who it is for, where
+  a reader needs that. It never says how it was produced or what it was made from, such as
+  "condensed from that year's TODO list", since a reader of the doc has no use for either. This
+  holds for slice docs as well.
+
 - **Say "trait", not "port", for an interface the code depends on.** Where a project has servers or
   devices, a bare "port" reads as a network or serial port. Name the trait instead: "behind the
   `AuthStore` trait", not "behind a port".
@@ -52,5 +57,6 @@ How docs under `docs/` (as opposed to slice docs) are written in a project.
   "with the drive mounted", rather than why Claude cannot do it.
 
 This applies to long-lived reference docs. Slice docs (`current-slice.md`,
-`next-slices.md`, `completed-slices.md`) are a record of specific work and stay concrete. The
-human-reader rule holds for slice docs and READMEs as well.
+`next-slices.md`, `completed-slices-<milestone>.md`) are a record of specific work and stay concrete. The
+human-reader rule and the rule against a doc recording its own history hold for slice docs as
+well, and the human-reader rule for READMEs too.
