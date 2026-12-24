@@ -81,7 +81,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   - [x] Keep a few checks of the deployed sites for `test_staging` and `test_prod`, as tests that
     send real requests to `TEST_BASE_URL`. A search among them checks OpenAI, which the stand-in
     replaces in `just test`. As in lookout, name them `end_to_end`, so `just test` leaves them out
-    and a recipe of their own runs them. They have not yet run against a deployed site
+    and a recipe of their own runs them
 
 #### The shared rules
 
@@ -175,3 +175,4 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
 - On 2026-12-24, once each test built its own app, the 20 tests in `webapp/tests/server/` that
   need no captured embedding took 2.7 s together under `cargo test`, and peaked at 840 MB. One
   test alone took 0.7 s and 140 MB.
+- On 2026-12-24, the six end-to-end checks passed against staging, after a deploy of `5d6ce42`.
