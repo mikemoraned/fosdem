@@ -2,7 +2,6 @@ use std::{path::PathBuf, sync::Arc};
 
 use ::blog::BlogIndex;
 use axum::{http::Method, routing::get, Router};
-use chrono::{DateTime, Utc};
 use content::video_index::VideoIndex;
 use shared::inmemory_openai::InMemoryOpenAIQueryable;
 use tower_http::{
@@ -31,7 +30,6 @@ pub async fn app_state(
     blog_content_dir: &std::path::Path,
     current_year: u32,
     selectable_years: Vec<u32>,
-    started_at: DateTime<Utc>,
 ) -> AppState {
     AppState {
         queryable: Arc::new(
@@ -47,7 +45,6 @@ pub async fn app_state(
         current_fosdem: shared::model::CurrentFosdem {
             year: current_year,
             selectable_years,
-            updated_at: started_at,
             events_updated_at: shared::model::Import::load(model_dir)
                 .unwrap()
                 .events_updated_at,

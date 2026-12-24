@@ -10,7 +10,6 @@ use url::Url;
 pub struct CurrentFosdem {
     pub year: u32,
     pub selectable_years: Vec<u32>,
-    pub updated_at: DateTime<Utc>,
     pub events_updated_at: DateTime<Utc>,
 }
 

@@ -36,7 +36,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
 - [x] Record a timestamp when `import_events` runs, and use it as the `<lastmod>` of the current
   year's events. The timestamp, in `import.json`, moves only when a run changes `events.json`, so
   a run that changes nothing leaves `<lastmod>` alone
-- [ ] Show `events_updated_at` as the footer's "Last updated" date, in place of the server's start
+- [x] Show `events_updated_at` as the footer's "Last updated" date, in place of the server's start
   time
 - [x] Drop `<changefreq>` and `<priority>`. Google ignores both, Bing makes light use of them, and
   dropping them shrinks the file by about 35%
