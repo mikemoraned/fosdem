@@ -14,7 +14,9 @@ These are different service-accounts:
 
 These are remembered in 1Password under `OpenAI Fosdem {{service-account}} Key` e.g. `OpenAI Fosdem fosdem-local Key`
 
-For local dev, it is assumed that these keys live in 1Password, and they are fetched by the `Justfile` for use by local programs.
+For local dev, the key lives in 1Password, and `local.env` names its 1Password item. A `Justfile`
+recipe that needs the key runs its command under `op run --env-file=local.env`, which reads the key
+from 1Password. Other recipes run without 1Password.
 
 For usage in `fly.io` the same password needs to be stored in secrets.
 

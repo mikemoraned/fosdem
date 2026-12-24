@@ -8,7 +8,6 @@ current_year := "2027"
 pentabarf_dir := "./content/schedule"
 assets_dir := "./assets"
 blog_content_dir := "./blog/content/posts"
-export OPENAI_API_KEY := `op read "op://Dev/fosdem-local-openai-key/password"`
 
 claude:
     safehouse claude --permission-mode auto
@@ -44,15 +43,15 @@ import_schedules:
 index_next: embeddings_next
 
 embeddings_next:
-    RUST_LOG=info cargo run --bin fetch_openai_embeddings --release -- --model-dir {{ model_dir }}
+    RUST_LOG=info op run --env-file=local.env -- cargo run --bin fetch_openai_embeddings --release -- --model-dir {{ model_dir }}
     gzip -9v  --force {{ model_dir }}/embeddings.json
 
 bring_up_to_date: fetch_schedules import_schedules index_next
     cargo test -p shared --test integration_tests
-    RUST_LOG=info cargo run --bin add_data_post --release -- --model-dir {{ model_dir }} --blog-content-dir {{ blog_content_dir }}
+    RUST_LOG=info op run --env-file=local.env -- cargo run --bin add_data_post --release -- --model-dir {{ model_dir }} --blog-content-dir {{ blog_content_dir }}
 
 webapp:
-    RUST_LOG=debug cargo run --bin fly --release -- --model-dir {{ model_dir }} --blog-content-dir {{ blog_content_dir }} --current-year {{ current_year }} --selectable-years "{{ years }}"
+    RUST_LOG=debug op run --env-file=local.env -- cargo run --bin fly --release -- --model-dir {{ model_dir }} --blog-content-dir {{ blog_content_dir }} --current-year {{ current_year }} --selectable-years "{{ years }}"
 
 test_webapp:
     cargo test -p webapp --test integration_tests

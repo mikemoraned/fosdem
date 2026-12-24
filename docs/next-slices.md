@@ -47,8 +47,9 @@ gather.
 
 ### Target
 
-The site runs offline, but `op`, the 1Password CLI, does not, so no `just` recipe runs without a
-connection. Offline, every recipe fails reading the OpenAI key:
+The site runs offline, but `op`, the 1Password CLI, does not. The recipes that read the OpenAI key
+through `op run` therefore fail without a connection: `webapp`, `embeddings_next` and
+`bring_up_to_date`. Offline, each fails reading the key:
 
 ```
 [ERROR] 2026/02/03 19:17:20 could not read secret 'op://Dev/fosdem-local-openai-key/password': error initializing client: RequestDelegatedSession: cannot setup session. Please check the logs of the 1Password app.
