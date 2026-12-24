@@ -3103,20 +3103,18 @@ Finally, we’ll highlight quick wins and explain why this methodology—rooted 
         <links>
         </links>
       </event>
-      <event id="10852" guid="f4d479c1-411a-5187-ab84-590a5c6f3b44">
+      <event id="11102" guid="f5f5889a-89f8-5659-bf04-246f4ea20450">
         <start>18:05</start>
         <duration>00:25</duration>
-        <slug>fosdem-2027-10852-the-rca-with-no-root-cause-16-broker-crashes-6-theories-disproved-and-what-we-did-anyway</slug>
-        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-10852-the-rca-with-no-root-cause-16-broker-crashes-6-theories-disproved-and-what-we-did-anyway/</url>
-        <title>The RCA With No Root Cause: 16 Broker Crashes, 6 Theories Disproved, and What We Did Anyway</title>
+        <slug>fosdem-2027-11102-heinzel-pro-agentic-coding-but-for-sysops</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11102-heinzel-pro-agentic-coding-but-for-sysops/</url>
+        <title>Heinzel Pro - Agentic Coding but for SysOps</title>
         <track>Operations</track>
-        <abstract>&lt;p&gt;On 28 September our Apache Pulsar brokers crashed 16 times in three hours. Each time, a broker&apos;s direct memory climbed from about 5% to its 9 GiB cap in five to ten minutes and the broker died. Its topics moved to the surviving broker, which then did the same thing. Writers stalled and consumers paged us for stuck partitions.&lt;/p&gt;
-&lt;p&gt;We ruled out six likely causes with evidence: a replay reader seeking, an ingress spike, publish throttling, catch-up reads, storage timeouts, and an unrelated alert that sent us the wrong way. What finally stopped it was the autoscaler adding two more brokers. We still don&apos;t know the trigger.&lt;/p&gt;
-&lt;p&gt;This talk is about writing an honest RCA when you can&apos;t name the cause. How to rule things out properly, how to ship mitigations anyway (a broker floor, read and cache caps, a runbook that maps consumer pages to broker crashes), and why 2-minute metrics can never explain a 5-minute ramp.&lt;/p&gt;
-&lt;p&gt;Project: Apache Pulsar (https://pulsar.apache.org)&lt;/p&gt;
+        <abstract>&lt;p&gt;The open-source tool Heinzel (https://github.com/wintermeyer/heinzel) and its counterpart Heinzel Pro (https://heinzel-pro.de) act as a Claude Code alternative for system administrators. A human admin asks the agent to handle a task, and the agent connects through SSH to do the work. More quickly and securely than a person can. Heinzel uses special guardrails so the agent regularly checks documentation, runs a try run trial first when possible, builds backups, and offers a rollback option where feasible. All automatically and even at 3am in the morning. The appeal of Heinzel lies in serving both novice admins and advanced users. It can operate in read-only mode to provide server information, in read-write mode where it configures the server but requests permission for each step, or in full auto mode where it conducts research and execution independently. It functions on Linux, BSD, and macOS systems. It can do relatively simple stuff like &quot;Replace the Apache web server with nginx and configure a new virtual server for example.com&quot; and also super complex tasks like &quot;and while we are replacing software: replace the underlying Debian Linux on that server with an OpenBSD. Keep the downtime minimal. Send me an email when you are done.&quot;&lt;/p&gt;
+&lt;p&gt;Heinzel is model agnostic, functioning with cloud-based systems and local Ollama setups. Heinzel Pro operates as a cloud service or on-premise solution.&lt;/p&gt;
 </abstract>
         <persons>
-          <person id="1972420243">Barun Debnath</person>
+          <person id="662421777">Stefan Wintermeyer</person>
         </persons>
         <attachments>
         </attachments>
@@ -3900,6 +3898,140 @@ MattX is an kernel module level SSI implementation.  We build a multi distro, mu
           <person id="799853611">Arnt Gulbrandsen</person>
           <person id="1356748511">Ben Bucksch</person>
           <person id="1662227955">Mauro De Gennaro</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11722" guid="f03cc7d6-491e-5dfc-a7fe-678f16623e88">
+        <start>12:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11722-stalwart-v1-0-faster-post-quantum-and-fluent-in-exchange</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11722-stalwart-v1-0-faster-post-quantum-and-fluent-in-exchange/</url>
+        <title>Stalwart v1.0: Faster, post-quantum and fluent in Exchange</title>
+        <track>Modern Email</track>
+        <abstract>&lt;p&gt;At the last FOSDEM, Stalwart was a promising mail server written in Rust that had yet to reach 1.0. Since then it has gained a stable release, a rewritten search engine, a new web interface and command line, post-quantum encryption, and a working knowledge of the protocols Outlook speaks. This talk is a tour of that year: what we built, what it took, and what comes next.&lt;/p&gt;
+&lt;p&gt;It starts with speed. We spent months under a profiler rewriting parsers, storage and caching, then put Stalwart 1.0 next to Postfix and Dovecot on identical hardware. It was faster in 35 of 38 tests: an IMAP login takes 5 ms instead of 28, a full-text search through 250,000 messages finishes in under 4 ms, and deleting 25,000 messages takes a tenth of a second instead of half a minute.&lt;/p&gt;
+&lt;p&gt;Then comes Exchange. Stalwart now implements MAPI over HTTP, EWS, ActiveSync and Autodiscover, so classic Outlook for Windows, Outlook for Mac, Apple Mail and the mail apps on most phones can connect to an open source server, sharing one mailbox with IMAP, JMAP, CalDAV and CardDAV clients. We will tell the story of implementing protocols that grew up around a single server and show a short demo of mailboxes moving from an on-premises Exchange server to Stalwart with Vandelay, our open source migration tool.&lt;/p&gt;
+&lt;p&gt;There is plenty more to see: automatic encryption of outgoing mail with OpenPGP and S/MIME, passkeys, masked email addresses, mail rules, room and equipment booking, public booking pages and meeting polls, DKIM2, automatic DNS management, and Stalwart Keep, a small service that takes the place of Redis and a message broker in a cluster. All of these are open source.&lt;/p&gt;
+&lt;p&gt;We close with a look at 2027: a webmail client, our work at the IETF on MTA Hooks and JMAP Metadata, and a hosted Stalwart cloud.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1662227955">Mauro De Gennaro</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11872" guid="1fd93236-0302-5cd5-867f-5abfa6504a7d">
+        <start>14:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11872-alps-a-single-binary-database-free-webmail-you-can-make-your-own</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11872-alps-a-single-binary-database-free-webmail-you-can-make-your-own/</url>
+        <title>ALPS: A Single-Binary, Database-Free Webmail You Can Make Your Own</title>
+        <track>Modern Email</track>
+        <abstract>&lt;p&gt;ALPS is a free, MIT-licensed webmail and groupware client built for straightforward deployment and a codebase you can read, modify, and make your own. It ships as a single Go binary with an embedded Lit Web Components frontend, with no application database to operate: it connects to existing IMAP, SMTP, CalDAV, CardDAV, and ManageSieve servers using each user’s credentials, and stores per-account state on the mail server itself through IMAP METADATA (RFC 5464).&lt;/p&gt;
+&lt;p&gt;This talk explores how ALPS keeps operations and development small while still feeling familiar to everyday mail users. We’ll walk through its stateless server architecture, security model (from HTML/CSS sanitization to WebAuthn and browser-side OpenPGP), conflict-free branding, and plugin design -showing how operators and developers can adapt ALPS to their own infrastructure without maintaining fragile forks.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="758687252">Dejan Štrbac</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+          <link href="https://github.com/migadu/alps/">Alps Public Repo</link>
+        </links>
+      </event>
+      <event id="11878" guid="3b63de21-d572-5f10-b20b-7906e25f7610">
+        <start>14:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11878-stormbox-are-ai-developed-email-clients-doomed-to-be-slop</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11878-stormbox-are-ai-developed-email-clients-doomed-to-be-slop/</url>
+        <title>Stormbox: Are AI developed email clients doomed to be slop?</title>
+        <track>Modern Email</track>
+        <abstract>&lt;p&gt;https://github.com/thunderbird/stormbox&lt;/p&gt;
+&lt;p&gt;Stormbox is a JMAP-first email client for the web developed for Thunderbird&apos;s Thundermail service. It was built using AI, but in an interative way with limited feature releases. It uses spec-based development and plenty of product, design, and architecture review along with the way.&lt;/p&gt;
+&lt;p&gt;It&apos;s currently being used by thousands of people, but is it any good? Is it fast? Secure? Reliable? Or is it just more slop? Come along for the ride while I explore that topic and the challenges of developing an email client this way.&lt;/p&gt;
+&lt;p&gt;Duration: 25 minutes&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1012383659">Andrei Hajdukewycz</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11660" guid="3d3fc41d-73fe-5476-a0a7-a95dc00b4629">
+        <start>15:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11660-hosting-a-modern-email-server</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11660-hosting-a-modern-email-server/</url>
+        <title>Hosting a Modern Email Server</title>
+        <track>Modern Email</track>
+        <abstract>&lt;p&gt;In the autumn of 2026, we migrated from our old setup consisting of Postfix and Dovecot to a new, modern email infrastructure to fully integrate the email service with our central identity provider.&lt;/p&gt;
+&lt;p&gt;This talk highlights the reasoning behind our selection for the new email stack, our requirements, and technical hurdles, especially:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Sovereign OIDC provider&lt;/li&gt;
+&lt;li&gt;Support for user name changes&lt;/li&gt;
+&lt;li&gt;Syncing users and groups from our central identity provider to the email server&lt;/li&gt;
+&lt;li&gt;Central management of identities for email clients&lt;/li&gt;
+&lt;li&gt;One login for multiple mailboxes / shared mailboxes&lt;/li&gt;
+&lt;li&gt;OIDC implementations in the wild&lt;/li&gt;
+&lt;li&gt;Transport security for emails&lt;/li&gt;
+&lt;li&gt;Printers&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Our new stack integrates &lt;a href=&quot;https://github.com/linagora/tmail-backend&quot; rel=&quot;noopener noreferrer&quot;&gt;TMail&lt;/a&gt; (based on &lt;a href=&quot;https://github.com/apache/james-project/&quot; rel=&quot;noopener noreferrer&quot;&gt;Apache James&lt;/a&gt;) with various other components in an Ansible collection (&lt;a href=&quot;https://rechenknecht.net/mail/postamt&quot; rel=&quot;noopener noreferrer&quot;&gt;Postamt&lt;/a&gt;). New component are a general OIDC syncer (&lt;a href=&quot;https://rechenknecht.net/giz/keycloak/kids&quot; rel=&quot;noopener noreferrer&quot;&gt;KIDS&lt;/a&gt;) that can keep different services in sync with our central identity provider and an &lt;a href=&quot;https://rechenknecht.net/giz/keycloak/keycloak-ldap-server/&quot; rel=&quot;noopener noreferrer&quot;&gt;LDAP to Keycloak bridge&lt;/a&gt;.&lt;/p&gt;
+&lt;h4&gt;Speaker: Felix Auringer&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;2018 – 2022: Bachelor in IT Systems Engineering at HPI in Potsdam, Germany&lt;/li&gt;
+&lt;li&gt;2022 – 2026: Master in Cybersecurity at HPI in Potsdam, Germany&lt;/li&gt;
+&lt;li&gt;Since 2022 (full time since 2026): Email Server and more at &lt;a href=&quot;https://giz.berlin/&quot; rel=&quot;noopener noreferrer&quot;&gt;Gesellschaft für Interkulturelles Zusammenleben (GIZ)&lt;/a&gt; in Berlin&lt;/li&gt;
+&lt;li&gt;Regular committer at &lt;a href=&quot;https://github.com/apache/james-project/&quot; rel=&quot;noopener noreferrer&quot;&gt;Apache James&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Feel free to reach out to me at &lt;a href=&quot;mailto:felix.auringer@giz.berlin&quot; rel=&quot;noopener noreferrer&quot;&gt;felix.auringer@giz.berlin&lt;/a&gt;!&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="684652152">Felix Auringer</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11726" guid="cbdd80d9-4a19-5586-abc2-90b3799223e8">
+        <start>16:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11726-modern-email-at-sunet-in-sweden</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11726-modern-email-at-sunet-in-sweden/</url>
+        <title>Modern email at SUNET in Sweden</title>
+        <track>Modern Email</track>
+        <abstract>&lt;p&gt;SUNET, the Swedish University Computer Network, brought the internet to Sweden in 1986 and is now a part of the Swedish Research Council. Today we are battling the same issues as everyone else, a world where email has been centralized in the hands of a few large, American corporations.  This is not great, as the November 12 and 13, almost 24 hour of, downtime for Microsoft 365 showed us.&lt;/p&gt;
+&lt;p&gt;While we are still Microsoft 365 customers, we also have a backup plan, our email can be routed to either, or both, of Microsoft 365 or our own Stalwart server running in Kubernetes. This made it possible (&lt;em&gt;cough&lt;/em&gt;for some of us&lt;em&gt;cough&lt;/em&gt;) to keep mail flowing in a situation when many systems were severely impacted in there ability to send and receive email.&lt;/p&gt;
+&lt;p&gt;We have also started work on our own email client, Chithi, with first class support for JMAP and PGP, while at the same time supporting Microsoft Graph, IMAP, SMTP, CalDAV/CardDAV and integration with many video conferencing providers to provide a viable solution for users, no matter which email solutions they are using. The email client, is of course Free and Open Source Software, like every thing else we do at SUNET&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="436626896">Micke Nordin</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11907" guid="389ab05b-b518-51d9-be8e-54d15e10347e">
+        <start>16:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11907-central-policy-engines-with-rspamd-nauthilus-and-mta-hooks</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11907-central-policy-engines-with-rspamd-nauthilus-and-mta-hooks/</url>
+        <title>Central policy engines with Rspamd, Nauthilus and MTA Hooks</title>
+        <track>Modern Email</track>
+        <abstract>&lt;p&gt;We present a central policy architecture in which Nauthilus (authentication and connection policy) and Rspamd (content analysis) share state through a common transaction ID, from the first connection to delivery feedback. We show why this needs routing and delivery stages, how it keeps MTAs lightweight, and what it means for the IETF MTA Hooks work.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="496166579">Carsten Rosenberg</person>
+          <person id="1950817370">Manu Zurmuehl</person>
         </persons>
         <attachments>
         </attachments>
@@ -6639,6 +6771,31 @@ But in the AI era, a question come to my mind: can a single skilled software arc
         <links>
         </links>
       </event>
+      <event id="13620" guid="0e4769ad-6cf9-50eb-a11e-f9f13cf8bc78">
+        <start>16:50</start>
+        <duration>00:25</duration>
+        <slug>fosdem-2027-13620-agents-on-behalf-of-humans-workload-identity-across-hosts-with-kerberos-oauth2-and-spiffe</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13620-agents-on-behalf-of-humans-workload-identity-across-hosts-with-kerberos-oauth2-and-spiffe/</url>
+        <title>Agents on Behalf of Humans: Workload Identity Across Hosts with Kerberos, OAuth2 and SPIFFE</title>
+        <track>Identity and Access Management</track>
+        <abstract>&lt;p&gt;AI agents now run commands on Linux hosts with the authority of the people who started them. Afterwards, nobody can say which human, through which agent, did what. Agents share accounts, carry a person&apos;s full privileges, lose the human&apos;s identity as a request hops between tools and hosts, and pile up long-lived keys. Our identity tools were built for people who log in, work and log off, not for this.&lt;/p&gt;
+&lt;p&gt;We&apos;ll show a prototype with a live demo built on open source identity tools: FreeIPA, SSSD and MIT Kerberos. It also uses open standards: OAuth2 token exchange and SPIFFE workload identity. The agent proves who it is without a password or long-lived key. It reaches a remote host only as the user who authorised it, and only where policy allows. The session is confined, and every command is logged with both the human and the agent behind it. When something goes wrong, the machine&apos;s own logs answer &quot;who, through what, and why&quot;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The projects&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;FreeIPA&lt;/strong&gt; (https://www.freeipa.org): central identity management for Linux. It bundles LDAP, Kerberos, a certificate authority, DNS and access policy.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SSSD&lt;/strong&gt; (https://sssd.io): the client daemon on each host. It connects the machine to FreeIPA, Active Directory or LDAP for user lookup and login.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;MIT Kerberos&lt;/strong&gt; (https://web.mit.edu/kerberos/, source: https://github.com/krb5/krb5): the reference Kerberos implementation. It handles password-free authentication and delegation across hosts.&lt;/li&gt;
+&lt;/ul&gt;
+</abstract>
+        <persons>
+          <person id="1359544514">Alexander Bokovoy</person>
+          <person id="1235852926">Triviño</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
       <event id="12975" guid="16697277-1173-5ac2-b21d-726b3b38f8ab">
         <start>17:20</start>
         <duration>00:20</duration>
@@ -7318,7 +7475,6 @@ Yes, it&apos;s possible — and we&apos;re doing it in production.&lt;/p&gt;
 &lt;p&gt;In this talk, we walk through Container’s composable architecture and introduce two new features built on it: container machines, which provides a persistent Linux environment for day-to-day development use, and the support for running local Kubernetes clusters. We explain how each one is built from the existing services, then show a quick demo of both.&lt;/p&gt;
 </abstract>
         <persons>
-          <person id="2053224742">Jaewon Hur</person>
           <person id="1290492917">Aditya Ramani</person>
         </persons>
         <attachments>
@@ -7546,7 +7702,7 @@ https://github.com/servo/servo/pull/45882&lt;/p&gt;
 </abstract>
         <persons>
           <person id="535725921">Sunil Mayya</person>
-          <person id="1785878167">Sky Ning</person>
+          <person id="1785878167">Chutian Ning</person>
         </persons>
         <attachments>
         </attachments>
@@ -8266,6 +8422,23 @@ https://gist.github.com/saniyafatima07/221503b4ecb18e29a519395b242b23f3&lt;/p&gt
       </event>
     </room>
     <room name="UB4.132">
+      <event id="13616" guid="96ce9956-e228-5268-9eac-31ff9cd3cde7">
+        <start>10:30</start>
+        <duration>00:10</duration>
+        <slug>fosdem-2027-13616-welcome-to-the-audio-video-graphics-and-podcast-creation-devroom</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13616-welcome-to-the-audio-video-graphics-and-podcast-creation-devroom/</url>
+        <title>Welcome to the Audio, Video, Graphics and Podcast Creation Devroom</title>
+        <track>Audio, Video, Graphics and Podcast</track>
+        <abstract>&lt;p&gt;Opening of the Audio, Video, Graphics &amp;amp; Podcast Creation Devroom at FOSDEM 2027&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1598710555">Pascal Scherbaum</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
       <event id="11531" guid="d6a53f9d-3e34-5a62-bcec-4f38b9c1d0a3">
         <start>11:15</start>
         <duration>00:25</duration>
@@ -11034,6 +11207,7 @@ We do whatever it takes to present a heroic Postgres.&lt;/p&gt;
 &lt;p&gt;Using TurtleStitch, a block-based programming language that transforms code into embroidery designs, participants will turn their poems into a code that can be stitched onto fabric using an embroidery machine.&lt;/p&gt;
 &lt;p&gt;TurtleStitch: www.turtlestitch.org
 Picture Credit : Ambra by LCL Trapani 2026&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1778078647">Beatrice Rapaccini</person>
@@ -11041,6 +11215,7 @@ Picture Credit : Ambra by LCL Trapani 2026&lt;/p&gt;
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/LZRNWJ/">Registration</link>
         </links>
       </event>
       <event id="13072" guid="9b4e7c73-496d-54e6-8f09-98ea0eb09292">
@@ -11051,7 +11226,8 @@ Picture Credit : Ambra by LCL Trapani 2026&lt;/p&gt;
         <title>Program for Body Language</title>
         <track>Junior</track>
         <abstract>&lt;p&gt;Ever wanted to reach into a video game with your hand? Ever tried sparking lightning bolts with your fingers? Ever wished to control an app with your nose? Let&apos;s explore AI to use our whole body as a game controller!
-We&apos;ll take the webcam of your device (laptop or tablet) and the Snap! programming language to make a game that you can play without touching a piece of hardware. Instead you&apos;ll grab virtual items &quot;out of the air&quot; with your real hand, you&apos;ll invent ways for your fingers to shoot off projectiles into cybe- space, and you&apos;ll discover things about your nose and your ears you didn&apos;t know. Beware, this might actually be fun!&lt;/p&gt;
+We&apos;ll take the webcam of your device (laptop or tablet) and the Snap! programming language to make a game that you can play without touching a piece of hardware. Instead you&apos;ll grab virtual items &quot;out of the air&quot; with your real hand, you&apos;ll invent ways for your fingers to shoot off projectiles into cyber- space, and you&apos;ll discover things about your nose and your ears you didn&apos;t know. Beware, this might actually be fun!&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="529591527">Jens Mönig</person>
@@ -11059,6 +11235,7 @@ We&apos;ll take the webcam of your device (laptop or tablet) and the Snap! progr
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/GAQPJD/">Registration</link>
         </links>
       </event>
       <event id="12473" guid="376a4204-0b97-57ad-9f1d-6e347153c29e">
@@ -11074,6 +11251,7 @@ And that is what will do in this workshop. Based on the chapters of your favorit
 &lt;p&gt;You program in TurtleStitch (www.turtlestitch.org) which is a free and open source program. And when you are satisfied with your design we will embroider it on one of the available machines on a piece of felt, the color of which you can select yourself. And that you can of course take home with you.&lt;/p&gt;
 &lt;p&gt;Don&apos;t forget to bring your favorite book!&lt;/p&gt;
 &lt;p&gt;Ages 10+&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1444022584">Hans de Jong</person>
@@ -11082,6 +11260,7 @@ And that is what will do in this workshop. Based on the chapters of your favorit
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/JBCH3B/">Registration</link>
         </links>
       </event>
       <event id="13582" guid="c865965b-0e4e-599a-9b25-1db0c0eac5a3">
@@ -11093,6 +11272,7 @@ And that is what will do in this workshop. Based on the chapters of your favorit
         <track>Junior</track>
         <abstract>&lt;p&gt;Binary numbers are said to be the bare metal of computing, but they&apos;re not much fun, or are they? Together we&apos;ll explore beautiful complex patterns emerging from simple binary sequences. Using the Snap! visual programming language we&apos;ll first build a little program that imitates a Japanese style of stitching: Hitomezashi Sashiko. Following a simple pattern over and over in different directions produces surprisingly decorative and exciting pattern. Then we&apos;ll explore a secret magic property of binary numbers that will turn a turtle into ... a dragon!
 Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="529591527">Jens Mönig</person>
@@ -11100,6 +11280,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/NEZ8ZK/">Registration</link>
         </links>
       </event>
     </room>
@@ -11112,6 +11293,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <title>Learn how to make your own mobile app with MIT App Inventor [Beginner]</title>
         <track>Junior</track>
         <abstract>&lt;p&gt;In this hands on workshop, you will use MIT App Inventor to build two applications for your Android or iOS device. Those new to MIT App Inventor can have a simple first app up and running in less than 30 minutes. And what&apos;s more, our blocks-based tool facilitates the creation of complex, high-impact apps in significantly less time than traditional programming environments. The first app you create will be a cat you can pet to make meow. The second app will allow you to draw your own pictures via touch. Participants must bring both a laptop and a mobile device (phones and tablets are both good, running Android 4.0+ or iOS 12+).&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop and a phone.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="872076224">Evan Patton</person>
@@ -11119,6 +11301,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/SQSNH7/">Registration</link>
         </links>
       </event>
       <event id="12452" guid="887fbb8f-7e22-5792-8d9f-016d8998589c">
@@ -11132,6 +11315,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
 &lt;p&gt;In this hands-on workshop, you’ll learn to program a CoCube robot using MicroBlocks, a free and open-source visual programming environment.&lt;/p&gt;
 &lt;p&gt;Start with the basics: make your robot move, turn, and follow a sequence of commands. Then put your skills into action on the football pitch! Experiment with direction, speed, and timing to guide the ball, take a shot, and score a goal.&lt;/p&gt;
 &lt;p&gt;No previous programming experience is required. This workshop is intended for children aged 12–17. Please bring your own laptop, an iPad, or an Android tablet.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1782674879">Shuai Liang</person>
@@ -11139,6 +11323,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/BZADMH/">Registration</link>
         </links>
       </event>
       <event id="13145" guid="7c95e56b-3bc5-5f12-9229-7efc282dbd3b">
@@ -11149,6 +11334,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <title>Training Personal Neural Nets for Mobile Apps [Intermediate]</title>
         <track>Junior</track>
         <abstract>&lt;p&gt;MIT App Inventor is an intuitive, visual programming environment that allows everyone – even children – to build fully functional apps for Android phones, iPhones, and Android/iOS tablets. Those new to MIT App Inventor can have a simple first app up and running in less than 30 minutes. In this workshop, participants will train their own convolutional neural network (CNN) to recognize different items and respond based on what has been imaged. We will then experiment with the model on tablets/phones using an app built with MIT App Inventor.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop and a phone.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="872076224">Evan Patton</person>
@@ -11156,6 +11342,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/TZJ7F9/">Registration</link>
         </links>
       </event>
       <event id="12267" guid="6466849a-a951-5dfd-b46f-0ea4f363dedd">
@@ -11166,6 +11353,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <title>Make a Robot Friend</title>
         <track>Junior</track>
         <abstract>&lt;p&gt;Let&apos;s use MicroBlocks to easily create our own robot friend! MicroBlocks is a blocks-based, human-friendly language like Scratch but instead of running on your laptop, your program runs on a connected microcontroller board. For this workshop you can actuate LEDs to make facial expressions in response to inputs such as a background light level and button presses. You will program how your robot friend responds to your poking and prodding to make it your own!&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1745710989">Kathy Giori</person>
@@ -11174,6 +11362,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/TXKZ8P/">Registration</link>
         </links>
       </event>
     </room>
@@ -11187,6 +11376,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <track>Junior</track>
         <abstract>&lt;p&gt;MegaZeux is an open source game creation system first released in 1994 but still under active development more than 30 years later. This workshop will show you how to quickly prototype a text mode-like game using the default objects and terrain, then make it unique by writing small programs in the Robotic programming language.&lt;/p&gt;
 &lt;p&gt;Since MegaZeux runs locally, participants can continue to work on their projects (or start new ones!) after the workshop is complete. It&apos;s available for download across all major and minor operating systems, along with every game ever made with it: https://www.digitalmzx.com/megazeux.php&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="754821998">jdm</person>
@@ -11194,6 +11384,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/LTJAAJ/">Registration</link>
         </links>
       </event>
       <event id="12865" guid="4284f0d5-d1c1-5615-b548-8a8969bddb5c">
@@ -11207,6 +11398,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
 &lt;p&gt;Get to know Luanti and learn to develop your own modification that adds a new block to the game. Additionally, you can create a custom crafting recipe and apply effects to your block like making it glow.&lt;/p&gt;
 &lt;p&gt;Depending on how much time we have, we can explore further topics like playing together in the same world or programming chat commands.&lt;/p&gt;
 &lt;p&gt;Please bring your own computer with Luanti installed.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="708786838">Felix</person>
@@ -11217,6 +11409,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/C3TASP/">Registration</link>
         </links>
       </event>
       <event id="13450" guid="f998811c-9188-5f40-b381-b3df1e02328f">
@@ -11230,6 +11423,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
 &lt;p&gt;The workshop will propose to make a Web page ... but for VR! Instead of writing HTML we will write &amp;lt;a-box color=green&amp;gt; and see a 1m x 1m x 1m cube appear right in front of us then eventually go from them to more interactions, 3D models, etc.&lt;/p&gt;
 &lt;p&gt;We will also, if time allows, open up a headset to understand how it is basically just a computer with a different shape. For participants who prefer to focus on more creative aspects we will discover how to create assets using other free software they might be already familiar with, e.g. Blender or Gimp.&lt;/p&gt;
 &lt;p&gt;No programming concepts required, no hardware required but coming with a basic laptop, if possible, is recommended.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1852770161">Fabien Benetou</person>
@@ -11237,6 +11431,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/AWCVDP/">Registration</link>
         </links>
       </event>
       <event id="13532" guid="c53f0309-5e26-5f9e-ac6f-d3008d88b928">
@@ -11252,6 +11447,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
 &lt;p&gt;The link provided leads to an interactive version originally developed for a workshop with children aged 3 to 5. The FOSDEM Junior workshop, however, will offer a hands-on coding experience using Scratch.&lt;/p&gt;
 &lt;p&gt;https://jfcauche-laptopkid.itch.io/paint-it-like-sonia-delaunay&lt;/p&gt;
 &lt;p&gt;Audience: children aged 8 to 12 and beyond, with or without prior experience of Scratch.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1346984963">jfcauche-laptopkid</person>
@@ -11259,6 +11455,7 @@ Best to bring a laptop or a tablet with a web browser.&lt;/p&gt;
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/SGUBHD/">Registration</link>
         </links>
       </event>
     </room>
@@ -14546,6 +14743,320 @@ Trusted verification provides a means of confirming this user is who they say th
         </links>
       </event>
     </room>
+    <room name="H.1308 (Rolin)">
+      <event id="11109" guid="533d89fd-61ec-5a12-a903-1fada9a7377e">
+        <start>09:00</start>
+        <duration>00:20</duration>
+        <slug>fosdem-2027-11109-the-digital-networks-act-router-freedom-as-the-hardware-layer-of-net-neutrality</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11109-the-digital-networks-act-router-freedom-as-the-hardware-layer-of-net-neutrality/</url>
+        <title>The Digital Networks Act: Router Freedom as the hardware layer of net neutrality</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;Net neutrality is not only about how internet traffic is treated, but also about who controls the devices through which users access the internet. Router Freedom, the right of users to choose and use their own routers and modems, is the hardware layer of net neutrality. It ensures that users retain control over their network equipment, can choose the software running on it, and are not locked into devices imposed by Internet Service Providers (ISPs).&lt;/p&gt;
+&lt;p&gt;Free and Open Source Software plays a key role in making Router Freedom meaningful. By enabling users to install, modify and replace the software running on their routers, it creates opportunities for greater security, transparency, interoperability and innovation, while reducing dependence on ISP-controlled hardware and software.&lt;/p&gt;
+&lt;p&gt;The European Commission&apos;s proposed Digital Networks Act (DNA) offers an important opportunity to strengthen Router Freedom across the EU and in different network topologies. The talk will explore the latest developments in the legislative process, focusing on discussions and proposals emerging from the different committees of the European Parliament. It will provide an overview of where the file currently stands, what is at stake for Router Freedom, and what comes next in the negotiations.&lt;/p&gt;
+&lt;p&gt;Drawing on the FSFE&apos;s advocacy work, the talk will explain why protecting the freedom to choose network equipment is essential to a truly open internet, how Free Software empowers users to exercise this freedom, and what the EU needs to do to safeguard it.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1257717824">Dario Presutti</person>
+          <person id="466365465">Anna Rita Russo</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="10828" guid="d6654a67-9f9a-50bc-8aff-a35ba3e45716">
+        <start>09:20</start>
+        <duration>00:10</duration>
+        <slug>fosdem-2027-10828-do-we-own-our-phones</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-10828-do-we-own-our-phones/</url>
+        <title>Do we own our phones?</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;Every year, we get more restriction on the devices that we are supposed to own with the excuse of security, locked bootloaders prevent users from accessing essential daily apps like banks or public transport because default operating systems stop being updated, that is why I decided to create Own Your Phone a community driven initiative fighting to recover our digital autonomy and our first step is an European citizen initiative.
+This talk explores how vendor lock-in enforces a mobile duopoly and increases electronic waste through forced planned obsolescence.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="452281114">Gerard Du Pre</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+          <link href="https://www.ownyourphone.org/en/">Website</link>
+          <link href="https://mastodon.social/@ownyourphone">Mastodon</link>
+          <link href="https://x.com/OwnYourPhoneOrg">Linkedin</link>
+          <link href="https://www.linkedin.com/company/own-your-phone/posts/">Linkedin</link>
+          <link href="https://bsky.app/profile/ownyourphone.org">Bluesky</link>
+        </links>
+      </event>
+      <event id="13315" guid="6a5a9127-e7ed-52c7-a430-7a18caf09bee">
+        <start>09:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13315-bringing-open-source-to-the-table-global-lessons-for-getting-the-eu-kids-act-right</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13315-bringing-open-source-to-the-table-global-lessons-for-getting-the-eu-kids-act-right/</url>
+        <title>Bringing Open Source to the Table: Global Lessons for Getting the EU Kids Act Right</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;As the EU shapes the Kids Act, child safety and age assurance debates in Australia, Brazil and several US states have already shown how these rules work in practice, and what happens when the people who build the technology aren&apos;t in the room. Drawing on GitHub&apos;s work with lawmakers in these jurisdictions, including successful efforts in Australia, California and Colorado to keep code collaboration platforms and open source developer infrastructure out of scope, this talk argues that direct engagement from the open source community is one of the most effective ways to get these laws right. Developers can explain how software is actually built and shared, flag where broad definitions would sweep in volunteer projects, and offer privacy-preserving, interoperable alternatives. Many are also parents, which gives them added credibility with policymakers: they have technical expertise and want their own children to be safe online. The bigger goal, though, is a balance most current proposals miss: protecting children while making sure they can still learn to tinker, build and understand technology, with real agency over how they use it. The session closes with lessons for the Kids Act and practical ways FLOSS communities can engage EU policymakers early and constructively.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="664192162">Margaret Tucker</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13601" guid="e330ce24-18ce-5494-becc-d58d71332375">
+        <start>10:00</start>
+        <duration>00:45</duration>
+        <slug>fosdem-2027-13601-eu-kids-act-panel</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13601-eu-kids-act-panel/</url>
+        <title>EU Kids Act Panel</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;The EU Kids Act raises important questions about how we build a safer, fairer and more empowering digital environment for children and young people. Bringing together perspectives from EU policymaking, the social media industry and youth civil society, this panel will explore how regulation, platform responsibility and young people’s voices can shape the future of the digital world.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="569224691">Madalin Neag</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="12870" guid="72cc0653-c8fa-54c0-8a10-8f5b49d5b4a2">
+        <start>10:45</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-12870-how-open-should-we-go-a-practical-decision-framework-for-public-sector-code</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-12870-how-open-should-we-go-a-practical-decision-framework-for-public-sector-code/</url>
+        <title>How Open Should We Go? A practical decision framework for public sector code</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;Policy can set a direction for open source in the public sector, but it does not get code released. &quot;Open by default&quot; and &quot;open unless&quot; postures tell a public body which way a decision has to be justified. They do not tell a team with a specific codebase what to do next, and many of the people making that call are not open source specialists. They want outcomes and an easy route to them. This talk offers one practical piece of the pathway from policy to implementation.&lt;/p&gt;
+&lt;p&gt;This session presents a decision framework developed by government OSPO leads and researchers working in the Netherlands, the United States, Sweden and Ireland. It was tested with practitioners at Open Source Summit Europe and presented at the Open Technology Research Symposium 2026. The framework treats disclosure as a continuum of six positions, from closed, through InnerSource within an agency and across government, to open source with active stewardship. It helps a public body see where opening code gives the greatest return by looking at its policy posture, the readiness of the organisation and team, and the goal of the project. It then sorts the reasons for staying closed into hard, capacity, and perceptual constraints, each of which needs a different response. The result is seven questions any public body can ask about any project to help them decide if and how to open to make the code. The framework is a draft and we are asking the FOSDEM community and policymakers to help build it out with cases, checklists and corrections from their own jurisdictions.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1547852168">Clare Dillon</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13222" guid="e5b63572-11c6-5502-900e-c0a36d97b277">
+        <start>11:15</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13222-an-open-source-assessment-framework-to-implement-the-eu-open-source-strategy</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13222-an-open-source-assessment-framework-to-implement-the-eu-open-source-strategy/</url>
+        <title>An open source assessment framework to implement the EU Open Source Strategy</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;Published as part of the &lt;a href=&quot;https://digital-strategy.ec.europa.eu/en/policies/eu-tech-sovereignty&quot; rel=&quot;noopener noreferrer&quot;&gt;Tech Sovereignty Package&lt;/a&gt;, the &lt;a href=&quot;https://digital-strategy.ec.europa.eu/en/policies/open-source-strategy&quot; rel=&quot;noopener noreferrer&quot;&gt;EU Open Source Strategy&lt;/a&gt; recognises open source as a strategic enabler for European competitiveness, technological sovereignty, innovation and cybersecurity.
+One of the initiatives proposed in the Strategy is a voluntary assessment framework for open source projects, aimed at providing a qualitative assessment of solutions and attesting their compliance with EU regulations and values. The Commission has started the conceptualisation of this framework, which will be developed and released in subsequent tiers based on the type of open source project applying and the complexity of the assessment. While the first tier will include basic metrics, mostly based on self-declaration, that all open source projects can be assessed against, subsequent tiers will feature more advanced metrics (e.g. on security and privacy) and will mainly target more complete open source solutions and integrators.
+By design, the assessment framework will build on existing assessment frameworks. A landscaping analysis found 19 such frameworks, whose metrics (722 in total) were carefully classified based on their type (automated, expert-needed and impractical) and the dimension they cover (license, popularity, health, sustainability, governance, security, etc. for a total of 15 dimensions). The analysis showed that only 30% of the metrics is automated (i.e. can be computed by a script against public, machine-readable data), while most of the remaining metrics require a human assessor. Also, while some dimensions (such as organisational maturity, security, governance and popularity) are covered by several assessment frameworks, some others (such as sovereignty and democratic accountability) are only covered by a few.
+The assessment framework will both (i) address fundamental dimensions of open source projects, including those covered by existing frameworks (with the idea that projects already having a badge will not need to go through the full assessment for the corresponding dimensions) and (ii) include some additional dimensions specific to the EU, such as the compliance with EU regulations and values and a specific focus on EU sovereignty. Overall, the main objective of the assessment will be to inform open source projects and provide them with valuable feedback for improvement.
+By design, the assessment framework will be released as an open source project itself and will be co-created with the open source community. A co-creation workshop, aimed at validating initial ideas with a wide range of open source experts, is currently being organised and will take place during the EU Open Source Week, before FOSDEM. We invite open source experts interested in participating in the workshop to contact us and express their interest (note: expressions of interest do not automatically translate into participation). The presentation at FOSDEM will provide updates on the conceptualisation of the assessment framework, including some first insights on the co-creation workshop, and seeks to get additional feedback from the audience.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="2055683353">Marco Minghini</person>
+          <person id="1645724187">Alessia Passero</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13028" guid="6e6237b0-1082-5e5d-b67d-745551a69eb2">
+        <start>11:45</start>
+        <duration>00:45</duration>
+        <slug>fosdem-2027-13028-from-feasibility-to-implementation-where-next-for-the-eu-sovereign-tech-fund-and-open-source-maintenance-funding-in-the-eu</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13028-from-feasibility-to-implementation-where-next-for-the-eu-sovereign-tech-fund-and-open-source-maintenance-funding-in-the-eu/</url>
+        <title>From Feasibility to Implementation: Where Next for the EU Sovereign Tech Fund and Open Source Maintenance Funding in the EU?</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;At earlier editions of FOSDEM, the authors of OpenForum Europe&apos;s feasibility study on an EU Sovereign Tech Fund (EU  STF) made the case for an EU instrument that funds the maintenance of open source software. This builds on the work of the Sovereign Tech Agency (STA), which has worked tirelessly towards scaling its Sovereign Tech Fund (STF) model towards a European approach to investing in open digital infrastructure for several years. Today, the EU STF pilot is led by the STA as part of the Digital Commons EDIC, combining the Agency’s investment experience with a European framework and connections to Member States.&lt;/p&gt;
+&lt;p&gt;Meanwhile, the EU Open Source Strategy commits to an Open Source Maintenance Instrument, and the EU Action Plan on Cybersecurity and Artificial Intelligence launches a Critical Open Source Resilience Campaign led by ENISA. Several instruments now address open source maintenance and security, each with its own objectives, governance and budget.  In this joint session, OpenForum Europe and the Sovereign Tech Agency will bring together implementation and policy perspectives with the experience of the maintainer community. We will discuss how the pilot identifies infrastructure and maintenance needs, what effective maintenance support looks like in practice, and how European initiatives can complement one another. The session will invite community input on how to build sustained, maintainer-centred investment.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1788523621">Nicholas Gates</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13293" guid="46b1e0c3-6900-5273-9161-e4da58723c0d">
+        <start>12:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13293-let-s-talk-about-stacks-linking-european-gov-stacks-and-open-source-strategies</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13293-let-s-talk-about-stacks-linking-european-gov-stacks-and-open-source-strategies/</url>
+        <title>Let&apos;s talk about stacks - Linking European gov stacks and Open Source strategies</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;Building sovereign public infrastructure always needs to address the full tech stack. Focusing solely on the „engine room“ will not suffice, neither does only replacing the office suite.
+Initiatives like EuroStack inspired concrete action on the EU member state level to describe, plan and build holistic stacks that implement specific sovereignty criteria.
+In my talk I will discuss these developments, using the example of the Deutschland-Stack (Germany’s public sector tech stack program) to showcase the potential as well as the pitfalls.
+I will highlight the need for Open Source strategies to be put in place - with clear, measurable goals and a hands-on implementation plan. The European Commission led the way with its Open Source strategy - now it is up to the member states to follow up.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1747160675">Jutta Horstmann</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11645" guid="dd8c506b-7e02-5df5-a821-6550f5b7f055">
+        <start>13:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11645-the-market-we-buy-is-the-market-we-build</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11645-the-market-we-buy-is-the-market-we-build/</url>
+        <title>The Market We Buy Is the Market We Build</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;The Market We Buy Is the Market We Build&lt;/p&gt;
+&lt;p&gt;How public procurement can strengthen the FLOSS ecosystem&lt;/p&gt;
+&lt;p&gt;Governments are increasingly turning to Free/Libre and Open Source Software (FLOSS) to strengthen digital sovereignty. But buying FLOSS does not automatically create a sustainable FLOSS ecosystem.&lt;/p&gt;
+&lt;p&gt;Public procurement has a powerful, often overlooked influence on how software companies behave. The criteria governments use to select vendors can reward collaboration, upstream contributions, reuse, and long-term stewardship, or reinforce dependency on individual suppliers.&lt;/p&gt;
+&lt;p&gt;This talk explores how procurement policy can help build a healthier market for FLOSS services. Drawing on practical experience in digital procurement education and an emerging firm readiness model, we examine how buyers can assess observable evidence of good stewardship, how firms can develop those capabilities, and how purchasing decisions can strengthen the commons rather than simply consume it.&lt;/p&gt;
+&lt;p&gt;With the EU&apos;s proposed Public Procurement Act creating an opportunity to reconsider purchasing priorities, we ask: what would procurement look like if ecosystem health were treated as a public value?&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1363798683">Farooq Zakhilwal</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13220" guid="71b97e15-998c-5678-a182-bdd175b2b9a2">
+        <start>13:30</start>
+        <duration>00:45</duration>
+        <slug>fosdem-2027-13220-cada-open-source-strategy-digital-commons-edic-orchestrating-the-eu-s-digital-sovereignty-actions</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13220-cada-open-source-strategy-digital-commons-edic-orchestrating-the-eu-s-digital-sovereignty-actions/</url>
+        <title>CADA, Open Source Strategy, Digital Commons EDIC: orchestrating the EU‘s Digital Sovereignty actions</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;The Technological Sovereignty package with the updated Open Source Strategy, the Cloud and AI Development Act, and other actions of EU and member states such as the &lt;a href=&quot;https://digital-commons-edic.eu/&quot; rel=&quot;noopener noreferrer&quot;&gt;Digital Commons EDIC&lt;/a&gt; are very different instruments. How do they interact, play together, and what policies can be improved to bring together resources and activities in support of Free/Libre and Open Source Software, and the broader Digital Commons?&lt;/p&gt;
+&lt;p&gt;The panel will invite experts from the EU Commission, European Parliament, Digital Commons EDIC and its members, as well as civil society to discuss the broader framework of policies to increase Europe&apos;s technological sovereignty.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1742589262">Sebastian Raible</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13125" guid="81849d06-54e3-5845-b4d4-342739a5f8f7">
+        <start>14:15</start>
+        <duration>00:15</duration>
+        <slug>fosdem-2027-13125-plus-1-how-public-institutions-can-champion-open-source-communication</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13125-plus-1-how-public-institutions-can-champion-open-source-communication/</url>
+        <title>Plus 1 – How Public Institutions Can Champion Open (Source) Communication</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;In this talk, I`ll explore why public institutions (from governments to universities and public broadcasters) must rethink how they communicate with the public in light of recent digital sovereignty debates. While many are already shifting toward open-source software, their reliance on commercial platforms for public communication remains unchallenged. Dependence on platforms like Instagram, X, or TikTok exposes institutions to risks, from data exploitation and algorithmic bias to compliance issues with EU regulations like the GDPR and DSA. More importantly, this status quo undermines digital sovereignty and democratic values by prioritizing corporate interests over public access to information. But change is possible and it starts with one simple principle.&lt;/p&gt;
+&lt;p&gt;The Plus1 approach, a practical and actionable strategy that encourages public institutions to commit to at least one open, federated, or community-driven platform alongside commercial ones. This isn’t just about technology; it’s about leading by example and demonstrating that alternatives exist. Open-source communication platforms can foster transparency, interoperability, and long-term accessibility while reducing dependencies on exploitative structures.&lt;/p&gt;
+&lt;p&gt;By the end of this talk, you’ll understand how small, intentional steps, like adopting the Plus1 principle can help public institutions take back control of their digital communication. You’ll leave with a clear vision of how to advocate for change in your own context and inspire others to join the movement toward a more open, sovereign, and democratic digital public sphere.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1053836423">Sandra Barthel</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="11593" guid="c2659349-efc8-5d21-881f-f3cc76bef819">
+        <start>14:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-11593-voluntary-security-attestations-for-foss-under-the-cyber-resilience-act</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-11593-voluntary-security-attestations-for-foss-under-the-cyber-resilience-act/</url>
+        <title>Voluntary security attestations for FOSS under the Cyber Resilience Act</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;Commission services will discuss the possibility of creating voluntary security attestation programmes for FOSS that does not fall under the general scope of the Cyber Resilience Act - such attestations could empower FOSS projects to showcase their security posture, as well as simplifying manufacturer&apos;s obligations to exercise due diligence when integrating components.
+Depending on the progress made on the relevant delegated act as foreseen by Article 25 of the CRA, the talk could serve as a way for the Commission services to present the concept, as well as to serve as a feedback-gathering session from the community.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="1386721868">Tommaso Bernabo&apos;</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="10943" guid="7ad8c150-80c0-5f22-924a-047d1519de1b">
+        <start>15:00</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-10943-who-documents-the-open-source-model-dependencies-aiboms-and-evidence-under-the-ai-act-and-the-cra</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-10943-who-documents-the-open-source-model-dependencies-aiboms-and-evidence-under-the-ai-act-and-the-cra/</url>
+        <title>Who documents the open-source model? Dependencies, AIBOMs and evidence under the AI Act and the CRA</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;Open models from Hugging Face end up in thousands of products. Two EU laws touch on how they are documented, and neither gives a clear answer.&lt;/p&gt;
+&lt;p&gt;Under the AI Act, providers of general-purpose AI models released under a free and open-source licence with public weights are exempt from the technical documentation and downstream information duties (Art. 53(2)), unless the model poses systemic risk. Many popular models fall outside the general-purpose definition altogether, so the AI Act places no documentation duty on their publishers at all.&lt;/p&gt;
+&lt;p&gt;That shifts attention to the Cyber Resilience Act, which from December 2027 requires manufacturers to apply due diligence to third-party components, open source included (Art. 13(5)), and to list at least top-level dependencies in an SBOM. The regulation does not say whether a model counts as a component, and the Commission&apos;s July 2026 CRA guidance leaves the interplay with the AI Act to possible future guidance. Our reading is that a model is a component: model weights look like data, but in some formats they execute code when loaded, and any model can be backdoored, which makes a model a dependency like any library. Whether that also holds for a model a library downloads at runtime, rather than one embedded in the product, is less clear. The stakes are real: since September 2026, manufacturers must report actively exploited vulnerabilities within 24 hours, and a model they never listed is one they cannot trace.&lt;/p&gt;
+&lt;p&gt;Manufacturers who do document their models find a model card: a README the publisher wrote by hand and nobody verified. This talk uses a five-tier evidence ladder to show what such documentation can prove, from “the publisher says so” and “the publisher signed it” to “the training platform recorded it”, “the hardware attests it” and “an auditor checked it”. Our benchmark of nine open-source AI Bill of Materials (AIBOM) generators shows that today&apos;s tools all sit on the bottom tier, and even the best source scanner finds only about half of the models in our test codebases. Signing is cheap; anything above it needs infrastructure that open communities do not have today.&lt;/p&gt;
+&lt;p&gt;Both acts largely shield open publishers, so the burden lands on whoever integrates the model. We close with concrete questions for policymakers and the FLOSS community: is a third-party model a component under the CRA, whether embedded or loaded at runtime, as we argue? If so, what level of evidence should be expected, and who should provide it for open models without shifting the cost to volunteer publishers?&lt;/p&gt;
+&lt;p&gt;Projects mentioned:
+AIBoMGen CLI: https://github.com/idlab-discover/aibomgen-cli
+AIBOM generator benchmark: https://github.com/idlab-discover/aibom-cdx-eval
+OWASP CycloneDX: https://cyclonedx.org&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="954570017">Wiebe Vandendriessche</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13326" guid="198e95df-65a0-5ff9-beb8-be5389a21352">
+        <start>15:30</start>
+        <duration>00:30</duration>
+        <slug>fosdem-2027-13326-the-cyber-security-act-2-foss-carefully-considered-or-here-we-go-again</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13326-the-cyber-security-act-2-foss-carefully-considered-or-here-we-go-again/</url>
+        <title>the Cyber Security Act 2: FOSS carefully considered, or here we go again?</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;The Cyber Security Act is being renewed. With nuance and attention afforded to FOSS in recent EU policy efforts, such as the EU open source strategy, the CADA proposal and the Cyber Resilience Act, you could be forgiven for thinking that a renewed CSA2 would also account for a world built on FOSS. Sadly, it appears our work is not done just yet.&lt;/p&gt;
+&lt;p&gt;The CSA is a 2019 EU regulation defining the mandate for the EU cybersecurity agency ENISA and a framework for so-called cybersecurity certification schemes. The renewal, proposed in January of this year by the European Commission introduces a third topic: a mechanism to keep &apos;high-risk suppliers&apos; off the EU market based on non-technical risks.&lt;/p&gt;
+&lt;p&gt;This talk will dive into the CSAv2, risks for FOSS, and on-going efforts to make improvements. By February we will know more about our chances of success  ;-)&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="901509184">Maarten Aertsen</person>
+          <person id="2171490239">Mathias Schindler</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13602" guid="445ceba9-b5ac-5d9f-922d-dc4e62733c1c">
+        <start>16:00</start>
+        <duration>00:10</duration>
+        <slug>fosdem-2027-13602-what-is-european-standardisation-and-why-should-i-care-about-it</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13602-what-is-european-standardisation-and-why-should-i-care-about-it/</url>
+        <title>What is European Standardisation, and why should I care about it ?</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;European standards and open-source technologies can be powerful complements in building an open, interoperable and inclusive digital ecosystem. This talk will introduce European Standardisation, explore why it matters to the open source community and how open source actors can actively participate in shaping standards, while looking at the opportunities offered by the revision of Regulation (EU) 1025/2012.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="569224691">Madalin Neag</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+      <event id="13604" guid="7fe5d06d-77eb-5322-b017-3153efaade7a">
+        <start>16:10</start>
+        <duration>00:45</duration>
+        <slug>fosdem-2027-13604-eu-standardisation-sucks-how-can-we-make-it-work-for-open-source-communities</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13604-eu-standardisation-sucks-how-can-we-make-it-work-for-open-source-communities/</url>
+        <title>EU Standardisation sucks! How can we make it work for Open Source communities ?</title>
+        <track>Open Source &amp; EU Policy</track>
+        <abstract>&lt;p&gt;How can open source communities engage in European Standardisation? Drawing on their experience across multiple SDOs, panelists will share their journeys, lessons learned and challenges faced, while exploring the opportunities offered by the revision of Regulation (EU) 1025/2012 to make standardisation more accessible and inclusive for open-source communities.&lt;/p&gt;
+</abstract>
+        <persons>
+          <person id="569224691">Madalin Neag</person>
+        </persons>
+        <attachments>
+        </attachments>
+        <links>
+        </links>
+      </event>
+    </room>
     <room name="H.1309 (Van Rijn)">
       <event id="11725" guid="8a4690ad-71cd-5155-ba49-d5006ee2a840">
         <start>09:00</start>
@@ -15979,33 +16490,6 @@ F-Droid: https://f-droid.org/en/packages/com.xprs.app/&lt;/p&gt;
         <links>
         </links>
       </event>
-      <event id="10582" guid="16efb39d-7f62-5740-a383-5757426a1c6a">
-        <start>16:35</start>
-        <duration>00:25</duration>
-        <slug>fosdem-2027-10582-securing-an-open-uncensored-internet-for-future-generations</slug>
-        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-10582-securing-an-open-uncensored-internet-for-future-generations/</url>
-        <title>Securing an open, uncensored internet for future generations.</title>
-        <track>Digital Dissident</track>
-        <abstract>&lt;p&gt;The internet is increasingly filtered, throttled, and surveilled, undermining the fundamental principle of open access. This talk presents a community‑driven, decentralized routing framework that leverages existing open‑source projects to bypass censorship while preserving privacy. Attendees will learn how to deploy and extend the framework, integrate it with existing services, and contribute code or documentation. By the end of the session, participants will have a functional prototype, a roadmap for scaling, and a set of best‑practice resources to help sustain an uncensored global network for years to come.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Code repository (GitHub): https://github.com/NetFreedom/DecentralizedRouting&lt;/li&gt;
-&lt;li&gt;Live demo (video): https://youtu.be/xyz123abc456&lt;/li&gt;
-&lt;li&gt;Slides / PDF: https://netfreedom.org/talks/FOSDEM2026.pdf&lt;/li&gt;
-&lt;li&gt;Documentation &amp;amp; roadmap: https://netfreedom.org/docs/routing-framework&lt;/li&gt;
-&lt;li&gt;Links to upstream projects mentioned:&lt;br&gt;
-• https://project‑tor.org&lt;br&gt;
-• https://project‑gateway.org&lt;br&gt;
-• https://project‑cjdns.org&lt;/li&gt;
-&lt;/ul&gt;
-</abstract>
-        <persons>
-          <person id="652745679">Ryan Johnson</person>
-        </persons>
-        <attachments>
-        </attachments>
-        <links>
-        </links>
-      </event>
     </room>
     <room name="K.3.401">
       <event id="13096" guid="ea847870-dd89-558e-9655-f85c94ddacf9">
@@ -16714,8 +17198,8 @@ https://tripletrail.eu/&lt;/p&gt;
 &lt;li&gt;What cartographic features makes the Ordnance Survey Explorer maps so good&lt;/li&gt;
 &lt;li&gt;How to unlock the whole riches of OpenStreetMap data and build vector tiles that contain the information we actually need.&lt;/li&gt;
 &lt;li&gt;How to style that data with MapLibre, and the challenge of turning a hand crafted fixed scale map into a zoomable one.&lt;/li&gt;
-&lt;li&gt;a detour into familiarity heuristic, nostalgia and why maps that look like the ones we grew up with feel &quot;good&quot;, include how I used subtle skeuomorphism to influence the perception of the quality&lt;/li&gt;
-&lt;li&gt;the tradeoffs between handmade and automated cartography and how the human judgement mostly wins&lt;/li&gt;
+&lt;li&gt;A detour into heuristic familiarity and nostalgia, and why maps that look like the ones we grew up with feel “good”, including how I used subtle skeuomorphism to influence the perception of quality.&lt;/li&gt;
+&lt;li&gt;The tradeoffs between handmade and automated cartography and how human judgement almost always wins&lt;/li&gt;
 &lt;/ul&gt;
 </abstract>
         <persons>
@@ -19091,13 +19575,27 @@ https://github.com/SatDump/SatDump&lt;/p&gt;
         <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13529-3d-printing-for-microwave-and-millimeter-wave-amateur-radio-techniques-materials-and-early-experiences/</url>
         <title>3D printing for microwave and millimeter-wave amateur radio: techniques, materials, and early experiences</title>
         <track>Amateur Radio</track>
-        <abstract>&lt;p&gt;Additive manufacturing has reached the point where amateurs can print useful microwave and millimeter-wave hardware at home or order it from a service bureau: lenses, radomes, feed horns, waveguide components, fixtures and absorbers. This talk is a brief, practical overview of the options and of one amateur&apos;s experience with them so far.&lt;/p&gt;
-&lt;p&gt;The first part surveys the techniques and materials and where each fits: FDM [1] with standard and engineering filaments, including low-loss dielectrics and EMI [2] shielding filaments; resin printing for fine features, absorbers and plating masters; and metal printing for waveguide parts. The second part covers my own work in progress: characterizing printed dielectrics and EMI shielding filaments with surplus and home-built test fixtures, a waveguide transition printed in stainless steel, printed dielectric lenses for a mm-wave feed horn, and planned tests of printed horns metallized with conductive spray paint and plating.&lt;/p&gt;
+        <abstract>&lt;p&gt;Additive manufacturing has reached the point where amateurs can print useful microwave and millimeter-wave hardware at home or order it from a service bureau: lenses, radomes, feed horns, waveguide components, fixtures and absorbers. This talk is a brief, practical overview of the options and of amateurs experience with them so far.&lt;/p&gt;
+&lt;p&gt;The first part surveys the techniques and materials and where each fits: FDM [1] with standard and engineering filaments, including low-loss dielectrics and EMI [2] shielding filaments; resin printing for fine features, absorbers and plating masters; and metal printing for waveguide parts.&lt;/p&gt;
+&lt;p&gt;The second part covers a collaborative work in progress: characterizing printed dielectrics and EMI shielding filaments with surplus and home-built test fixtures, a waveguide transition printed in stainless steel, printed dielectric lenses for a mm-wave feed horn, and planned tests of printed horns metallized with conductive spray paint and plating.&lt;/p&gt;
 &lt;p&gt;This talk presents early results, lessons learned about printing for RF, and what remains to be done, with the aim of helping others start their own experiments.&lt;/p&gt;
-&lt;p&gt;My 3D printer profiles developed for this and other projects: https://github.com/xjamesmorris/fff-profiles
-Calibration &amp;amp; test models: https://www.printables.com/@James_W7TXT&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Tom WA1MBA&lt;/em&gt; has performed RF characterization at 47 &amp;amp; 24 GHz, on coupons and lenses printed by &lt;em&gt;James W7TXT&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;Further collaborators on this project are most welcome!&lt;/p&gt;
 &lt;hr&gt;
-&lt;p&gt;&lt;em&gt;[1] Fused Deposition Modeling (FDM) aka FFF, the most common form of hobby 3D printing.&lt;/em&gt;
+&lt;p&gt;Authors:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;James W7TXT: https://w7txt.net/&lt;/li&gt;
+&lt;li&gt;Tom WA1MBA: https://www.wa1mba.org/&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;Project Resources:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;3D printer profiles developed for this and other projects: https://github.com/xjamesmorris/fff-profiles&lt;/li&gt;
+&lt;li&gt;Calibration &amp;amp; test models: https://www.printables.com/@James_W7TXT&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;References:
+&lt;em&gt;[1] Fused Deposition Modeling (FDM) aka FFF, the most common form of hobby 3D printing.&lt;/em&gt;
 &lt;em&gt;[2] Electromagnetic Interference (EMI), unwanted RF signals &amp;amp; noise.&lt;/em&gt;&lt;/p&gt;
 </abstract>
         <persons>
@@ -22325,6 +22823,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <title>Create a Critter</title>
         <track>Junior</track>
         <abstract>&lt;p&gt;Create your own finger puppet using turtlestitch. TurtleStitch is a block based language, that runs in the browser. Use turtlestitch to create the outline for your finger puppet. It’ll then be stitched by a digital embroidery machine onto two layers of felt, and you can then decorate it, adding eyes, hair, etc.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1646600731">Pauline Maas</person>
@@ -22332,6 +22831,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/NQYDBU/">Registration</link>
         </links>
       </event>
       <event id="13583" guid="e9947a5c-822b-59e4-a18b-a3d8cdb1a111">
@@ -22342,6 +22842,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <title>SnapZam - Identifying Sounds with Neural Networks</title>
         <track>Junior</track>
         <abstract>&lt;p&gt;Want to know more about how neural networks network? Let&apos;s program our own AI and train a neural network to identify who&apos;s speaking or which song is currently playing. We&apos;ll use the Snap! visual programming language running the browser of your laptop or tablet to compute everything locally on your device: A multi-layer neural network that you can watch learn about your voice, and that you can talk to afterwards. It&apos;s best to also bring along something that makes nice sounds, like one or two (small) musical instruments, bells, whistles, harmonicas, recorders, your friend with a funny voice or the grand piano from your mansion&apos;s parlor. Let&apos;s have some real fun with artificial intelligence!&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="529591527">Jens Mönig</person>
@@ -22349,6 +22850,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/FL9KCB/">Registration</link>
         </links>
       </event>
       <event id="10989" guid="05472497-ad74-5e10-8142-f5ef93b2c63c">
@@ -22359,6 +22861,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <title>Code, Stitch, Repair</title>
         <track>Junior</track>
         <abstract>&lt;p&gt;For centuries, people repaired and personalised clothing using patches and embroidery, helping garments last longer and reducing waste. In this hands on workshop we will use TurtleStitch to create embroidery designs by writing code. These designs can be transformed into real stitched patches using a digital embroidery machine. The finished patches can be used to repair, strengthen or personalise clothing and bags. Through this activity, we will explore coding, digital fabrication and sustainable design while creating something practical to take home.   www.turtlestitch.org&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1620040514">Margaret Low</person>
@@ -22366,6 +22869,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/YPTF9Y/">Registration</link>
         </links>
       </event>
       <event id="11282" guid="11789fbf-0ae1-520d-b42e-b7e43021a859">
@@ -22376,6 +22880,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <title>micro:bit and Lego: Build, Code, and make it Move</title>
         <track>Junior</track>
         <abstract>&lt;p&gt;In this hands-on workshop you bring LEGO to life with the micro:bit, servo motors, and a big dose of creativity! Build your own moving creations and discover how a few bricks, and a few lines of code can turn an idea into an automated machine. Make things spin, lift, wave, open, close, wiggle, or even dance. Along the way, experiment, tinker, troubleshoot, and have fun creating something that moves in unexpected ways!&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1646600731">Pauline Maas</person>
@@ -22383,6 +22888,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/M3VFPF/">Registration</link>
         </links>
       </event>
     </room>
@@ -22397,6 +22903,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <abstract>&lt;p&gt;Build a dinosaur robot, then code its adventure! In this hands-on workshop, children aged approximately 7–12 will assemble ByteDino, a 3D-printed dinosaur robot from the CoCube project. Children take the lead, with parents or guardians helping when needed.&lt;/p&gt;
 &lt;p&gt;Participants will program their robots using MicroBlocks ICON, an icon-based interface built on the free and open-source MicroBlocks platform. They can experiment with commands and immediately see their robots respond.&lt;/p&gt;
 &lt;p&gt;Two playful challenges await: use a precise positioning map to program ByteDino’s escape from a maze, then attach a servo-powered gripper module for a robot football challenge. No previous programming or robotics experience is required.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1782674879">Shuai Liang</person>
@@ -22404,16 +22911,18 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/CEMGD9/">Registration</link>
         </links>
       </event>
       <event id="12272" guid="eccfd223-298c-5c7d-a683-fe14ffe17c68">
         <start>10:45</start>
         <duration>01:30</duration>
-        <slug>fosdem-2027-12272-weatherbot</slug>
-        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-12272-weatherbot/</url>
-        <title>Weatherbot</title>
+        <slug>fosdem-2027-12272-internet-of-things-iot-weatherbot-using-springbot-green</slug>
+        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-12272-internet-of-things-iot-weatherbot-using-springbot-green/</url>
+        <title>Internet of Things (IoT) Weatherbot using Springbot Green</title>
         <track>Junior</track>
-        <abstract>&lt;p&gt;Make a weatherbot using MicroBlocks to program a microcontroller board connected to various environmental sensors. Stream the data to a smartphone or the web, using Snap&lt;i&gt;!&lt;/i&gt; or MIT App Inventor.&lt;/p&gt;
+        <abstract>&lt;p&gt;Make a weatherbot using MicroBlocks to program a Springbot Green microcontroller board that is connected to various environmental sensors. Stream the data to the web, using Snap&lt;i&gt;!&lt;/i&gt;, or to a smartphone, using MIT App Inventor.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop and a phone.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1745710989">Kathy Giori</person>
@@ -22422,6 +22931,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/ZTBECU/">Registration</link>
         </links>
       </event>
       <event id="13147" guid="60fadb48-6d77-5553-9d8d-b283da879e0f">
@@ -22432,6 +22942,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <title>Build a Local Chatbot App with Open Weight Models and MIT App Inventor [Advanced]</title>
         <track>Junior</track>
         <abstract>&lt;p&gt;In this hands on workshop, participants will build an app that uses on-device language models (Google Gemma 4 family) to power a mobile app. Attendees will experiment with different input modalities. Attendance of the beginner and intermediate workshops, or familiarity with MIT App Inventor, are strongly encouraged. Participants should ensure ample space on their mobile devices (2-3 GB free) for downloading model weights.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop and a phone.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="872076224">Evan Patton</person>
@@ -22439,6 +22950,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/GKTJWE/">Registration</link>
         </links>
       </event>
       <event id="13477" guid="fe5b4027-5eb4-58de-9f45-4132e751577e">
@@ -22449,6 +22961,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <title>Physical activity with physical computing</title>
         <track>Junior</track>
         <abstract>&lt;p&gt;Programming is often a sedentary activity, which is why in this workshop we are going to build a few projects for the micro:bit that will get us off our chairs. The examples are going to be taken out of our new book: &lt;a href=&quot;https://microblocks.fun/book&quot; rel=&quot;noopener noreferrer&quot;&gt;The MicroBlocks microbook for the micro:bit and other microcontrollers&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="527986385">Bernat Romagosa</person>
@@ -22456,6 +22969,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/DTUMPH/">Registration</link>
         </links>
       </event>
     </room>
@@ -22469,6 +22983,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <track>Junior</track>
         <abstract>&lt;p&gt;We won&apos;t be covering a specific topic during this session. You can use any technologies you want, and materials from multiple projects are available. You can also use this space to finish your projects after the workshop has finished. Developers and volunteers will be present to help you with your projects.&lt;/p&gt;
 &lt;p&gt;Registration for this session is not required.&lt;/p&gt;
+&lt;p&gt;Unless stated otherwise, FOSDEM Junior workshops are intended for children aged 7 to 17. Don&apos;t forget to bring your own laptop.&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1318315958">Peter Mathijssen</person>
@@ -22477,6 +22992,7 @@ I&apos;ll try talking about theoretical things like the ethics of the process an
         <attachments>
         </attachments>
         <links>
+          <link href="https://pretalx.fosdem.org/fosdem-2027/p/register/U8ZLLL/">Registration</link>
         </links>
       </event>
     </room>
