@@ -49,6 +49,14 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   since they come from pretalx. Earlier years' come from Pentabarf as HTML already. Done in
   `pretalx_to_pentabarf`, and sanitised with `ammonia`, since abstracts render with `|safe`
 
+#### Tooling
+
+- [ ] Read `OPENAI_API_KEY` from 1Password only in the recipes that need it, by wrapping each
+  command in `op run --env-file=...`, as
+  [lookout's Justfile](https://github.com/mikemoraned/geo/blob/main/apps/lookout/Justfile) does.
+  The global `export` runs `op read` for every recipe, so `just test` needs 1Password and fails
+  without it
+
 #### The shared rules
 
 - [ ] Survey the code against each rule in `.claude/shared/rules/`, and list the changes it finds
