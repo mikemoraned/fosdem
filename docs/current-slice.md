@@ -59,7 +59,88 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
 
 #### The shared rules
 
-- [ ] Survey the code against each rule in `.claude/shared/rules/`, and list the changes it finds
-  as subtasks of the next task
+- [x] Survey the code against each rule in `.claude/shared/rules/`, and list the changes it finds
+  as subtasks of the next task. `slices.md` finds nothing to change. The survey leaves three
+  findings to "tidy the web app", which holds them already: `current_event`, `RoomId` and finding
+  related events
 - [ ] Make the surveyed changes, only after the survey lands
+  - [ ] Give `webapp`'s routes a `thiserror` error that maps each failure to a status. Axum turns
+    a `&str` error into a 200 response, so these answer 200 today:
+    - [ ] a missing event, in the `event` and `video` routes
+    - [ ] a failed search
+    - [ ] an unknown room, which renders an empty page
+  - [ ] Replace `Box<dyn std::error::Error>` and string errors with `thiserror` enums outside the
+    binaries. This covers `shared`, `content`'s library modules, `webapp/src/router/base_url.rs`,
+    `fly/src/tracing.rs` and `planning`'s `AllocationError`, which implements no `Error`
+  - [ ] Stop turning a failure into `None` or a default:
+    - [ ] the `event` route's lookup, where a failure reads as a missing event
+    - [ ] the `event` route's related events and canonical link, which a failure drops
+    - [ ] `import_events`'s reads of the previous `events.json` and `import.json`. Any failure to
+      read them resets `events_updated_at`, not only a missing file
+    - [ ] the sitemap's `last_modified`, which drops a date outside `jiff`'s range
+    - [ ] `pretalx_to_pentabarf`'s `person_id`, which maps a code that is not base-36 to `0`
+  - [ ] Turn on the clippy lints `unwrap_used`, `expect_used`, `allow_attributes` and
+    `allow_attributes_without_reason` for the workspace, and clear what they flag. The integration
+    tests and `test_shared` allow the first two at their root:
+    - [ ] about 80 `unwrap()` and `expect()` calls outside tests, about 30 of them in the two
+      `fetch_video_content` binaries. Each becomes a `?`, or an `unwrap()` under an `#[expect]`
+      that gives its reason
+    - [ ] `EventParams` and `EventVideoParams`, which nothing uses. Delete them with their
+      `#[allow(dead_code)]`
+    - [ ] the `#[allow(deprecated)]` in `fly/src/tracing.rs` and the `#[allow(async_fn_in_trait)]`
+      in `shared/src/queryable.rs`. Each becomes an `#[expect]`, and the comment above the first
+      becomes its reason
+  - [ ] Replace `Queryable`'s opaque arguments with types that name their meaning. `search` takes
+    `find_related: bool`, which the search route passes as a bare `true`. `search` and
+    `find_related_events` take `year_filter: Option<u32>`, which the `event` route passes as a
+    bare `None`
+  - [ ] Move `rust-toolchain.toml` and the `Dockerfile`'s builder image from Rust 1.100.1 to
+    1.101.0, the current stable release
+  - [ ] Move the six crates on edition 2021 to edition 2024
+  - [ ] Move `pulldown-cmark`, which `blog` and `content` both declare, into
+    `[workspace.dependencies]`
+  - [ ] Move the methods that build the web app's links from `shared::model` into `webapp`. These
+    are `Event`'s `nav_url`, `nav_room` and `sojourner_url`, and `RoomId`'s `nav_url` and
+    `nav_room`
+  - [ ] Make `fetch_openai_embeddings --timeout` take a span such as `30s`, read by `humantime`,
+    in place of a count of seconds
+  - [ ] Split each `--include-*-content <path>` flag, in `fly` and `fetch_openai_embeddings`, into
+    an on/off switch and a path
+  - [ ] Derive `Debug` on `TempFile`, `ItemsInYear` and `EventsOnDay`, which lack it. Derive the
+    other common traits wherever they apply, such as `Eq` and `Hash` on `Event`, `Person`, `Link`,
+    `Import` and `RoomId`
+  - [ ] Split `planning/src/lib.rs`, at 508 lines, into modules under the 300-line limit, each
+    with its own tests
+  - [ ] Test `planning`'s invariants with `proptest` properties, beside its bespoke examples
+  - [ ] Run the Rust tests with `cargo nextest run` in every `Justfile` recipe that runs
+    `cargo test`, and install `cargo-nextest` in `just prerequisites`
+  - [ ] Delete the template comment "See more keys and their definitions" from the `Cargo.toml`
+    of `content`, `shared` and `test_shared`
+  - [ ] Correct the CLI help that is wrong. `fetch_video_content` and
+    `fetch_video_content_chained` call themselves "Fetch Slide Content". Four binaries describe
+    `--model-dir` in terms of CSV files, and three flags read "where to to put"
+  - [ ] Clear or rewrite the comments that `does-it-bring-joy.md` and the Rust rules do not keep.
+    Absorb each into a name, a function or a test-local `const` where one fits:
+    - [ ] the comments in `planning/src/lib.rs`, most of which narrate a step. Its invariant
+      blocks are the likeliest to stay, as doc comments
+    - [ ] the comments in `blog/src/lib.rs`, most of which restate a name, such as "Load all
+      posts from a directory" on `load_from_dir`
+    - [ ] the step comments in `webapp/src/router/timetable.rs`, `webapp/src/router/mod.rs`,
+      `webapp/src/filters.rs` and `import_events`
+    - [ ] the TODO comments that "tidy the web app" records: `current_event` in four routes,
+      related events in the `event` route, and `RoomId` in `shared/src/model.rs`
+    - [ ] the comments in tests that restate the assertion beside them, in `shared/src/summary.rs`
+      and `webapp/tests/integration_tests.rs`
+    - [ ] the commented-out code in `fetch_video_content`
+    - [ ] the module comment of `pretalx_to_pentabarf`, which gives the circumstance behind the
+      binary, not its contract
+    - [ ] the doc comments on `pretalx_to_pentabarf`'s `markdown_to_html` and `person_id`, whose
+      first line gives a reason, not the contract
 - [ ] Run `just test` and `cargo clippy`
+
+### Observations
+
+- On 2026-12-24, a local server answered `/2027/event/999999/` with status 200 and the body
+  "Could not find event".
+- The web app's integration tests, which `just test` runs, send their requests to the server on
+  `localhost:8000`. When no server runs there, they fail.
