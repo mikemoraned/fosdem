@@ -2,7 +2,10 @@ use std::path::PathBuf;
 
 use chrono::Utc;
 use clap::Parser;
-use shared::{env::load_secret, inmemory_openai::InMemoryOpenAIQueryable, summary::load_summary};
+use shared::{
+    env::load_secret, inmemory_openai::InMemoryOpenAIQueryable,
+    query_embedder::OpenAIQueryEmbedder, summary::load_summary,
+};
 use tracing::info;
 
 #[derive(Parser, Debug)]
@@ -24,7 +27,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Args::parse();
 
     let openai_api_key = load_secret("OPENAI_API_KEY")?;
-    let queryable = InMemoryOpenAIQueryable::connect(&args.model_dir, &openai_api_key).await?;
+    let queryable = InMemoryOpenAIQueryable::connect(
+        &args.model_dir,
+        Box::new(OpenAIQueryEmbedder::new(&openai_api_key)),
+    )
+    .await?;
 
     let summary = load_summary(&queryable).await?;
 

@@ -1,16 +1,11 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
-use axum::{http::StatusCode, routing::get};
 use clap::Parser;
 use fly::tracing::{init_opentelemetry_from_environment, init_safe_default_from_environment};
-use shared::env::load_secret;
+use shared::{env::load_secret, query_embedder::OpenAIQueryEmbedder};
 use tokio::net::TcpListener;
 use tracing::info;
 use webapp::router::{app_state, router};
-
-async fn health() -> StatusCode {
-    StatusCode::NO_CONTENT
-}
 
 /// start on fly.io
 #[derive(Parser, Debug)]
@@ -64,7 +59,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let openai_api_key = load_secret("OPENAI_API_KEY")?;
     let app_state = app_state(
-        &openai_api_key,
+        Box::new(OpenAIQueryEmbedder::new(&openai_api_key)),
         &args.model_dir,
         &args.include_video_content,
         &args.blog_content_dir,
@@ -73,8 +68,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     )
     .await;
 
-    let router = router(app_state).await;
-    let app = router.route("/health", get(health));
+    let app = router(app_state, Path::new("assets")).await;
 
     let listener = TcpListener::bind("0.0.0.0:8000").await?;
     info!("will listen on {:?}", listener);

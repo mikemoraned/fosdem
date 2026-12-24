@@ -24,3 +24,11 @@ pub const EVENT_ID_2026_CANONICAL_PATH: &str = formatcp!(
 );
 pub const EVENT_ID_2026_CONTENT_SAMPLE: &str =
     "In this talk, I'm going to present recent efforts to run GNOME OS on phones";
+
+pub fn event_id_as_anchor_text(event_id: EventId) -> String {
+    format!(
+        "<a name=\"{}-{}\"></a>",
+        event_id.year(),
+        event_id.event_in_year()
+    )
+}

@@ -1,16 +1,14 @@
 use std::path::Path;
 
-use openai_dive::v1::api::Client;
-
 use tracing::{debug, span};
 
-use crate::model::{Event, EventId, OpenAIEmbedding, OpenAIVector, SearchItem};
-use crate::queryable::Queryable;
-use crate::{openai::get_embedding, queryable::MAX_RELATED_EVENTS};
+use crate::model::{Event, EventId, OpenAIVector, SearchItem};
+use crate::query_embedder::QueryEmbedder;
+use crate::queryable::{Queryable, MAX_RELATED_EVENTS};
 
 #[derive(Debug)]
 pub struct InMemoryOpenAIQueryable {
-    openai_client: Client,
+    query_embedder: Box<dyn QueryEmbedder>,
     events: Vec<EmbeddedEvent>,
 }
 
@@ -87,8 +85,7 @@ impl Queryable for InMemoryOpenAIQueryable {
         year_filter: Option<u32>,
     ) -> Result<Vec<SearchItem>, Box<dyn std::error::Error>> {
         debug!("Getting embedding for query");
-        let response = get_embedding(&self.openai_client, query).await?;
-        let embedding = OpenAIEmbedding::embedding_from_response(&response)?;
+        let embedding = self.query_embedder.embed(query).await?;
 
         debug!("Finding all distances from embedding");
         let mut entries = vec![];
@@ -140,14 +137,11 @@ impl Queryable for InMemoryOpenAIQueryable {
 impl InMemoryOpenAIQueryable {
     pub async fn connect(
         model_dir: &Path,
-        openai_api_key: &str,
+        query_embedder: Box<dyn QueryEmbedder>,
     ) -> Result<InMemoryOpenAIQueryable, Box<dyn std::error::Error>> {
-        debug!("Creating OpenAI Client");
-        let openai_client = Client::new(openai_api_key.into());
-
         debug!("Loading data from {:?}", model_dir);
         Ok(InMemoryOpenAIQueryable {
-            openai_client,
+            query_embedder,
             events: parsing::parse_embedded_events(model_dir)?,
         })
     }

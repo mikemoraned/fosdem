@@ -1,0 +1,32 @@
+use axum::http::StatusCode;
+
+use crate::support::{app, get};
+
+#[tokio::test]
+async fn test_sitemap_exists() {
+    let reply = get(&app().await, "/sitemap.xml").await;
+
+    assert_eq!(reply.status, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn test_sitemap_contains_pages_beyond_events() {
+    let reply = get(&app().await, "/sitemap.xml").await;
+
+    assert_eq!(reply.status, StatusCode::OK);
+    let body = reply.text();
+    assert!(body.contains("<loc>http://localhost/</loc>"));
+    assert!(body.contains("<loc>http://localhost/blog/</loc>"));
+    assert!(body.contains("<loc>http://localhost/2027/timetable/</loc>"));
+    assert!(body.contains("<loc>http://localhost/room/"));
+}
+
+#[tokio::test]
+async fn test_robots_txt_points_to_sitemap() {
+    let reply = get(&app().await, "/robots.txt").await;
+
+    assert_eq!(reply.status, StatusCode::OK);
+    assert!(reply
+        .text()
+        .contains("Sitemap: http://localhost/sitemap.xml"));
+}

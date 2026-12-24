@@ -1,9 +1,12 @@
-use std::{path::PathBuf, sync::Arc};
+use std::{
+    path::{Path, PathBuf},
+    sync::Arc,
+};
 
 use ::blog::BlogIndex;
 use axum::{http::Method, routing::get, Router};
 use content::video_index::VideoIndex;
-use shared::inmemory_openai::InMemoryOpenAIQueryable;
+use shared::{inmemory_openai::InMemoryOpenAIQueryable, query_embedder::QueryEmbedder};
 use tower_http::{
     cors::{Any, CorsLayer},
     services::ServeDir,
@@ -15,6 +18,7 @@ mod base_url;
 mod blog;
 mod bookmark;
 mod event;
+mod health;
 mod index;
 mod robots;
 mod room;
@@ -24,16 +28,16 @@ mod timetable;
 mod video;
 
 pub async fn app_state(
-    openai_api_key: &str,
-    model_dir: &std::path::Path,
+    query_embedder: Box<dyn QueryEmbedder>,
+    model_dir: &Path,
     video_content_dir: &Option<PathBuf>,
-    blog_content_dir: &std::path::Path,
+    blog_content_dir: &Path,
     current_year: u32,
     selectable_years: Vec<u32>,
 ) -> AppState {
     AppState {
         queryable: Arc::new(
-            InMemoryOpenAIQueryable::connect(model_dir, openai_api_key)
+            InMemoryOpenAIQueryable::connect(model_dir, query_embedder)
                 .await
                 .unwrap(),
         ),
@@ -53,7 +57,7 @@ pub async fn app_state(
     }
 }
 
-pub async fn router(state: AppState) -> Router {
+pub async fn router(state: AppState, assets_dir: &Path) -> Router {
     let cors = CorsLayer::new()
         .allow_methods([Method::GET])
         // allow requests from any origin
@@ -61,6 +65,7 @@ pub async fn router(state: AppState) -> Router {
 
     Router::new()
         .route("/", get(index::index))
+        .route("/health", get(health::health))
         .route("/robots.txt", get(robots::robots))
         .route("/sitemap.xml", get(sitemap::sitemap))
         .route("/rss.xml", get(blog::rss_feed))
@@ -79,6 +84,6 @@ pub async fn router(state: AppState) -> Router {
             get(video::event_video_webvtt),
         )
         .layer(cors)
-        .nest_service("/assets", ServeDir::new("assets"))
+        .nest_service("/assets", ServeDir::new(assets_dir))
         .with_state(state)
 }

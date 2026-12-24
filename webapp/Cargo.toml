@@ -30,3 +30,6 @@ axum-extra = { version = "0.12.6", features = ["typed-header"] }
 
 [dev-dependencies]
 test_shared = { path = "../test_shared" }
+async-trait = { workspace = true }
+openai_dive = { workspace = true }
+tower = { version = "0.5", features = ["util"] }

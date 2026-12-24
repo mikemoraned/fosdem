@@ -56,29 +56,32 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   [lookout's Justfile](https://github.com/mikemoraned/geo/blob/main/apps/lookout/Justfile) does.
   The global `export` runs `op read` for every recipe, so `just test` needs 1Password and fails
   without it
-- [ ] Run the web app's integration tests against the app built in the test, so `just test` needs
+- [x] Run the web app's integration tests against the app built in the test, so `just test` needs
   no separately started `webapp`. The tests call the `Router` without a port, as
   [lookout](https://github.com/mikemoraned/geo/tree/main/apps/lookout/crates/server/tests/server)'s
   server tests do
-  - [ ] Build the app in each test with `app_state` and `router`, and send each request through
+  - [x] Build the app in each test with `app_state` and `router`, and send each request through
     `tower`'s `oneshot`. A `support` module holds the `get` helper and the reply it returns, as
     lookout's `support.rs` does. The tests become `#[tokio::test]`s. Under nextest, which runs
     each test in its own process, each test loads the model files, about 40 MB
-  - [ ] Give each request a `Host` header of `localhost`. The sitemap, `robots.txt` and the event
+  - [x] Give each request a `Host` header of `localhost`. The sitemap, `robots.txt` and the event
     routes read it, and a request built in the test carries none
-  - [ ] Find the model, blog posts and assets from `CARGO_MANIFEST_DIR`, not the working
+  - [x] Find the model, blog posts and assets from `CARGO_MANIFEST_DIR`, not the working
     directory. Tests run in `webapp/`, where `ServeDir::new("assets")` finds nothing. Pass the
-    assets directory to `router`, as lookout's `build_app` takes its site directory
-  - [ ] Move `/health` from `fly.rs` into `webapp::router`, so the app built in the test answers it
-  - [ ] Give search a stand-in for OpenAI, which needs a key. The three search tests embed their
+    assets directory to `router`, as lookout's `build_app` takes its site directory. `fly`
+    passes `assets`, which it resolves against its working directory, as before
+  - [x] Move `/health` from `fly.rs` into `webapp::router`, so the app built in the test answers it
+  - [x] Give search a stand-in for OpenAI, which needs a key. The three search tests embed their
     query through OpenAI. A stand-in that answers with a captured OpenAI embedding of the search
     term keeps the results the same as OpenAI's. `AppState` holds a concrete
     `InMemoryOpenAIQueryable`, so the stand-in replaces the step that embeds the query. In
-    lookout, `ScriptedAuthStore` stands in for the passkey store in the same way
-  - [ ] Keep a few checks of the deployed sites for `test_staging` and `test_prod`, as tests that
+    lookout, `ScriptedAuthStore` stands in for the passkey store in the same way. The stand-in
+    answers with `webapp/tests/fixtures/embedding_of_gnome.json`, which
+    `just capture_search_embedding` writes
+  - [x] Keep a few checks of the deployed sites for `test_staging` and `test_prod`, as tests that
     send real requests to `TEST_BASE_URL`. A search among them checks OpenAI, which the stand-in
     replaces in `just test`. As in lookout, name them `end_to_end`, so `just test` leaves them out
-    and a recipe of their own runs them
+    and a recipe of their own runs them. They have not yet run against a deployed site
 
 #### The shared rules
 
@@ -136,7 +139,8 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     with its own tests
   - [ ] Test `planning`'s invariants with `proptest` properties, beside its bespoke examples
   - [ ] Run the Rust tests with `cargo nextest run` in every `Justfile` recipe that runs
-    `cargo test`, and install `cargo-nextest` in `just prerequisites`
+    `cargo test`, and install `cargo-nextest` in `just prerequisites`. The `--skip end_to_end`
+    in `just test` becomes the `default-filter` of nextest's default profile, as in lookout
   - [ ] Delete the template comment "See more keys and their definitions" from the `Cargo.toml`
     of `content`, `shared` and `test_shared`
   - [ ] Correct the CLI help that is wrong. `fetch_video_content` and
@@ -153,7 +157,8 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     - [ ] the TODO comments that "tidy the web app" records: `current_event` in four routes,
       related events in the `event` route, and `RoomId` in `shared/src/model.rs`
     - [ ] the comments in tests that restate the assertion beside them, in `shared/src/summary.rs`
-      and `webapp/tests/integration_tests.rs`
+      and `webapp/tests/integration_tests.rs`. The web app's tests in `webapp/tests/server/`,
+      which replace that file, carry none
     - [ ] the commented-out code in `fetch_video_content`
     - [ ] the module comment of `pretalx_to_pentabarf`, which gives the circumstance behind the
       binary, not its contract
@@ -165,5 +170,8 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
 
 - On 2026-12-24, a local server answered `/2027/event/999999/` with status 200 and the body
   "Could not find event".
-- The web app's integration tests, which `just test` runs, send their requests to the server on
-  `localhost:8000`. When no server runs there, they fail.
+- On 2026-12-24, the web app's integration tests sent their requests to the server on
+  `localhost:8000`, and failed when no server ran there.
+- On 2026-12-24, once each test built its own app, the 20 tests in `webapp/tests/server/` that
+  need no captured embedding took 2.7 s together under `cargo test`, and peaked at 840 MB. One
+  test alone took 0.7 s and 140 MB.

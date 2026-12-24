@@ -2898,6 +2898,7 @@ dependencies = [
 name = "shared"
 version = "0.0.0"
 dependencies = [
+ "async-trait",
  "chrono",
  "flate2",
  "indicatif",
@@ -3644,6 +3645,7 @@ name = "webapp"
 version = "0.1.0"
 dependencies = [
  "askama",
+ "async-trait",
  "axum",
  "axum-extra",
  "axum-valid",
@@ -3652,6 +3654,7 @@ dependencies = [
  "clap",
  "content",
  "indicatif",
+ "openai_dive",
  "planning",
  "reqwest 0.12.28",
  "rss",
@@ -3661,6 +3664,7 @@ dependencies = [
  "sitemap-rs",
  "test_shared",
  "tokio",
+ "tower",
  "tower-http 0.7.1",
  "tracing",
  "tracing-subscriber",
