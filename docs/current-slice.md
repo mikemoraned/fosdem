@@ -132,7 +132,8 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     `search` now always finds them, and takes no argument for it
   - [ ] Move `rust-toolchain.toml` and the `Dockerfile`'s builder image from Rust 1.100.1 to
     1.101.0, the current stable release
-  - [x] Move the six crates on edition 2021 to edition 2024
+  - [x] Move the six crates on edition 2021 to edition 2024. The workspace's resolver moves to
+    "3", edition 2024's default, which a virtual workspace sets by hand
   - [ ] Move `pulldown-cmark`, which `blog` and `content` both declare, into
     `[workspace.dependencies]`
   - [ ] Move the methods that build the web app's links from `shared::model` into `webapp`. These

@@ -1,6 +1,6 @@
 [workspace]
 members = ["content", "shared", "test_shared","fly", "webapp", "planning", "blog"]
-resolver = "2"
+resolver = "3"
 
 [workspace.dependencies]
 clap = { version = "4.6", features = ["derive"] }
