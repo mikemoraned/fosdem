@@ -128,8 +128,8 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   - [x] Replace `Queryable`'s opaque arguments with types that name their meaning. `search` takes
     `find_related: bool`, which the search route passes as a bare `true`. `search` and
     `find_related_events` take `year_filter: Option<u32>`, which the `event` route passes as a
-    bare `None`. The types are `RelatedEvents` and `YearFilter`. No caller passes
-    `RelatedEvents::Exclude`
+    bare `None`. The year filter is a `YearFilter`. Every caller asked for related events, so
+    `search` now always finds them, and takes no argument for it
   - [ ] Move `rust-toolchain.toml` and the `Dockerfile`'s builder image from Rust 1.100.1 to
     1.101.0, the current stable release
   - [ ] Move the six crates on edition 2021 to edition 2024

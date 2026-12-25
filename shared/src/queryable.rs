@@ -14,12 +14,6 @@ pub enum QueryError {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum RelatedEvents {
-    Include,
-    Exclude,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum YearFilter {
     All,
     Only(u32),
@@ -63,7 +57,6 @@ pub trait Queryable {
         &self,
         query: &str,
         limit: u8,
-        related_events: RelatedEvents,
         year_filter: YearFilter,
     ) -> Result<Vec<SearchItem>, QueryError>;
 }

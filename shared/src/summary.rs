@@ -120,7 +120,6 @@ mod tests {
             &self,
             _: &str,
             _: u8,
-            _: crate::queryable::RelatedEvents,
             _: crate::queryable::YearFilter,
         ) -> Result<Vec<crate::model::SearchItem>, QueryError> {
             unimplemented!()

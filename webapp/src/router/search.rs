@@ -15,7 +15,7 @@ use validator::Validate;
 use super::error::RouteError;
 use crate::filters;
 use crate::state::AppState;
-use shared::queryable::{Queryable, RelatedEvents, YearFilter};
+use shared::queryable::{Queryable, YearFilter};
 
 #[derive(Deserialize, Validate, Debug)]
 pub struct SearchParams {
@@ -61,12 +61,7 @@ pub async fn search(
     info!("search params: {:?}", params);
     match state
         .queryable
-        .search(
-            &params.q,
-            params.limit,
-            RelatedEvents::Include,
-            YearFilter::from(params.year),
-        )
+        .search(&params.q, params.limit, YearFilter::from(params.year))
         .await
     {
         Ok(items) => {

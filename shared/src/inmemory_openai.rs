@@ -5,7 +5,7 @@ use tracing::{debug, span};
 
 use crate::model::{Event, EventId, OpenAIVector, SearchItem};
 use crate::query_embedder::QueryEmbedder;
-use crate::queryable::{QueryError, Queryable, RelatedEvents, YearFilter, MAX_RELATED_EVENTS};
+use crate::queryable::{QueryError, Queryable, YearFilter, MAX_RELATED_EVENTS};
 
 #[derive(Debug)]
 pub struct InMemoryOpenAIQueryable {
@@ -93,7 +93,6 @@ impl Queryable for InMemoryOpenAIQueryable {
         &self,
         query: &str,
         limit: u8,
-        related_events: RelatedEvents,
         year_filter: YearFilter,
     ) -> Result<Vec<SearchItem>, QueryError> {
         debug!("Getting embedding for query");
@@ -115,32 +114,28 @@ impl Queryable for InMemoryOpenAIQueryable {
         entries.sort_by(|a, b| a.distance.total_cmp(&b.distance));
         entries.truncate(limit as usize);
 
-        if related_events == RelatedEvents::Include {
-            span!(tracing::Level::INFO, "find_related")
-                .in_scope(|| async {
-                    debug!("Running query to find related events");
-                    let mut entries_with_related = vec![];
-                    for mut entry in entries.into_iter() {
-                        entry.related = Some(
-                            self.find_related_events(
-                                &entry.event.title,
-                                MAX_RELATED_EVENTS,
-                                year_filter,
-                            )
-                            .await?,
-                        );
-                        entries_with_related.push(entry);
-                    }
-                    debug!(
-                        "Found {} Events, with related Events",
-                        entries_with_related.len()
+        span!(tracing::Level::INFO, "find_related")
+            .in_scope(|| async {
+                debug!("Running query to find related events");
+                let mut entries_with_related = vec![];
+                for mut entry in entries.into_iter() {
+                    entry.related = Some(
+                        self.find_related_events(
+                            &entry.event.title,
+                            MAX_RELATED_EVENTS,
+                            year_filter,
+                        )
+                        .await?,
                     );
-                    Ok(entries_with_related)
-                })
-                .await
-        } else {
-            Ok(entries)
-        }
+                    entries_with_related.push(entry);
+                }
+                debug!(
+                    "Found {} Events, with related Events",
+                    entries_with_related.len()
+                );
+                Ok(entries_with_related)
+            })
+            .await
     }
 }
 
