@@ -36,6 +36,50 @@ Upgrade the two libraries whose latest major versions their dependents cannot ye
 - Use `RoomId` instead of a `String` for an event's room.
 - Find related events through `InMemoryOpenAIQueryable`.
 
+## Slice: upgrade / tidy opentelemetry
+
+### Target
+
+Misc tidyups / rationalisations
+
+### Straw Man
+
+Look at what https://github.com/mikemoraned/bobby does for inspiration and consider pulling out a generic library from `bobby` and here that I can then depend on across projects.
+
+### Examples
+
+- Replace the deprecated `deployment.environment` attribute with `deployment.environment.name`,
+  which the [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/specs/semconv/)
+  now use. `fly/src/tracing.rs` keeps the old name under an `#[expect(deprecated)]`, so that
+  existing [Honeycomb](https://www.honeycomb.io/) queries still work. Those queries move to the
+  new name with it.
+- Rename the service from `fosdem2024`, a name left from the first year. Honeycomb keys a dataset
+  by its service name, so the rename starts a new dataset.
+- Configure the exporter through the standard OpenTelemetry variables, in place of code that
+  reads custom ones:
+  - `OTEL_SERVICE_NAME` for the service name
+  - `OTEL_RESOURCE_ATTRIBUTES` for `deployment.environment.name`, in place of
+    `OTEL_DEPLOYMENT_ENVIRONMENT`
+  - `OTEL_EXPORTER_OTLP_HEADERS` for the Honeycomb key, in place of `HONEYCOMB_API_KEY` and the
+    header that `fly` builds from it
+  - `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`, which the exporter reads itself, in place of the code
+    that reads it and passes it on
+- Remove what `fly` declares but does not use: the `opentelemetry-http` dependency and the
+  `metrics` feature of `opentelemetry`. On 2026-12-25, `fly` built without either.
+- Flush the buffered spans as the server stops: serve with axum's graceful shutdown, then shut the
+  tracer provider down. Nothing shuts it down, so a machine that [Fly.io](https://fly.io/) stops
+  loses the spans its batch exporter still holds.
+- Record a span for each HTTP request, with its method, route and status, through a `tower`
+  layer. The handlers' `#[tracing::instrument]` spans record no status, so Honeycomb cannot count
+  the routes' 404 and 500 answers.
+- Give the exported spans a filter of their own. One `EnvFilter`, from `RUST_LOG`, governs both
+  the log output and the exporter, so staging's `RUST_LOG="debug"` exports every debug span.
+- Build one subscriber, with the OpenTelemetry layer optional. The fallback,
+  `init_safe_default_from_environment`, sets up logging with its own format, and `fly` reports
+  the failure that triggers it with `println!`.
+- Record the build's version as `service.version`, such as its git hash, so that each trace names
+  the commit that served it.
+
 ## Slice: a heatmap of bookmarks
 
 ### Target
