@@ -5,7 +5,7 @@ use tracing::{debug, span};
 
 use crate::model::{Event, EventId, OpenAIVector, SearchItem};
 use crate::query_embedder::QueryEmbedder;
-use crate::queryable::{QueryError, Queryable, MAX_RELATED_EVENTS};
+use crate::queryable::{QueryError, Queryable, RelatedEvents, YearFilter, MAX_RELATED_EVENTS};
 
 #[derive(Debug)]
 pub struct InMemoryOpenAIQueryable {
@@ -59,7 +59,7 @@ impl Queryable for InMemoryOpenAIQueryable {
         &self,
         title: &str,
         limit: u8,
-        year_filter: Option<u32>,
+        year_filter: YearFilter,
     ) -> Result<Vec<SearchItem>, QueryError> {
         debug!("Finding embedding for title");
         let event = match self.events.iter().find(|e| e.event.title == *title) {
@@ -70,10 +70,8 @@ impl Queryable for InMemoryOpenAIQueryable {
         debug!("Finding all distances from embedding");
         let mut entries = vec![];
         for embedded_event in &self.events {
-            if let Some(year) = year_filter {
-                if embedded_event.event.year != year {
-                    continue;
-                }
+            if !year_filter.includes(embedded_event.event.year) {
+                continue;
             }
             if embedded_event.event.id != event.event.id {
                 entries.push(SearchItem {
@@ -95,8 +93,8 @@ impl Queryable for InMemoryOpenAIQueryable {
         &self,
         query: &str,
         limit: u8,
-        find_related: bool,
-        year_filter: Option<u32>,
+        related_events: RelatedEvents,
+        year_filter: YearFilter,
     ) -> Result<Vec<SearchItem>, QueryError> {
         debug!("Getting embedding for query");
         let embedding = self.query_embedder.embed(query).await?;
@@ -104,10 +102,8 @@ impl Queryable for InMemoryOpenAIQueryable {
         debug!("Finding all distances from embedding");
         let mut entries = vec![];
         for embedded_event in &self.events {
-            if let Some(year) = year_filter {
-                if embedded_event.event.year != year {
-                    continue;
-                }
+            if !year_filter.includes(embedded_event.event.year) {
+                continue;
             }
             entries.push(SearchItem {
                 event: embedded_event.event.clone(),
@@ -119,7 +115,7 @@ impl Queryable for InMemoryOpenAIQueryable {
         entries.sort_by(|a, b| a.distance.total_cmp(&b.distance));
         entries.truncate(limit as usize);
 
-        if find_related {
+        if related_events == RelatedEvents::Include {
             span!(tracing::Level::INFO, "find_related")
                 .in_scope(|| async {
                     debug!("Running query to find related events");

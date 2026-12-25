@@ -125,10 +125,11 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     - [x] the `#[allow(deprecated)]` in `fly/src/tracing.rs` and the `#[allow(async_fn_in_trait)]`
       in `shared/src/queryable.rs`. Each becomes an `#[expect]`, and the comment above the first
       becomes its reason
-  - [ ] Replace `Queryable`'s opaque arguments with types that name their meaning. `search` takes
+  - [x] Replace `Queryable`'s opaque arguments with types that name their meaning. `search` takes
     `find_related: bool`, which the search route passes as a bare `true`. `search` and
     `find_related_events` take `year_filter: Option<u32>`, which the `event` route passes as a
-    bare `None`
+    bare `None`. The types are `RelatedEvents` and `YearFilter`. No caller passes
+    `RelatedEvents::Exclude`
   - [ ] Move `rust-toolchain.toml` and the `Dockerfile`'s builder image from Rust 1.100.1 to
     1.101.0, the current stable release
   - [ ] Move the six crates on edition 2021 to edition 2024
