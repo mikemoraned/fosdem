@@ -1,9 +1,9 @@
 use std::path::{Path, PathBuf};
 
 use async_trait::async_trait;
-use axum::body::{Body, Bytes};
-use axum::http::{header, HeaderMap, Request, StatusCode};
 use axum::Router;
+use axum::body::{Body, Bytes};
+use axum::http::{HeaderMap, Request, StatusCode, header};
 use openai_dive::v1::error::APIError;
 use openai_dive::v1::resources::embedding::EmbeddingResponse;
 use shared::model::{OpenAIEmbedding, OpenAIVector};

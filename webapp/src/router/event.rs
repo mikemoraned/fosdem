@@ -3,7 +3,7 @@ use axum::{
     extract::{Path, State},
     response::{Html, Redirect},
 };
-use axum_extra::{headers, TypedHeader};
+use axum_extra::{TypedHeader, headers};
 
 use super::base_url::base_url_from_host;
 use super::error::RouteError;

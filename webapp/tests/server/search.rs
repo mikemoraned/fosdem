@@ -1,7 +1,7 @@
 use axum::http::StatusCode;
-use test_shared::{event_id_as_anchor_text, EVENT_ID_2025, EVENT_ID_2026, SEARCH_TERM};
+use test_shared::{EVENT_ID_2025, EVENT_ID_2026, SEARCH_TERM, event_id_as_anchor_text};
 
-use crate::support::{app, app_with, get, FailingQueryEmbedder};
+use crate::support::{FailingQueryEmbedder, app, app_with, get};
 
 async fn assert_any_year_search(path_and_query: &str) {
     let reply = get(&app().await, path_and_query).await;

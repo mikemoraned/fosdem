@@ -224,9 +224,11 @@ mod tests {
 
     #[test]
     fn test_read_previous_events_is_none_for_a_missing_file() {
-        assert!(read_previous_events(Path::new(MISSING_EVENTS_PATH))
-            .unwrap()
-            .is_none());
+        assert!(
+            read_previous_events(Path::new(MISSING_EVENTS_PATH))
+                .unwrap()
+                .is_none()
+        );
     }
 
     #[test]
@@ -236,9 +238,11 @@ mod tests {
 
     #[test]
     fn test_load_previous_import_is_none_for_a_missing_file() {
-        assert!(load_previous_import(Path::new(MISSING_MODEL_DIR))
-            .unwrap()
-            .is_none());
+        assert!(
+            load_previous_import(Path::new(MISSING_MODEL_DIR))
+                .unwrap()
+                .is_none()
+        );
     }
 
     fn at(timestamp: &str) -> DateTime<Utc> {

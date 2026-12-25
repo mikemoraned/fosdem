@@ -1,6 +1,6 @@
 use askama::Template;
 use axum::{extract::State, response::Html};
-use shared::summary::{load_summary, DataSummary};
+use shared::summary::{DataSummary, load_summary};
 use tracing::error;
 
 use super::error::RouteError;

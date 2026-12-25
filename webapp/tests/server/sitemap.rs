@@ -26,7 +26,9 @@ async fn test_robots_txt_points_to_sitemap() {
     let reply = get(&app().await, "/robots.txt").await;
 
     assert_eq!(reply.status, StatusCode::OK);
-    assert!(reply
-        .text()
-        .contains("Sitemap: http://localhost/sitemap.xml"));
+    assert!(
+        reply
+            .text()
+            .contains("Sitemap: http://localhost/sitemap.xml")
+    );
 }

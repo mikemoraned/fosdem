@@ -1,10 +1,10 @@
 use askama::Template;
 use axum::{
     extract::{Path, State},
-    http::{header, StatusCode},
+    http::{StatusCode, header},
     response::{Html, IntoResponse, Response},
 };
-use axum_extra::{headers, TypedHeader};
+use axum_extra::{TypedHeader, headers};
 use chrono::NaiveTime;
 
 use super::base_url::base_url_from_host;

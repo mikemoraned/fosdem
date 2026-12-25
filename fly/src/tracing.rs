@@ -1,18 +1,18 @@
 use std::collections::HashMap;
 
 use opentelemetry::trace::TracerProvider as _;
-use opentelemetry::{global, KeyValue};
+use opentelemetry::{KeyValue, global};
 
 use opentelemetry_otlp::{WithExportConfig, WithHttpConfig};
 use opentelemetry_sdk::propagation::TraceContextPropagator;
 use opentelemetry_sdk::resource::ResourceBuilder;
-use opentelemetry_sdk::{trace as sdktrace, Resource};
+use opentelemetry_sdk::{Resource, trace as sdktrace};
 use opentelemetry_semantic_conventions as semcov;
-use shared::env::{load_public, load_secret, EnvError};
+use shared::env::{EnvError, load_public, load_secret};
 use thiserror::Error;
 use tracing::{debug, info, span};
 use tracing_subscriber::layer::SubscriberExt;
-use tracing_subscriber::{fmt, EnvFilter, Registry};
+use tracing_subscriber::{EnvFilter, Registry, fmt};
 
 #[derive(Debug, Error)]
 pub enum TracingError {

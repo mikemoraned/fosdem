@@ -5,7 +5,7 @@ use tracing::{debug, span};
 
 use crate::model::{Event, EventId, OpenAIVector, SearchItem};
 use crate::query_embedder::QueryEmbedder;
-use crate::queryable::{QueryError, Queryable, YearFilter, MAX_RELATED_EVENTS};
+use crate::queryable::{MAX_RELATED_EVENTS, QueryError, Queryable, YearFilter};
 
 #[derive(Debug)]
 pub struct InMemoryOpenAIQueryable {

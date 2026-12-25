@@ -5,10 +5,10 @@
 use std::{collections::HashMap, fs, num::ParseIntError, path::PathBuf};
 
 use clap::Parser;
-use pulldown_cmark::{html, Event as MarkdownEvent, Options};
+use pulldown_cmark::{Event as MarkdownEvent, Options, html};
 use quick_xml::{
-    events::{BytesDecl, BytesText, Event},
     Writer,
+    events::{BytesDecl, BytesText, Event},
 };
 use serde::Deserialize;
 use thiserror::Error;

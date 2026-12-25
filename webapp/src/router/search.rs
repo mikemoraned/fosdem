@@ -7,7 +7,7 @@ use axum::{
 };
 use axum_valid::Valid;
 
-use serde::{de, Deserialize, Deserializer};
+use serde::{Deserialize, Deserializer, de};
 use shared::model::{Event, SearchItem};
 use tracing::info;
 use validator::Validate;

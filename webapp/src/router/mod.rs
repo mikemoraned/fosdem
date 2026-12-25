@@ -4,7 +4,7 @@ use std::{
 };
 
 use ::blog::{BlogError, BlogIndex};
-use axum::{http::Method, routing::get, Router};
+use axum::{Router, http::Method, routing::get};
 use content::video_index::{VideoIndex, VideoIndexError};
 use shared::{
     inmemory_openai::{InMemoryOpenAIQueryable, LoadError},

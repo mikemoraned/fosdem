@@ -6,11 +6,11 @@
 
 use std::time::Duration;
 
-use reqwest::blocking::{Client, Response};
 use reqwest::StatusCode;
+use reqwest::blocking::{Client, Response};
 use test_shared::{
-    event_id_as_anchor_text, EVENT_ID_2025, EVENT_ID_2026, EVENT_ID_2026_CANONICAL_PATH,
-    EVENT_ID_2026_CONTENT_SAMPLE, SEARCH_TERM,
+    EVENT_ID_2025, EVENT_ID_2026, EVENT_ID_2026_CANONICAL_PATH, EVENT_ID_2026_CONTENT_SAMPLE,
+    SEARCH_TERM, event_id_as_anchor_text,
 };
 
 fn base_url() -> String {
@@ -42,10 +42,12 @@ fn test_2026_content_in_canonical_place_end_to_end() {
     let response = get(EVENT_ID_2026_CANONICAL_PATH);
 
     assert_eq!(response.status(), StatusCode::OK);
-    assert!(response
-        .text()
-        .expect("a body")
-        .contains(EVENT_ID_2026_CONTENT_SAMPLE));
+    assert!(
+        response
+            .text()
+            .expect("a body")
+            .contains(EVENT_ID_2026_CONTENT_SAMPLE)
+    );
 }
 
 #[test]
@@ -53,10 +55,12 @@ fn test_sitemap_lists_the_homepage_end_to_end() {
     let response = get("/sitemap.xml");
 
     assert_eq!(response.status(), StatusCode::OK);
-    assert!(response
-        .text()
-        .expect("a body")
-        .contains(&format!("<loc>{}/</loc>", base_url())));
+    assert!(
+        response
+            .text()
+            .expect("a body")
+            .contains(&format!("<loc>{}/</loc>", base_url()))
+    );
 }
 
 #[test]
@@ -64,10 +68,12 @@ fn test_robots_txt_points_to_sitemap_end_to_end() {
     let response = get("/robots.txt");
 
     assert_eq!(response.status(), StatusCode::OK);
-    assert!(response
-        .text()
-        .expect("a body")
-        .contains(&format!("Sitemap: {}/sitemap.xml", base_url())));
+    assert!(
+        response
+            .text()
+            .expect("a body")
+            .contains(&format!("Sitemap: {}/sitemap.xml", base_url()))
+    );
 }
 
 #[test]

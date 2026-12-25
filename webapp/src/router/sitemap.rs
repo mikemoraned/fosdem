@@ -5,11 +5,11 @@ use axum::{
     http::header,
     response::{IntoResponse, Response},
 };
-use axum_extra::{headers, TypedHeader};
+use axum_extra::{TypedHeader, headers};
 use chrono::{DateTime, NaiveTime, Utc};
 use shared::model::Event;
 use shared::queryable::Queryable;
-use sitemap_rs::jiff::{tz::TimeZone, Timestamp, Zoned};
+use sitemap_rs::jiff::{Timestamp, Zoned, tz::TimeZone};
 use sitemap_rs::url::Url;
 use sitemap_rs::url_error::UrlError;
 use sitemap_rs::url_set::UrlSet;
