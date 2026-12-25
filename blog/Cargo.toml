@@ -10,7 +10,7 @@ tokio = { workspace = true }
 clap = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
-pulldown-cmark = "0.13"
+pulldown-cmark = { workspace = true }
 gray_matter = { version = "0.3", features = ["yaml"] }
 thiserror = { workspace = true }
 shared = { path = "../shared" }

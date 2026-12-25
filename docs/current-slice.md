@@ -132,7 +132,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     `search` now always finds them, and takes no argument for it
   - [x] Move the six crates on edition 2021 to edition 2024. The workspace's resolver moves to
     "3", edition 2024's default, which a virtual workspace sets by hand
-  - [ ] Move `pulldown-cmark`, which `blog` and `content` both declare, into
+  - [x] Move `pulldown-cmark`, which `blog` and `content` both declare, into
     `[workspace.dependencies]`
   - [ ] Move the methods that build the web app's links from `shared::model` into `webapp`. These
     are `Event`'s `nav_url`, `nav_room` and `sojourner_url`, and `RoomId`'s `nav_url` and
