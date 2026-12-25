@@ -55,27 +55,27 @@ impl VideoIndex {
         let file_regex = Regex::new(r"fosdem-2024-(?<event_id>\d+)-").unwrap();
         for entry in dir_entries {
             let file_name = entry.file_name();
-            if let Some(c) = file_regex.captures(&file_name.to_string_lossy()) {
-                if let Some(m) = c.name("event_id") {
-                    let path = entry.path();
-                    let event_in_year =
-                        m.as_str()
-                            .parse()
-                            .map_err(|source| VideoIndexError::EventId {
-                                path: path.clone(),
-                                source,
-                            })?;
-                    let event_id = model::EventId::new(2024, event_in_year);
-                    let content =
-                        std::fs::read_to_string(&path).map_err(|source| VideoIndexError::Read {
+            if let Some(c) = file_regex.captures(&file_name.to_string_lossy())
+                && let Some(m) = c.name("event_id")
+            {
+                let path = entry.path();
+                let event_in_year =
+                    m.as_str()
+                        .parse()
+                        .map_err(|source| VideoIndexError::EventId {
                             path: path.clone(),
                             source,
                         })?;
-                    let webvtt = subtp::vtt::WebVtt::parse(&content)
-                        .map_err(|source| VideoIndexError::Parse { path, source })?;
-                    entries.insert(event_id, VideoIndexEntry { webvtt });
-                    video_content_count += 1;
-                }
+                let event_id = model::EventId::new(2024, event_in_year);
+                let content =
+                    std::fs::read_to_string(&path).map_err(|source| VideoIndexError::Read {
+                        path: path.clone(),
+                        source,
+                    })?;
+                let webvtt = subtp::vtt::WebVtt::parse(&content)
+                    .map_err(|source| VideoIndexError::Parse { path, source })?;
+                entries.insert(event_id, VideoIndexEntry { webvtt });
+                video_content_count += 1;
             }
         }
         info!("Read {} events with video content ", video_content_count);
