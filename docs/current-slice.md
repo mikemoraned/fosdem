@@ -130,8 +130,6 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     `find_related_events` take `year_filter: Option<u32>`, which the `event` route passes as a
     bare `None`. The year filter is a `YearFilter`. Every caller asked for related events, so
     `search` now always finds them, and takes no argument for it
-  - [ ] Move `rust-toolchain.toml` and the `Dockerfile`'s builder image from Rust 1.100.1 to
-    1.101.0, the current stable release
   - [x] Move the six crates on edition 2021 to edition 2024. The workspace's resolver moves to
     "3", edition 2024's default, which a virtual workspace sets by hand
   - [ ] Move `pulldown-cmark`, which `blog` and `content` both declare, into
@@ -175,6 +173,8 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
       binary, not its contract
     - [ ] the doc comments on `pretalx_to_pentabarf`'s `markdown_to_html` and `person_id`, whose
       first line gives a reason, not the contract
+  - [ ] Move `rust-toolchain.toml` and the `Dockerfile`'s builder image from Rust 1.100.1 to
+    1.101.0, the current stable release
 - [ ] Run `just test` and `cargo clippy`
 
 ### Observations
