@@ -2,77 +2,91 @@ use std::collections::BTreeSet;
 
 use axum::{
     extract::State,
-    http::{header, StatusCode},
+    http::header,
     response::{IntoResponse, Response},
 };
 use axum_extra::{headers, TypedHeader};
 use chrono::{DateTime, NaiveTime, Utc};
+use shared::model::Event;
 use shared::queryable::Queryable;
 use sitemap_rs::jiff::{tz::TimeZone, Timestamp, Zoned};
 use sitemap_rs::url::Url;
+use sitemap_rs::url_error::UrlError;
 use sitemap_rs::url_set::UrlSet;
+use sitemap_rs::url_set_error::UrlSetError;
+use thiserror::Error;
 
 use super::base_url::base_url_from_host;
+use super::error::RouteError;
 use crate::state::AppState;
+
+#[derive(Debug, Error)]
+pub enum SitemapError {
+    #[error("invalid base URL")]
+    BaseUrl(#[from] url::ParseError),
+    #[error("invalid sitemap URL")]
+    Url(#[from] UrlError),
+    #[error("invalid set of sitemap URLs")]
+    UrlSet(#[from] UrlSetError),
+    #[error("failed to convert a time for <lastmod>")]
+    LastModified(#[from] sitemap_rs::jiff::Error),
+    #[error("failed to write the sitemap")]
+    Write(#[from] std::io::Error),
+}
 
 #[tracing::instrument(skip(state))]
 pub async fn sitemap(
     TypedHeader(host): TypedHeader<headers::Host>,
     State(state): State<AppState>,
-) -> Response {
-    let base_url = if let Ok(url) = base_url_from_host(&host.to_string()) {
-        url
-    } else {
-        return (StatusCode::BAD_REQUEST, "Invalid host").into_response();
-    };
-    let events = match state.queryable.load_all_events().await {
-        Ok(events) => events,
-        Err(_) => {
-            return (StatusCode::INTERNAL_SERVER_ERROR, "Failed to load events").into_response()
-        }
-    };
-    let mut page_urls = vec![
-        Url::builder(format!("{}/", base_url)).build().unwrap(),
-        Url::builder(format!("{}/blog/", base_url)).build().unwrap(),
+) -> Result<Response, RouteError> {
+    let base_url = base_url_from_host(&host.to_string())?;
+    let events = state
+        .queryable
+        .load_all_events()
+        .await
+        .map_err(RouteError::EventsLoadFailed)?;
+    let xml = sitemap_xml(&base_url, &events, &state)?;
+    Ok((
+        [(header::CONTENT_TYPE, "application/xml; charset=utf-8")],
+        xml,
+    )
+        .into_response())
+}
+
+fn sitemap_xml(
+    base_url: &str,
+    events: &[Event],
+    state: &AppState,
+) -> Result<Vec<u8>, SitemapError> {
+    let mut urls = vec![
+        Url::builder(format!("{}/", base_url)).build()?,
+        Url::builder(format!("{}/blog/", base_url)).build()?,
     ];
     for year in &state.current_fosdem.selectable_years {
-        page_urls.push(
-            Url::builder(format!("{}/{}/timetable/", base_url, year))
-                .build()
-                .unwrap(),
-        );
+        urls.push(Url::builder(format!("{}/{}/timetable/", base_url, year)).build()?);
     }
 
+    let base = url::Url::parse(base_url)?;
     let rooms: BTreeSet<&str> = events
         .iter()
         .filter(|event| event.year == state.current_fosdem.year)
         .map(|event| event.room.as_str())
         .collect();
     for room in rooms {
-        let mut room_url = match url::Url::parse(&base_url) {
-            Ok(url) => url,
-            Err(_) => {
-                return (StatusCode::INTERNAL_SERVER_ERROR, "Invalid base url").into_response()
-            }
-        };
+        let mut room_url = base.clone();
+        #[expect(
+            clippy::unwrap_used,
+            reason = "base URLs are http or https, which can always be a base"
+        )]
         room_url
             .path_segments_mut()
             .unwrap()
             .extend(["room", room, ""]);
-        page_urls.push(Url::builder(room_url.to_string()).build().unwrap());
+        urls.push(Url::builder(room_url.to_string()).build()?);
     }
 
-    let events_last_modified = match last_modified(state.current_fosdem.events_updated_at) {
-        Ok(last_modified) => last_modified,
-        Err(_) => {
-            return (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "Failed to convert the events' update time",
-            )
-                .into_response()
-        }
-    };
-    let event_urls = events.into_iter().map(|event| {
+    let events_last_modified = last_modified(state.current_fosdem.events_updated_at)?;
+    for event in events {
         let mut builder = Url::builder(format!(
             "{}/{}/event/{}/",
             base_url,
@@ -82,53 +96,18 @@ pub async fn sitemap(
         if event.year == state.current_fosdem.year {
             builder.last_modified(events_last_modified.clone());
         }
-        builder.build().unwrap()
-    });
+        urls.push(builder.build()?);
+    }
 
-    let mut blog_urls = vec![];
     for post in state.blog_index.all_posts() {
-        let post_last_modified = match last_modified(post.date.and_time(NaiveTime::MIN).and_utc()) {
-            Ok(last_modified) => last_modified,
-            Err(_) => {
-                return (
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "Failed to convert a blog post's date",
-                )
-                    .into_response()
-            }
-        };
         let mut builder = Url::builder(format!("{}{}", base_url, post.url_path()));
-        builder.last_modified(post_last_modified);
-        blog_urls.push(builder.build().unwrap());
+        builder.last_modified(last_modified(post.date.and_time(NaiveTime::MIN).and_utc())?);
+        urls.push(builder.build()?);
     }
 
-    let urls: Vec<Url> = page_urls
-        .into_iter()
-        .chain(event_urls)
-        .chain(blog_urls)
-        .collect();
-
-    let url_set = match UrlSet::new(urls) {
-        Ok(set) => set,
-        Err(_) => {
-            return (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "Failed to create sitemap",
-            )
-                .into_response()
-        }
-    };
-
-    let mut buf = Vec::new();
-    if url_set.write(&mut buf).is_err() {
-        return (StatusCode::INTERNAL_SERVER_ERROR, "Failed to write sitemap").into_response();
-    }
-
-    (
-        [(header::CONTENT_TYPE, "application/xml; charset=utf-8")],
-        buf,
-    )
-        .into_response()
+    let mut xml = Vec::new();
+    UrlSet::new(urls)?.write(&mut xml)?;
+    Ok(xml)
 }
 
 fn last_modified(at: DateTime<Utc>) -> Result<Zoned, sitemap_rs::jiff::Error> {

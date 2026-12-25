@@ -17,6 +17,11 @@ pub enum VideoIndexError {
         path: PathBuf,
         source: subtp::ParseError,
     },
+    #[error("failed to read an event id from the name of {}", path.display())]
+    EventId {
+        path: PathBuf,
+        source: std::num::ParseIntError,
+    },
 }
 
 #[derive(Debug)]
@@ -46,14 +51,21 @@ impl VideoIndex {
                 path: base_path.clone(),
                 source,
             })?;
-        let file_regex = Regex::new(r"fosdem-2024-(?<event_id>\d+)-").expect("a valid pattern");
+        #[expect(clippy::unwrap_used, reason = "the pattern is a valid constant")]
+        let file_regex = Regex::new(r"fosdem-2024-(?<event_id>\d+)-").unwrap();
         for entry in dir_entries {
             let file_name = entry.file_name();
-            if let Some(c) = file_regex.captures(file_name.to_str().unwrap()) {
+            if let Some(c) = file_regex.captures(&file_name.to_string_lossy()) {
                 if let Some(m) = c.name("event_id") {
-                    let event_id: model::EventId =
-                        model::EventId::new(2024, m.as_str().parse().unwrap());
                     let path = entry.path();
+                    let event_in_year =
+                        m.as_str()
+                            .parse()
+                            .map_err(|source| VideoIndexError::EventId {
+                                path: path.clone(),
+                                source,
+                            })?;
+                    let event_id = model::EventId::new(2024, event_in_year);
                     let content =
                         std::fs::read_to_string(&path).map_err(|source| VideoIndexError::Read {
                             path: path.clone(),

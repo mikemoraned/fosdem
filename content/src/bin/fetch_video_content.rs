@@ -1,5 +1,6 @@
 use std::io::BufReader;
 
+use std::ffi::OsStr;
 use std::path::Path;
 use std::{fs::File, path::PathBuf};
 
@@ -57,7 +58,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let events_path = args.model_dir.join("events").with_extension("json");
 
-    info!("Reading events from {} ... ", events_path.to_str().unwrap());
+    info!("Reading events from {} ... ", events_path.display());
     let reader = BufReader::new(File::open(events_path)?);
     let events: Vec<Event> = serde_json::from_reader(reader)?;
 
@@ -85,24 +86,23 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             "Checking {} events with video content, to see if any work is required",
             events_with_videos.len()
         );
-        events_with_videos
-            .into_iter()
-            .filter(|e| {
-                if let Some(url) = e.mp4_video_link() {
-                    let video_path = video_path(&args.video_dir, &url);
-                    let audio_path = audio_path(&args.audio_dir, &video_path);
-                    let wav_path = wav_path(&audio_path);
-                    let webvtt_path = webvtt_path(&args.webvtt_dir, &wav_path);
-                    let all_completed = video_path.exists()
-                        && audio_path.exists()
-                        && wav_path.exists()
-                        && webvtt_path.exists();
-                    !all_completed
-                } else {
-                    false
+        let mut pending = vec![];
+        for event in events_with_videos {
+            if let Some(url) = event.mp4_video_link() {
+                let video_path = video_path(&args.video_dir, &url)?;
+                let audio_path = audio_path(&args.audio_dir, &video_path)?;
+                let wav_path = wav_path(&audio_path);
+                let webvtt_path = webvtt_path(&args.webvtt_dir, &wav_path)?;
+                let all_completed = video_path.exists()
+                    && audio_path.exists()
+                    && wav_path.exists()
+                    && webvtt_path.exists();
+                if !all_completed {
+                    pending.push(event);
                 }
-            })
-            .collect()
+            }
+        }
+        pending
     } else {
         events_with_videos
     };
@@ -111,14 +111,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     info!(
         "Fetching {} events with video content, saving in {}",
         events_with_videos.len(),
-        args.video_dir.to_str().unwrap()
+        args.video_dir.display()
     );
     let progress = progress_bar(events_with_videos.len() as u64);
     let mut video_paths = vec![];
     let mut video_paths_missing = 0;
     for event in events_with_videos {
         if let Some(url) = event.mp4_video_link() {
-            let video_path = video_path(&args.video_dir, &url);
+            let video_path = video_path(&args.video_dir, &url)?;
             if video_path.exists() {
                 debug!("{:?} already downloaded, skipping", video_path);
                 progress.inc(1);
@@ -144,13 +144,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     info!(
         "Extracting audio from {} videos, saving in {}",
         video_paths.len(),
-        args.audio_dir.to_str().unwrap()
+        args.audio_dir.display()
     );
     let progress = progress_bar(video_paths.len() as u64);
     let mut audio_paths = vec![];
     let mut audio_paths_missing = 0;
     for video_path in video_paths {
-        let audio_path = audio_path(&args.audio_dir, &video_path);
+        let audio_path = audio_path(&args.audio_dir, &video_path)?;
         if audio_path.exists() {
             debug!("{:?} already extracted, skipping", audio_path);
             progress.inc(1);
@@ -173,7 +173,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     info!(
         "Extracting WAV from {} audio files, saving in {}",
         audio_paths.len(),
-        args.audio_dir.to_str().unwrap()
+        args.audio_dir.display()
     );
     let progress = progress_bar(audio_paths.len() as u64);
     let mut wav_paths = vec![];
@@ -202,12 +202,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     info!(
         "Extracting text from {} WAV files, saving in {}",
         wav_paths.len(),
-        args.webvtt_dir.to_str().unwrap()
+        args.webvtt_dir.display()
     );
     let progress = progress_bar(wav_paths.len() as u64);
     let mut webvtt_paths_missing = 0;
     for wav_path in wav_paths {
-        let webvtt_path = webvtt_path(&args.webvtt_dir, &wav_path);
+        let webvtt_path = webvtt_path(&args.webvtt_dir, &wav_path)?;
         if webvtt_path.exists() {
             debug!("{:?} already extracted, skipping", webvtt_path);
             progress.inc(1);
@@ -260,7 +260,7 @@ async fn extract_webvtt(
         .arg("-m")
         .arg("/Users/mxm/Code/github/whisper.cpp/models/ggml-large-v3.bin")
         .arg("--output-vtt")
-        .arg(wav_path.to_str().unwrap());
+        .arg(wav_path);
     debug!("starting webvtt extract using command: \'{:?}\'", command);
     let output = command.output().await?;
     if output.status.success() {
@@ -300,14 +300,14 @@ async fn extract_wav(
     let mut command = async_process::Command::new("/opt/homebrew/bin/ffmpeg");
     let command = command
         .arg("-i")
-        .arg(audio_path.to_str().unwrap())
+        .arg(audio_path)
         .arg("-ar")
         .arg("16000")
         .arg("-ac")
         .arg("1")
         .arg("-c:a")
         .arg("pcm_s16le")
-        .arg(tmp_wav_path.to_str().unwrap());
+        .arg(&tmp_wav_path);
     debug!("starting extract using command: \'{:?}\'", command);
     let output = command.output().await?;
     if output.status.success() {
@@ -347,12 +347,12 @@ async fn extract_audio(
     let mut command = async_process::Command::new("/opt/homebrew/bin/ffmpeg");
     let command = command
         .arg("-i")
-        .arg(video_path.to_str().unwrap())
+        .arg(video_path)
         .arg("-map")
         .arg("0:a")
         .arg("-acodec")
         .arg("copy")
-        .arg(tmp_audio_path.to_str().unwrap());
+        .arg(&tmp_audio_path);
     // .output();
     debug!("starting extract using command: \'{:?}\'", command);
     let output = command.output().await?;
@@ -389,10 +389,8 @@ async fn fetch_video(url: &Url, video_path: &PathBuf) -> Result<(), Box<dyn std:
     }
     debug!("starting download");
     let command = async_process::Command::new("wget")
-        .arg(format!(
-            "--output-document={}",
-            tmp_video_path.to_str().unwrap()
-        ))
+        .arg("--output-document")
+        .arg(&tmp_video_path)
         .arg(url.to_string())
         .output();
     let output = command.await?;
@@ -408,27 +406,31 @@ async fn fetch_video(url: &Url, video_path: &PathBuf) -> Result<(), Box<dyn std:
     }
 }
 
-fn webvtt_path(webvtt_dir: &Path, wav_path: &Path) -> PathBuf {
-    let file_stem = wav_path.file_stem().unwrap();
-    webvtt_dir
-        .join(file_stem.to_str().unwrap())
-        .with_extension("vtt")
+fn webvtt_path(webvtt_dir: &Path, wav_path: &Path) -> Result<PathBuf, Box<dyn std::error::Error>> {
+    Ok(webvtt_dir.join(file_stem(wav_path)?).with_extension("vtt"))
 }
 
 fn wav_path(audio_path: &Path) -> PathBuf {
     audio_path.with_extension("wav")
 }
 
-fn audio_path(audio_dir: &Path, video_path: &Path) -> PathBuf {
-    let file_stem = video_path.file_stem().unwrap();
-    audio_dir
-        .join(format!("{}_audioonly", file_stem.to_str().unwrap()))
-        .with_extension("mp4")
+fn audio_path(audio_dir: &Path, video_path: &Path) -> Result<PathBuf, Box<dyn std::error::Error>> {
+    let mut file_name = file_stem(video_path)?.to_os_string();
+    file_name.push("_audioonly");
+    Ok(audio_dir.join(file_name).with_extension("mp4"))
 }
 
-fn video_path(video_dir: &Path, url: &Url) -> PathBuf {
+fn video_path(video_dir: &Path, url: &Url) -> Result<PathBuf, Box<dyn std::error::Error>> {
     let url_path = PathBuf::from(url.path());
-    video_dir.join(url_path.file_name().unwrap())
+    let file_name = url_path
+        .file_name()
+        .ok_or_else(|| format!("{url} has no file name"))?;
+    Ok(video_dir.join(file_name))
+}
+
+fn file_stem(path: &Path) -> Result<&OsStr, Box<dyn std::error::Error>> {
+    path.file_stem()
+        .ok_or_else(|| format!("{} has no file name", path.display()).into())
 }
 
 #[cfg(test)]
@@ -443,7 +445,7 @@ mod test {
     fn test_video_path() {
         let video_dir = PathBuf::from("/some/dir");
         let url = Url::parse("http://foo.com/foop/file.mp4").unwrap();
-        let video_path = video_path(&video_dir, &url);
+        let video_path = video_path(&video_dir, &url).unwrap();
         assert_eq!(PathBuf::from("/some/dir/file.mp4"), video_path);
     }
 
@@ -451,7 +453,7 @@ mod test {
     fn test_audio_path() {
         let audio_dir = PathBuf::from("/some/dir");
         let video_path = PathBuf::from("/some/dir/file.mp4");
-        let audio_path = audio_path(&audio_dir, &video_path);
+        let audio_path = audio_path(&audio_dir, &video_path).unwrap();
         assert_eq!(PathBuf::from("/some/dir/file_audioonly.mp4"), audio_path);
     }
 }

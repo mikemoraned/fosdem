@@ -66,7 +66,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         args.current_year,
         args.selectable_years,
     )
-    .await;
+    .await?;
 
     let app = router(app_state, Path::new("assets")).await;
 

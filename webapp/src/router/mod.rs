@@ -3,10 +3,15 @@ use std::{
     sync::Arc,
 };
 
-use ::blog::BlogIndex;
+use ::blog::{BlogError, BlogIndex};
 use axum::{http::Method, routing::get, Router};
-use content::video_index::VideoIndex;
-use shared::{inmemory_openai::InMemoryOpenAIQueryable, query_embedder::QueryEmbedder};
+use content::video_index::{VideoIndex, VideoIndexError};
+use shared::{
+    inmemory_openai::{InMemoryOpenAIQueryable, LoadError},
+    model::{Import, ImportError},
+    query_embedder::QueryEmbedder,
+};
+use thiserror::Error;
 use tower_http::{
     cors::{Any, CorsLayer},
     services::ServeDir,
@@ -28,6 +33,18 @@ mod sitemap;
 mod timetable;
 mod video;
 
+#[derive(Debug, Error)]
+pub enum AppStateError {
+    #[error(transparent)]
+    Events(#[from] LoadError),
+    #[error(transparent)]
+    VideoIndex(#[from] VideoIndexError),
+    #[error(transparent)]
+    Import(#[from] ImportError),
+    #[error(transparent)]
+    Blog(#[from] BlogError),
+}
+
 pub async fn app_state(
     query_embedder: Box<dyn QueryEmbedder>,
     model_dir: &Path,
@@ -35,27 +52,20 @@ pub async fn app_state(
     blog_content_dir: &Path,
     current_year: u32,
     selectable_years: Vec<u32>,
-) -> AppState {
-    AppState {
-        queryable: Arc::new(
-            InMemoryOpenAIQueryable::connect(model_dir, query_embedder)
-                .await
-                .unwrap(),
-        ),
-        video_index: Arc::new(if let Some(base_path) = video_content_dir {
-            VideoIndex::from_content_area(base_path).unwrap()
-        } else {
-            VideoIndex::empty_index()
+) -> Result<AppState, AppStateError> {
+    Ok(AppState {
+        queryable: Arc::new(InMemoryOpenAIQueryable::connect(model_dir, query_embedder).await?),
+        video_index: Arc::new(match video_content_dir {
+            Some(base_path) => VideoIndex::from_content_area(base_path)?,
+            None => VideoIndex::empty_index(),
         }),
         current_fosdem: shared::model::CurrentFosdem {
             year: current_year,
             selectable_years,
-            events_updated_at: shared::model::Import::load(model_dir)
-                .unwrap()
-                .events_updated_at,
+            events_updated_at: Import::load(model_dir)?.events_updated_at,
         },
-        blog_index: Arc::new(BlogIndex::load_from_dir(blog_content_dir).unwrap()),
-    }
+        blog_index: Arc::new(BlogIndex::load_from_dir(blog_content_dir)?),
+    })
 }
 
 pub async fn router(state: AppState, assets_dir: &Path) -> Router {

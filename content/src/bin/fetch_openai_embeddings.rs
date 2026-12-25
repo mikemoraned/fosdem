@@ -69,7 +69,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let events_path = args.model_dir.join("events").with_extension("json");
 
-    info!("Reading events from {} ... ", events_path.to_str().unwrap());
+    info!("Reading events from {} ... ", events_path.display());
     let reader = BufReader::new(File::open(events_path)?);
     let events: Vec<Event> = serde_json::from_reader(reader)?;
 
@@ -100,7 +100,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     info!(
         "Looking up and writing embeddings to {} ... ",
-        embedding_path.to_str().unwrap()
+        embedding_path.display()
     );
     let mut embeddings = vec![];
     let progress = progress_bar(events.len() as u64);
@@ -157,7 +157,7 @@ async fn get_embedding(
         writeln!(preferred_input, "Subtitles:{}", block_content.join("\n"))?;
     }
 
-    let trimmed_input = trim_input(&preferred_input);
+    let trimmed_input = trim_input(&preferred_input)?;
 
     let parameters = EmbeddingParameters {
         model: "text-embedding-ada-002".to_string(),
@@ -209,12 +209,12 @@ fn format_basic_input(event: &Event) -> String {
     lines.join("\n")
 }
 
-fn trim_input(input: &str) -> String {
+fn trim_input(input: &str) -> Result<String, Box<dyn std::error::Error>> {
     use tiktoken_rs::cl100k_base;
     let max_tokens = 8192 - 100;
-    let token_estimator = cl100k_base().unwrap();
+    let token_estimator = cl100k_base()?;
 
-    let tokens = token_estimator.split_by_token(input, false).unwrap();
+    let tokens = token_estimator.split_by_token(input, false)?;
     let trimmed: Vec<_> = tokens.into_iter().take(max_tokens).collect();
-    trimmed.join("")
+    Ok(trimmed.join(""))
 }

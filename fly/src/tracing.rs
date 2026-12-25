@@ -33,8 +33,10 @@ pub fn init_opentelemetry_from_environment() -> Result<(), TracingError> {
     let resource = Resource::builder().with_service_name("fosdem2024");
     let resource =
         add_optional_resource_from_env(resource, "FLY_REGION", semcov::resource::CLOUD_REGION);
-    // kept as `deployment.environment` (rather than `deployment.environment.name`) so existing queries still work
-    #[allow(deprecated)]
+    #[expect(
+        deprecated,
+        reason = "kept as `deployment.environment`, not `deployment.environment.name`, so existing queries still work"
+    )]
     let resource = add_optional_resource_from_env(
         resource,
         "OTEL_DEPLOYMENT_ENVIRONMENT",
@@ -64,9 +66,7 @@ pub fn init_opentelemetry_from_environment() -> Result<(), TracingError> {
     let telemetry_layer = tracing_opentelemetry::layer().with_tracer(tracer);
 
     let fmt_layer = fmt::layer().with_target(false);
-    let filter_layer = EnvFilter::try_from_default_env()
-        .or_else(|_| EnvFilter::try_new("info"))
-        .unwrap();
+    let filter_layer = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
 
     let subscriber = Registry::default()
         .with(telemetry_layer)

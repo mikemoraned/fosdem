@@ -3,6 +3,7 @@ use axum::{extract::State, response::Html};
 
 use shared::{model::Event, queryable::Queryable};
 
+use super::error::RouteError;
 use crate::state::AppState;
 
 #[derive(Template, Debug)]
@@ -14,14 +15,18 @@ struct BookmarksTemplate {
 }
 
 #[tracing::instrument(skip(state))]
-pub async fn bookmarks(State(state): State<AppState>) -> axum::response::Result<Html<String>> {
-    let mut events = state.queryable.load_all_events().await.unwrap();
+pub async fn bookmarks(State(state): State<AppState>) -> Result<Html<String>, RouteError> {
+    let mut events = state
+        .queryable
+        .load_all_events()
+        .await
+        .map_err(RouteError::EventsLoadFailed)?;
     events.sort_by_key(|e| e.starting_time());
     let page = BookmarksTemplate {
         events,
         current_event: None,
         current_fosdem: state.current_fosdem.clone(),
     };
-    let html = page.render().unwrap();
+    let html = page.render()?;
     Ok(Html(html))
 }

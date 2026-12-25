@@ -14,3 +14,6 @@ pulldown-cmark = "0.13"
 gray_matter = { version = "0.3", features = ["yaml"] }
 thiserror = { workspace = true }
 shared = { path = "../shared" }
+
+[lints]
+workspace = true

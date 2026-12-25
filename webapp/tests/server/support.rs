@@ -47,7 +47,8 @@ pub async fn app_with(query_embedder: Box<dyn QueryEmbedder>) -> Router {
         2027,
         vec![2024, 2025, 2026, 2027],
     )
-    .await;
+    .await
+    .expect("an app state");
     router(state, &in_repo("assets")).await
 }
 

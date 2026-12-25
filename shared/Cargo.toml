@@ -22,3 +22,6 @@ async-trait = { workspace = true }
 [dev-dependencies]
 tokio = { workspace = true }
 test_shared = { path = "../test_shared" }
+
+[lints]
+workspace = true

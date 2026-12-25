@@ -112,15 +112,17 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     - [x] the sitemap's `last_modified`, which drops a date outside `jiff`'s range. A date it
       cannot convert answers 500
     - [x] `pretalx_to_pentabarf`'s `person_id`, which maps a code that is not base-36 to `0`
-  - [ ] Turn on the clippy lints `unwrap_used`, `expect_used`, `allow_attributes` and
+  - [x] Turn on the clippy lints `unwrap_used`, `expect_used`, `allow_attributes` and
     `allow_attributes_without_reason` for the workspace, and clear what they flag. The integration
-    tests and `test_shared` allow the first two at their root:
-    - [ ] about 80 `unwrap()` and `expect()` calls outside tests, about 30 of them in the two
+    tests and `test_shared` allow the first two at their root. As in lookout, the first two deny,
+    the other two warn, and `clippy.toml` allows `unwrap()` and `expect()` in tests:
+    - [x] about 80 `unwrap()` and `expect()` calls outside tests, about 30 of them in the two
       `fetch_video_content` binaries. Each becomes a `?`, or an `unwrap()` under an `#[expect]`
-      that gives its reason
-    - [ ] `EventParams` and `EventVideoParams`, which nothing uses. Delete them with their
+      that gives its reason. Others went away through code that cannot fail, such as
+      `total_cmp`, `let … else`, a `const` the compiler checks, and paths passed as they are
+    - [x] `EventParams` and `EventVideoParams`, which nothing uses. Delete them with their
       `#[allow(dead_code)]`
-    - [ ] the `#[allow(deprecated)]` in `fly/src/tracing.rs` and the `#[allow(async_fn_in_trait)]`
+    - [x] the `#[allow(deprecated)]` in `fly/src/tracing.rs` and the `#[allow(async_fn_in_trait)]`
       in `shared/src/queryable.rs`. Each becomes an `#[expect]`, and the comment above the first
       becomes its reason
   - [ ] Replace `Queryable`'s opaque arguments with types that name their meaning. `search` takes

@@ -23,4 +23,8 @@ flate2 = "1.1.11"
 async-trait = "0.1"
 thiserror = "2.0"
 
-
+[workspace.lints.clippy]
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+expect_used = "deny"
+unwrap_used = "deny"

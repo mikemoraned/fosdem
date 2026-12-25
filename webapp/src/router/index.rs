@@ -3,6 +3,7 @@ use axum::{extract::State, response::Html};
 use shared::summary::{load_summary, DataSummary};
 use tracing::error;
 
+use super::error::RouteError;
 use crate::state::AppState;
 
 const RECENT_POSTS_COUNT: usize = 3;
@@ -17,7 +18,7 @@ struct IndexTemplate<'a> {
 }
 
 #[tracing::instrument(skip(state))]
-pub async fn index(State(state): State<AppState>) -> Html<String> {
+pub async fn index(State(state): State<AppState>) -> Result<Html<String>, RouteError> {
     let summary = load_summary(state.queryable.as_ref())
         .await
         .unwrap_or_else(|e| {
@@ -32,6 +33,6 @@ pub async fn index(State(state): State<AppState>) -> Html<String> {
         recent_posts: state.blog_index.recent_posts(RECENT_POSTS_COUNT),
         summary,
     };
-    let html = page.render().unwrap();
-    Html(html)
+    let html = page.render()?;
+    Ok(Html(html))
 }

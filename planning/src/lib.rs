@@ -140,21 +140,17 @@ fn create_timetable_for_day(
     events: &[&Event],
     slot_duration: Duration,
 ) -> AllocationResult {
-    if events.is_empty() {
+    // Find the earliest start and latest end times for this day
+    let (Some(earliest_start), Some(latest_end)) = (
+        events.iter().map(|e| e.starting_time().time()).min(),
+        events.iter().map(|e| e.ending_time().time()).max(),
+    ) else {
         return AllocationResult::Satisfied(Timetable {
             day,
             slots: vec![],
             slot_duration,
         });
-    }
-
-    // Find the earliest start and latest end times for this day
-    let earliest_start = events
-        .iter()
-        .map(|e| e.starting_time().time())
-        .min()
-        .unwrap();
-    let latest_end = events.iter().map(|e| e.ending_time().time()).max().unwrap();
+    };
 
     // Create contiguous slots from earliest to latest
     let mut slots: Vec<TimeSlot> = vec![];
@@ -186,12 +182,11 @@ fn create_timetable_for_day(
             .map(|(idx, _)| idx)
             .collect();
 
-        if overlapping_slots.is_empty() {
+        let (Some(&first_slot), Some(&last_slot)) =
+            (overlapping_slots.first(), overlapping_slots.last())
+        else {
             continue;
-        }
-
-        let first_slot = *overlapping_slots.first().unwrap();
-        let last_slot = *overlapping_slots.last().unwrap();
+        };
 
         for slot_idx in overlapping_slots {
             // Check invariant: same Event cannot have multiple occurrences in same Stream

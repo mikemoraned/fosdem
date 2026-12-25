@@ -8,3 +8,6 @@ edition = "2021"
 [dependencies]
 const_format = "0.2.37"
 shared = { path = "../shared" }
+
+[lints]
+workspace = true

@@ -138,9 +138,12 @@ impl RoomId {
         RoomId(id)
     }
 
+    #[expect(
+        clippy::unwrap_used,
+        reason = "an https URL on a constant host parses whatever its path holds"
+    )]
     pub fn nav_url(&self) -> Url {
-        let location_base_url = Url::parse("https://nav.fosdem.org/l/").unwrap();
-        location_base_url.join(&self.nav_room()).unwrap()
+        Url::parse(&format!("https://nav.fosdem.org/l/{}", self.nav_room())).unwrap()
     }
 
     pub fn nav_room(&self) -> String {
@@ -169,13 +172,22 @@ impl Event {
         self.starting_time() + Duration::minutes(self.duration.into())
     }
 
+    #[expect(
+        clippy::unwrap_used,
+        reason = "an https URL on a constant host parses whatever its path holds"
+    )]
     pub fn sojourner_url(&self) -> Url {
-        let base_url =
-            Url::parse(format!("https://fosdem.sojourner.rocks/{}/event/", self.year).as_str())
-                .unwrap();
-        base_url.join(&self.guid.to_string()).unwrap()
+        Url::parse(&format!(
+            "https://fosdem.sojourner.rocks/{}/event/{}",
+            self.year, self.guid
+        ))
+        .unwrap()
     }
 
+    #[expect(
+        clippy::unwrap_used,
+        reason = "an https URL on a constant host parses whatever its path holds"
+    )]
     pub fn nav_url(&self, current_event: &Option<Event>) -> Url {
         match current_event {
             Some(event) => Url::parse(&format!(
@@ -184,10 +196,7 @@ impl Event {
                 self.nav_room()
             ))
             .unwrap(),
-            None => {
-                let location_base_url = Url::parse("https://nav.fosdem.org/l/").unwrap();
-                location_base_url.join(&self.nav_room()).unwrap()
-            }
+            None => Url::parse(&format!("https://nav.fosdem.org/l/{}", self.nav_room())).unwrap(),
         }
     }
 

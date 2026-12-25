@@ -9,18 +9,9 @@ use super::base_url::base_url_from_host;
 use super::error::RouteError;
 use crate::filters;
 use crate::state::AppState;
-use serde::Deserialize;
 use shared::model;
 use shared::model::{Event, SearchItem};
 use shared::queryable::Queryable;
-use validator::Validate;
-
-#[derive(Deserialize, Validate, Debug)]
-#[allow(dead_code)]
-pub struct EventParams {
-    #[validate(range(min = 1, max = 20000))]
-    id: Option<u32>,
-}
 
 #[derive(Template, Debug)]
 #[template(path = "event.html")]
@@ -67,6 +58,6 @@ pub async fn event(
         current_fosdem: state.current_fosdem.clone(),
         canonical_url: format!("{}/{}/event/{}/", base_url, year, event_in_year_id),
     };
-    let html = page.render().unwrap();
+    let html = page.render()?;
     Ok(Html(html))
 }

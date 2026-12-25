@@ -5,20 +5,11 @@ use axum::{
     response::{Html, IntoResponse},
 };
 
-use serde::Deserialize;
 use shared::model::{self, Event};
-use validator::Validate;
 
 use super::error::RouteError;
 use crate::state::AppState;
 use shared::queryable::Queryable;
-
-#[derive(Deserialize, Validate, Debug)]
-#[allow(dead_code)]
-pub struct EventVideoParams {
-    #[validate(range(min = 1, max = 20000))]
-    id: Option<u32>,
-}
 
 #[derive(Template, Debug)]
 #[template(path = "event_video.html")]
@@ -39,7 +30,7 @@ pub async fn event_video(
                 event,
                 current_fosdem: state.current_fosdem.clone(),
             };
-            let html = page.render().unwrap();
+            let html = page.render()?;
             Ok(Html(html))
         }
         Ok(None) => Err(RouteError::EventNotFound(event_id)),

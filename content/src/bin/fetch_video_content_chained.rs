@@ -1,5 +1,6 @@
 use std::io::BufReader;
 
+use std::ffi::OsStr;
 use std::path::Path;
 use std::time::Duration;
 use std::{fs::File, path::PathBuf};
@@ -84,15 +85,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let events_path = args.model_dir.join("events").with_extension("json");
 
-    info!("Reading events from {} ... ", events_path.to_str().unwrap());
+    info!("Reading events from {} ... ", events_path.display());
     let reader = BufReader::new(File::open(events_path)?);
     let events: Vec<Event> = serde_json::from_reader(reader)?;
 
-    let pending_downloads: Vec<VideoDownload> = events
+    let pending_downloads = events
         .into_iter()
         .filter_map(|e| e.mp4_video_link())
-        .map(|url| VideoDownload::Command(url.clone(), video_path(&args.video_dir, &url)))
-        .collect();
+        .map(|url| {
+            Ok(VideoDownload::Command(
+                url.clone(),
+                video_path(&args.video_dir, &url)?,
+            ))
+        })
+        .collect::<Result<Vec<VideoDownload>, String>>()?;
 
     let pending_downloads = subset(pending_downloads, args.offset, args.limit);
     let total_pending_downloads = pending_downloads.len();
@@ -112,7 +118,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     info!(
         "Fetching {} events with video content, saving in {}",
         pending_downloads.len(),
-        args.video_dir.to_str().unwrap()
+        args.video_dir.display()
     );
     for pending_download in pending_downloads {
         video_download_tx.send(pending_download).await?;
@@ -132,7 +138,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     info!(
         "Extracting audio from videos, saving in {}",
-        args.audio_dir.to_str().unwrap()
+        args.audio_dir.display()
     );
     let audio_extraction_progress = if args.hide_progress {
         ProgressBar::hidden()
@@ -147,7 +153,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     info!(
         "Extracting WAV from audio files, saving in {}",
-        args.audio_dir.to_str().unwrap()
+        args.audio_dir.display()
     );
     let wav_extraction_progress = if args.hide_progress {
         ProgressBar::hidden()
@@ -163,7 +169,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     info!(
         "Extracting text from WAV files, saving in {}",
-        args.webvtt_dir.to_str().unwrap()
+        args.webvtt_dir.display()
     );
     let webvtt_extraction_progress = if args.hide_progress {
         ProgressBar::hidden()
@@ -183,27 +189,31 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-fn video_path(video_dir: &Path, url: &Url) -> PathBuf {
+fn video_path(video_dir: &Path, url: &Url) -> Result<PathBuf, String> {
     let url_path = PathBuf::from(url.path());
-    video_dir.join(url_path.file_name().unwrap())
+    let file_name = url_path
+        .file_name()
+        .ok_or_else(|| format!("{url} has no file name"))?;
+    Ok(video_dir.join(file_name))
 }
 
-fn audio_path(audio_dir: &Path, video_path: &Path) -> PathBuf {
-    let file_stem = video_path.file_stem().unwrap();
-    audio_dir
-        .join(format!("{}_audioonly", file_stem.to_str().unwrap()))
-        .with_extension("mp4")
+fn audio_path(audio_dir: &Path, video_path: &Path) -> Result<PathBuf, String> {
+    let mut file_name = file_stem(video_path)?.to_os_string();
+    file_name.push("_audioonly");
+    Ok(audio_dir.join(file_name).with_extension("mp4"))
 }
 
 fn wav_path(audio_path: &Path) -> PathBuf {
     audio_path.with_extension("wav")
 }
 
-fn webvtt_path(webvtt_dir: &Path, wav_path: &Path) -> PathBuf {
-    let file_stem = wav_path.file_stem().unwrap();
-    webvtt_dir
-        .join(file_stem.to_str().unwrap())
-        .with_extension("vtt")
+fn webvtt_path(webvtt_dir: &Path, wav_path: &Path) -> Result<PathBuf, String> {
+    Ok(webvtt_dir.join(file_stem(wav_path)?).with_extension("vtt"))
+}
+
+fn file_stem(path: &Path) -> Result<&OsStr, String> {
+    path.file_stem()
+        .ok_or_else(|| format!("{} has no file name", path.display()))
 }
 
 async fn download_video_stage(
@@ -224,13 +234,13 @@ async fn download_video_stage(
                     debug!("{:?} already downloaded, skipping", video_path);
                     AudioExtraction::Command(
                         video_path.clone(),
-                        audio_path(&audio_dir, &video_path),
+                        audio_path(&audio_dir, &video_path)?,
                     )
                 } else {
                     match download_video(&url, &video_path).await {
                         Ok(_) => AudioExtraction::Command(
                             video_path.clone(),
-                            audio_path(&audio_dir, &video_path),
+                            audio_path(&audio_dir, &video_path)?,
                         ),
                         Err(e) => {
                             warn!("download of {} failed, {}", url, e);
@@ -282,10 +292,8 @@ fn download_video_command(
     video_path: &Path,
 ) -> impl futures::Future<Output = futures::io::Result<async_process::Output>> {
     async_process::Command::new("wget")
-        .arg(format!(
-            "--output-document={}",
-            video_path.to_str().unwrap()
-        ))
+        .arg("--output-document")
+        .arg(video_path)
         .arg(url.to_string())
         .output()
 }
@@ -371,12 +379,12 @@ fn extract_audio_command(
     let mut command = async_process::Command::new("/opt/homebrew/bin/ffmpeg");
     command
         .arg("-i")
-        .arg(video_path.to_str().unwrap())
+        .arg(video_path)
         .arg("-map")
         .arg("0:a")
         .arg("-acodec")
         .arg("copy")
-        .arg(audio_path.to_str().unwrap())
+        .arg(audio_path)
         .output()
 }
 
@@ -395,12 +403,15 @@ async fn wav_extraction_stage(
             Command(audio_path, wav_path) => {
                 let output = if wav_path.exists() {
                     debug!("{:?} wav already extracted, skipping", wav_path);
-                    WebVTTExtraction::Command(wav_path.clone(), webvtt_path(&webvtt_dir, &wav_path))
+                    WebVTTExtraction::Command(
+                        wav_path.clone(),
+                        webvtt_path(&webvtt_dir, &wav_path)?,
+                    )
                 } else {
                     match extract_wav(&audio_path, &wav_path).await {
                         Ok(_) => WebVTTExtraction::Command(
                             wav_path.clone(),
-                            webvtt_path(&webvtt_dir, &wav_path),
+                            webvtt_path(&webvtt_dir, &wav_path)?,
                         ),
                         Err(e) => {
                             warn!("extract of wav from {:?} failed, {}", wav_path, e);
@@ -469,14 +480,14 @@ fn extract_wav_command(
     let mut command = async_process::Command::new("/opt/homebrew/bin/ffmpeg");
     command
         .arg("-i")
-        .arg(audio_path.to_str().unwrap())
+        .arg(audio_path)
         .arg("-ar")
         .arg("16000")
         .arg("-ac")
         .arg("1")
         .arg("-c:a")
         .arg("pcm_s16le")
-        .arg(wav_path.to_str().unwrap())
+        .arg(wav_path)
         .output()
 }
 
@@ -538,7 +549,7 @@ async fn extract_webvtt(
         .arg("-m")
         .arg("/Users/mxm/Code/github/whisper.cpp/models/ggml-large-v3.bin")
         .arg("--output-vtt")
-        .arg(wav_path.to_str().unwrap());
+        .arg(wav_path);
     debug!("starting webvtt extract using command: \'{:?}\'", command);
     let output = command.output().await?;
     if output.status.success() {

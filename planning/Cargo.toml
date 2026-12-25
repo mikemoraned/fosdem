@@ -10,3 +10,6 @@ shared = { path = "../shared" }
 
 [dev-dependencies]
 url = { workspace = true }
+
+[lints]
+workspace = true

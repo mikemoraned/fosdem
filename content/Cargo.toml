@@ -31,3 +31,6 @@ shared = { path = "../shared" }
 quick-xml = "0.42"
 pulldown-cmark = "0.13"
 ammonia = "4.2.6"
+
+[lints]
+workspace = true

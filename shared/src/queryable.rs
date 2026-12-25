@@ -13,7 +13,10 @@ pub enum QueryError {
     Embed(#[from] EmbedError),
 }
 
-#[allow(async_fn_in_trait)]
+#[expect(
+    async_fn_in_trait,
+    reason = "every caller uses a concrete implementation, whose futures the compiler checks for Send"
+)]
 pub trait Queryable {
     async fn load_all_events(&self) -> Result<Vec<Event>, QueryError>;
 

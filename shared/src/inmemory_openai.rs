@@ -84,7 +84,7 @@ impl Queryable for InMemoryOpenAIQueryable {
             }
         }
         debug!("Limiting to the top {}", limit);
-        entries.sort_by(|a, b| a.distance.partial_cmp(&b.distance).unwrap());
+        entries.sort_by(|a, b| a.distance.total_cmp(&b.distance));
         entries.truncate(limit as usize);
 
         Ok(entries)
@@ -116,7 +116,7 @@ impl Queryable for InMemoryOpenAIQueryable {
             });
         }
         debug!("Limiting to the top {}", limit);
-        entries.sort_by(|a, b| a.distance.partial_cmp(&b.distance).unwrap());
+        entries.sort_by(|a, b| a.distance.total_cmp(&b.distance));
         entries.truncate(limit as usize);
 
         if find_related {

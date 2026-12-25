@@ -26,3 +26,6 @@ clap = { workspace = true }
 webapp = { path = "../webapp" }
 shared = { path = "../shared" }
 chrono = { workspace = true }
+
+[lints]
+workspace = true

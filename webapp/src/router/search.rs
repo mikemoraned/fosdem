@@ -74,7 +74,7 @@ pub async fn search(
                 current_event: None,
                 current_fosdem: state.current_fosdem.clone(),
             };
-            let html = page.render().unwrap();
+            let html = page.render()?;
             Ok(Html(html))
         }
         Err(error) => Err(RouteError::SearchFailed(error)),

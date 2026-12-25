@@ -25,7 +25,11 @@ pub async fn room(
     State(state): State<AppState>,
     Path(RoomIdParam(room_id)): Path<RoomIdParam>,
 ) -> Result<Html<String>, RouteError> {
-    let all_events = state.queryable.load_all_events().await.unwrap();
+    let all_events = state
+        .queryable
+        .load_all_events()
+        .await
+        .map_err(RouteError::EventsLoadFailed)?;
     if !all_events.iter().any(|e| e.room == room_id) {
         return Err(RouteError::RoomNotFound(RoomId::new(room_id)));
     }
@@ -41,6 +45,6 @@ pub async fn room(
         current_event: None,
         current_fosdem: state.current_fosdem.clone(),
     };
-    let html = page.render().unwrap();
+    let html = page.render()?;
     Ok(Html(html))
 }
