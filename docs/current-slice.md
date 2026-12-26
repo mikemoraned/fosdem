@@ -157,7 +157,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     in `just test` becomes the `default-filter` of nextest's default profile, as in lookout
   - [x] Delete the template comment "See more keys and their definitions" from the `Cargo.toml`
     of `content`, `shared` and `test_shared`
-  - [ ] Correct the CLI help that is wrong. `fetch_video_content` and
+  - [x] Correct the CLI help that is wrong. `fetch_video_content` and
     `fetch_video_content_chained` call themselves "Fetch Slide Content". Four binaries describe
     `--model-dir` in terms of CSV files, and three flags read "where to to put"
   - [ ] Clear or rewrite the comments that `does-it-bring-joy.md` and the Rust rules do not keep.

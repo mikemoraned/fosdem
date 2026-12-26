@@ -13,11 +13,11 @@ use tracing::{debug, info, warn};
 
 use url::Url;
 
-/// Fetch Slide Content
+/// Download each event's video, and transcribe it to WebVTT
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
 struct Args {
-    /// input csv path
+    /// model directory, which holds the events
     #[arg(long)]
     model_dir: PathBuf,
 
@@ -29,7 +29,7 @@ struct Args {
     #[arg(long)]
     audio_dir: PathBuf,
 
-    /// where to to put video text content in webvtt format
+    /// where to put video text content in WebVTT format
     #[arg(long)]
     webvtt_dir: PathBuf,
 

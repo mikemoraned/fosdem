@@ -19,7 +19,7 @@ struct Args {
     #[arg(short, long, value_delimiter = ' ')]
     selectable_years: Vec<u32>,
 
-    /// path to directory where CSV files are kept
+    /// model directory, which holds the events and their embeddings
     #[arg(short, long)]
     model_dir: PathBuf,
 

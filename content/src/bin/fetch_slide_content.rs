@@ -14,11 +14,11 @@ use url::Url;
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
 struct Args {
-    /// input csv path
+    /// model directory, which holds the events
     #[arg(long)]
     model_dir: PathBuf,
 
-    /// where to to put slide text content
+    /// where to put slide text content
     #[arg(long)]
     slides: String,
 }
