@@ -89,7 +89,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   as subtasks of the next task. `slices.md` finds nothing to change. The survey leaves three
   findings to "tidy the web app", which holds them already: `current_event`, `RoomId` and finding
   related events
-- [ ] Make the surveyed changes, only after the survey lands
+- [x] Make the surveyed changes, only after the survey lands
   - [x] Give `webapp`'s routes a `thiserror` error that maps each failure to a status. Axum turns
     a `&str` error into a 200 response, so these answer 200 today:
     - [x] a missing event, in the `event` and `video` routes
@@ -181,7 +181,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   - [-] Move `rust-toolchain.toml` and the `Dockerfile`'s builder image from Rust 1.100.1 to
     1.101.0, the current stable release. Moved to the slice "Rust 1.101.0", since Docker Hub has
     no `rust:1.101.0-trixie` image yet
-- [ ] Run `just test` and `cargo clippy`
+- [x] Run `just test` and `cargo clippy`
 
 ### Observations
 
