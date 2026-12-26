@@ -137,7 +137,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   - [x] Move the methods that build the web app's links from `shared::model` into `webapp`. These
     are `Event`'s `nav_url`, `nav_room` and `sojourner_url`, and `RoomId`'s `nav_url` and
     `nav_room`. Only templates call them, so they become askama filters
-  - [ ] Make `fetch_openai_embeddings --timeout` take a span such as `30s`, read by `humantime`,
+  - [x] Make `fetch_openai_embeddings --timeout` take a span such as `30s`, read by `humantime`,
     in place of a count of seconds
   - [ ] Split each `--include-*-content <path>` flag, in `fly` and `fetch_openai_embeddings`, into
     an on/off switch and a path

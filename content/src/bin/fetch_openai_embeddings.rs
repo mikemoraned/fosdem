@@ -28,8 +28,8 @@ struct Args {
     #[arg(long)]
     model_dir: PathBuf,
 
-    /// timeout for embedding requests in seconds
-    #[arg(long, value_parser = parse_seconds_duration, default_value = "30")]
+    /// timeout for each embedding request, such as 2m
+    #[arg(long, value_parser = humantime::parse_duration, default_value = "30s")]
     timeout: Duration,
 
     /// maximum number of retries for embedding requests
@@ -43,11 +43,6 @@ struct Args {
     /// include video content at path
     #[arg(long)]
     include_video_content: Option<PathBuf>,
-}
-
-fn parse_seconds_duration(arg: &str) -> Result<std::time::Duration, std::num::ParseIntError> {
-    let seconds = arg.parse()?;
-    Ok(std::time::Duration::from_secs(seconds))
 }
 
 #[tokio::main]
@@ -217,4 +212,27 @@ fn trim_input(input: &str) -> Result<String, Box<dyn std::error::Error>> {
     let tokens = token_estimator.split_by_token(input, false)?;
     let trimmed: Vec<_> = tokens.into_iter().take(max_tokens).collect();
     Ok(trimmed.join(""))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const BINARY_NAME: &str = "fetch_openai_embeddings";
+    const MODEL_DIR: &str = "model";
+
+    #[test]
+    fn test_timeout_reads_a_span() {
+        let args = Args::try_parse_from([BINARY_NAME, "--model-dir", MODEL_DIR, "--timeout", "2m"])
+            .unwrap();
+
+        assert_eq!(args.timeout, Duration::from_secs(2 * 60));
+    }
+
+    #[test]
+    fn test_timeout_defaults_to_30_seconds() {
+        let args = Args::try_parse_from([BINARY_NAME, "--model-dir", MODEL_DIR]).unwrap();
+
+        assert_eq!(args.timeout, Duration::from_secs(30));
+    }
 }
