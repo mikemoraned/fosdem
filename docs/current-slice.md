@@ -178,8 +178,9 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
       binary, not its contract
     - [x] the doc comments on `pretalx_to_pentabarf`'s `markdown_to_html` and `person_id`, whose
       first line gives a reason, not the contract
-  - [ ] Move `rust-toolchain.toml` and the `Dockerfile`'s builder image from Rust 1.100.1 to
-    1.101.0, the current stable release
+  - [-] Move `rust-toolchain.toml` and the `Dockerfile`'s builder image from Rust 1.100.1 to
+    1.101.0, the current stable release. Moved to the slice "Rust 1.101.0", since Docker Hub has
+    no `rust:1.101.0-trixie` image yet
 - [ ] Run `just test` and `cargo clippy`
 
 ### Observations
