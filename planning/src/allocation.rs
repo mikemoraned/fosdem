@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use chrono::{Duration, NaiveDate, NaiveTime};
-use shared::model::Event;
+use shared::model::{Event, EventId};
 use thiserror::Error;
 
 use crate::timetable::{EventOverlap, Stream, TimeSlot, Timetable};
@@ -10,6 +10,8 @@ use crate::timetable::{EventOverlap, Stream, TimeSlot, Timetable};
 pub enum AllocationError {
     #[error("no slot duration fits the events on {0}")]
     NoValidSlotDuration(NaiveDate),
+    #[error("event {0} fills no slot")]
+    EventFillsNoSlot(EventId),
 }
 
 enum AllocationResult {
@@ -27,7 +29,8 @@ const SLOT_DURATIONS_LONGEST_FIRST: [Duration; 4] = [
 /// Lays out the events in one timetable for each day, sorted by day.
 ///
 /// Each timetable holds the events of its day, in the longest slot duration in which no two
-/// events of one room share a slot. Returns an error naming a day that no slot duration fits.
+/// events of one room share a slot. Returns an error naming a day that no slot duration fits,
+/// or an event that fills no slot, such as one that crosses midnight.
 pub fn allocate(events: &[Event]) -> Result<Vec<Timetable>, AllocationError> {
     let mut events_by_day: HashMap<NaiveDate, Vec<&Event>> = HashMap::new();
     for event in events {
@@ -44,31 +47,30 @@ pub fn allocate(events: &[Event]) -> Result<Vec<Timetable>, AllocationError> {
 }
 
 fn timetable_for_day(day: NaiveDate, events: &[&Event]) -> Result<Timetable, AllocationError> {
-    SLOT_DURATIONS_LONGEST_FIRST
-        .iter()
-        .find_map(
-            |&slot_duration| match create_timetable_for_day(day, events, slot_duration) {
-                AllocationResult::Satisfied(timetable) => Some(timetable),
-                AllocationResult::Unsatisfied => None,
-            },
-        )
-        .ok_or(AllocationError::NoValidSlotDuration(day))
+    for &slot_duration in &SLOT_DURATIONS_LONGEST_FIRST {
+        if let AllocationResult::Satisfied(timetable) =
+            create_timetable_for_day(day, events, slot_duration)?
+        {
+            return Ok(timetable);
+        }
+    }
+    Err(AllocationError::NoValidSlotDuration(day))
 }
 
 fn create_timetable_for_day(
     day: NaiveDate,
     events: &[&Event],
     slot_duration: Duration,
-) -> AllocationResult {
+) -> Result<AllocationResult, AllocationError> {
     let (Some(earliest_start), Some(latest_end)) = (
         events.iter().map(|e| e.starting_time().time()).min(),
         events.iter().map(|e| e.ending_time().time()).max(),
     ) else {
-        return AllocationResult::Satisfied(Timetable {
+        return Ok(AllocationResult::Satisfied(Timetable {
             day,
             slots: vec![],
             slot_duration,
-        });
+        }));
     };
 
     let mut slots = empty_slots(earliest_start, latest_end, slot_duration);
@@ -77,39 +79,20 @@ fn create_timetable_for_day(
         let stream = Stream::Room(event.room.clone());
         let overlapping_slots = slots_overlapping(&slots, event, slot_duration);
 
-        let (Some(&first_slot), Some(&last_slot)) =
-            (overlapping_slots.first(), overlapping_slots.last())
-        else {
-            continue;
-        };
-
-        for slot_idx in overlapping_slots {
+        for (slot_idx, overlap) in overlaps_in_slots(event, &overlapping_slots)? {
             let stream_already_filled = slots[slot_idx].overlaps.contains_key(&stream);
             if stream_already_filled {
-                return AllocationResult::Unsatisfied;
+                return Ok(AllocationResult::Unsatisfied);
             }
-
-            let slot_coverage = last_slot - first_slot + 1;
-            let overlap = if slot_idx == first_slot {
-                EventOverlap::Beginning {
-                    event: Box::new((*event).clone()),
-                    slot_coverage,
-                }
-            } else if slot_idx == last_slot {
-                EventOverlap::End(Box::new((*event).clone()))
-            } else {
-                EventOverlap::Middle(Box::new((*event).clone()))
-            };
-
             slots[slot_idx].overlaps.insert(stream.clone(), overlap);
         }
     }
 
-    AllocationResult::Satisfied(Timetable {
+    Ok(AllocationResult::Satisfied(Timetable {
         day,
         slots,
         slot_duration,
-    })
+    }))
 }
 
 fn empty_slots(start: NaiveTime, end: NaiveTime, slot_duration: Duration) -> Vec<TimeSlot> {
@@ -123,6 +106,33 @@ fn empty_slots(start: NaiveTime, end: NaiveTime, slot_duration: Duration) -> Vec
         current_time += slot_duration;
     }
     slots
+}
+
+fn overlaps_in_slots(
+    event: &Event,
+    slot_indices: &[usize],
+) -> Result<Vec<(usize, EventOverlap)>, AllocationError> {
+    let (Some(&first_slot), Some(&last_slot)) = (slot_indices.first(), slot_indices.last()) else {
+        return Err(AllocationError::EventFillsNoSlot(event.id));
+    };
+    let slot_coverage = last_slot - first_slot + 1;
+    let overlaps = slot_indices
+        .iter()
+        .map(|&slot_idx| {
+            let overlap = if slot_idx == first_slot {
+                EventOverlap::Beginning {
+                    event: Box::new(event.clone()),
+                    slot_coverage,
+                }
+            } else if slot_idx == last_slot {
+                EventOverlap::End(Box::new(event.clone()))
+            } else {
+                EventOverlap::Middle(Box::new(event.clone()))
+            };
+            (slot_idx, overlap)
+        })
+        .collect();
+    Ok(overlaps)
 }
 
 fn slots_overlapping(slots: &[TimeSlot], event: &Event, slot_duration: Duration) -> Vec<usize> {
@@ -325,13 +335,44 @@ mod tests {
         None
     }
 
+    #[test]
+    fn test_event_that_crosses_midnight_is_refused() {
+        const EVENT_MINUTES: u32 = 60;
+        let day = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();
+        let start = NaiveTime::from_hms_opt(23, 30, 0).unwrap();
+        let events = vec![make_event(1, day, start, EVENT_MINUTES, "Room1")];
+
+        let result = allocate(&events);
+
+        assert!(
+            matches!(result, Err(AllocationError::EventFillsNoSlot(id)) if id == EventId::new(2024, 1)),
+            "result: {result:?}"
+        );
+    }
+
+    #[test]
+    fn test_event_of_no_minutes_on_a_slot_boundary_is_refused() {
+        const EVENT_MINUTES: u32 = 0;
+        let day = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();
+        let start = NaiveTime::from_hms_opt(10, 0, 0).unwrap();
+        let events = vec![make_event(1, day, start, EVENT_MINUTES, "Room1")];
+
+        let result = allocate(&events);
+
+        assert!(
+            matches!(result, Err(AllocationError::EventFillsNoSlot(id)) if id == EventId::new(2024, 1)),
+            "result: {result:?}"
+        );
+    }
+
     fn slot_coverage_of_one_event(event_minutes: u32, slot_minutes: i64) -> Option<usize> {
         let day = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();
         let start = NaiveTime::from_hms_opt(10, 0, 0).unwrap();
         let events = [make_event(1, day, start, event_minutes, "Room1")];
         let event_refs: Vec<&Event> = events.iter().collect();
 
-        let result = create_timetable_for_day(day, &event_refs, Duration::minutes(slot_minutes));
+        let result =
+            create_timetable_for_day(day, &event_refs, Duration::minutes(slot_minutes)).unwrap();
         let AllocationResult::Satisfied(timetable) = result else {
             panic!("Expected Satisfied result");
         };
