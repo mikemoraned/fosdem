@@ -119,3 +119,13 @@ When a review rejects a design, correct or remove every uncommitted doc and comm
 states it. Do it before reporting the review, not in a later rewrite. Prose reads as current: a
 README left for a later rewrite once described a credential-ID leak the review had already
 rejected.
+
+## Changing a design
+
+A change of design leaves the code as it would read had the new design been there from the start.
+An adapter from the new shape back to the old keeps the diff small, but hides the new design.
+
+On 26 December 2026, a flag that took an optional path became a switch and a path. The user
+rejected `args.video_content_dir.filter(|_| args.include_video_content)`, which rebuilt the old
+`Option`, as indirect. The replacement checks the switch first, and reads the path only once the
+switch is on.
