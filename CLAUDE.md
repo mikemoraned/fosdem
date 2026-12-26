@@ -15,8 +15,9 @@ relevant note before working in its area:
   check, keeping formatting out of feature commits, tracing a repeat to its source before
   memoising it, keeping an optimisation only once a measurement justifies it, committing a spike
   before removing it, keeping shell plain, clearing prose that states a rejected design, writing
-  code for a changed design as though that design had been there from the start, and keeping every
-  note in the repository, never in Claude Code's global memory
+  code for a changed design as though that design had been there from the start, keeping every
+  note and setting in a repository, never in Claude Code's global memory, and verifying a change
+  with an integration test, never a manual smoke test
 - [`.claude/shared/memory/test-expectations.md`](.claude/shared/memory/test-expectations.md) — a
   test writes its expected values as literals, never through the code's own constants or helpers,
   and names a literal that stands for something in a test-local `const`
