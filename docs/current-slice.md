@@ -160,7 +160,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   - [x] Correct the CLI help that is wrong. `fetch_video_content` and
     `fetch_video_content_chained` call themselves "Fetch Slide Content". Four binaries describe
     `--model-dir` in terms of CSV files, and three flags read "where to to put"
-  - [ ] Clear or rewrite the comments that `does-it-bring-joy.md` and the Rust rules do not keep.
+  - [x] Clear or rewrite the comments that `does-it-bring-joy.md` and the Rust rules do not keep.
     Absorb each into a name, a function or a test-local `const` where one fits:
     - [x] the comments in `planning/src/lib.rs`, most of which narrate a step. Its invariant
       blocks are the likeliest to stay, as doc comments
@@ -176,7 +176,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     - [x] the commented-out code in `fetch_video_content`
     - [x] the module comment of `pretalx_to_pentabarf`, which gives the circumstance behind the
       binary, not its contract
-    - [ ] the doc comments on `pretalx_to_pentabarf`'s `markdown_to_html` and `person_id`, whose
+    - [x] the doc comments on `pretalx_to_pentabarf`'s `markdown_to_html` and `person_id`, whose
       first line gives a reason, not the contract
   - [ ] Move `rust-toolchain.toml` and the `Dockerfile`'s builder image from Rust 1.100.1 to
     1.101.0, the current stable release

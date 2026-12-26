@@ -201,16 +201,16 @@ fn text_element(w: &mut Writer<Vec<u8>>, name: &str, text: &str) -> std::io::Res
     Ok(())
 }
 
-/// pretalx abstracts are markdown, whereas fosdem.org Pentabarf abstracts are already html,
-/// so render to html; abstracts can also contain raw html, and are shown unescaped, so sanitise
+/// Renders markdown as HTML that is safe to show unescaped.
+///
+/// An inline tag that sanitising would remove stays, as text. A tag such as `<a-box>` more
+/// likely names an element than marks one up.
 fn markdown_to_html(markdown: &str) -> String {
     if markdown.trim().is_empty() {
         return String::new();
     }
     let sanitiser = ammonia::Builder::default();
     let allowed_tags = sanitiser.clone_tags();
-    // inline tags that would be stripped are more likely to be talking about html (e.g. `<a-box>`)
-    // than using it, so show them as text rather than lose them
     let parser =
         pulldown_cmark::Parser::new_ext(markdown, Options::ENABLE_STRIKETHROUGH).map(|event| {
             match event {
@@ -234,8 +234,10 @@ fn inline_tag_name(tag: &str) -> &str {
         .unwrap_or_default()
 }
 
-/// Pentabarf person ids are numeric, but pretalx uses 6 character codes (e.g. `37RA83`);
-/// these are base-36, so map them to a stable number (36^6 fits in a u32)
+/// Reads a pretalx person code, such as `37RA83`, as a base-36 number.
+///
+/// Pentabarf gives each person a number, where pretalx gives a code. A code of six base-36
+/// digits fits in a `u32`.
 fn person_id(code: &str) -> Result<u32, InvalidPersonCode> {
     u32::from_str_radix(code, 36).map_err(|source| InvalidPersonCode {
         code: code.to_string(),
