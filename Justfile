@@ -44,7 +44,7 @@ import_schedules:
 index_next: embeddings_next
 
 embeddings_next:
-    RUST_LOG=info op run --env-file=local.env -- cargo run --bin fetch_openai_embeddings --release -- --model-dir {{ model_dir }}
+    RUST_LOG=info op run --no-masking --env-file=local.env -- cargo run --bin fetch_openai_embeddings --release -- --model-dir {{ model_dir }}
     gzip -9v  --force {{ model_dir }}/embeddings.json
 
 bring_up_to_date: fetch_schedules import_schedules index_next
