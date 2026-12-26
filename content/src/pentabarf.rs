@@ -1,13 +1,13 @@
 use xmlserde_derives::XmlDeserialize;
 
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 #[xmlserde(root = b"schedule")]
 pub struct Schedule {
     #[xmlserde(name = b"day", ty = "child")]
     pub days: Vec<Day>,
 }
 
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Day {
     #[xmlserde(name = b"date", ty = "attr")]
     pub date: String,
@@ -15,7 +15,7 @@ pub struct Day {
     pub rooms: Vec<Room>,
 }
 
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Room {
     #[xmlserde(name = b"name", ty = "attr")]
     pub name: String,
@@ -24,7 +24,7 @@ pub struct Room {
 }
 
 // lists of children (persons, attachments, links) may be omitted when empty
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Event {
     #[xmlserde(name = b"id", ty = "attr")]
     pub id: u32,
@@ -52,20 +52,20 @@ pub struct Event {
     pub links: Links,
 }
 
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Text {
     // empty elements e.g. `<abstract></abstract>` have no text
     #[xmlserde(ty = "text", default = "String::new")]
     pub value: String,
 }
 
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Persons {
     #[xmlserde(name = b"person", ty = "child")]
     pub persons: Vec<Person>,
 }
 
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Person {
     #[xmlserde(name = b"id", ty = "attr")]
     pub id: u32,
@@ -73,13 +73,13 @@ pub struct Person {
     pub name: String,
 }
 
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Attachments {
     #[xmlserde(name = b"attachment", ty = "child")]
     pub attachments: Vec<Attachment>,
 }
 
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Attachment {
     #[xmlserde(name = b"type", ty = "attr")]
     pub r#type: String,
@@ -87,13 +87,13 @@ pub struct Attachment {
     pub href: String,
 }
 
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Links {
     #[xmlserde(name = b"link", ty = "child")]
     pub links: Vec<Link>,
 }
 
-#[derive(XmlDeserialize, Default, Debug)]
+#[derive(XmlDeserialize, Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Link {
     #[xmlserde(name = b"href", ty = "attr")]
     pub href: String,

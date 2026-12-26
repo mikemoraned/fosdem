@@ -19,14 +19,14 @@ pub enum BlogError {
     InvalidFrontmatter(String),
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
 pub struct PostFrontmatter {
     pub title: String,
     #[serde(default)]
     pub tags: Vec<String>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq, Hash)]
 pub struct Post {
     pub date: NaiveDate,
     pub title: String,
@@ -96,7 +96,7 @@ fn markdown_to_html(markdown: &str) -> String {
 }
 
 /// A collection of blog posts
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct BlogIndex {
     posts: Vec<Post>,
 }

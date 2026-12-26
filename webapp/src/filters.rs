@@ -4,11 +4,13 @@ use std::collections::BTreeMap;
 use unicode_segmentation::UnicodeSegmentation;
 use url::Url;
 
+#[derive(Debug, Clone, PartialEq)]
 pub struct ItemsInYear {
     pub year: u32,
     pub items: Vec<SearchItem>,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct EventsOnDay {
     pub day: NaiveDate,
     pub anchor: String,

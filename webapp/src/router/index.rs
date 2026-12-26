@@ -8,7 +8,7 @@ use crate::state::AppState;
 
 const RECENT_POSTS_COUNT: usize = 3;
 
-#[derive(Template)]
+#[derive(Template, Debug)]
 #[template(path = "index.html")]
 struct IndexTemplate<'a> {
     current_fosdem: shared::model::CurrentFosdem,

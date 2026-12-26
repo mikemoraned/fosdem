@@ -5,6 +5,7 @@ use std::{
 
 use tracing::debug;
 
+#[derive(Debug)]
 pub struct TempFile {
     real_path: PathBuf,
     tmp_path: PathBuf,

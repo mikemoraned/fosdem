@@ -7,7 +7,7 @@ use crate::{
     queryable::{QueryError, Queryable},
 };
 
-#[derive(Debug)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Summary {
     pub events: usize,
     pub people: usize,
@@ -19,7 +19,7 @@ pub struct Summary {
     pub links: usize,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DataSummary {
     pub by_year: BTreeMap<u32, Summary>,
 }

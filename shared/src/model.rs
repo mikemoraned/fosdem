@@ -7,14 +7,14 @@ use std::path::{Path, PathBuf};
 use thiserror::Error;
 use url::Url;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CurrentFosdem {
     pub year: u32,
     pub selectable_years: Vec<u32>,
     pub events_updated_at: DateTime<Utc>,
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
 pub struct Import {
     pub events_updated_at: DateTime<Utc>,
 }
@@ -81,7 +81,7 @@ impl Display for EventId {
     }
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
 pub struct Event {
     pub id: EventId,
     pub guid: String,
@@ -118,19 +118,19 @@ impl Display for PersonId {
     }
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
 pub struct Person {
     pub id: PersonId,
     pub name: String,
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
 pub struct Link {
     pub url: Url,
     pub name: String,
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
 pub struct RoomId(String); // TODO: use RoomId instead of String in Event
 
 impl RoomId {
@@ -174,7 +174,7 @@ impl Event {
 
 pub type OpenAIVector = DVector<f64>;
 
-#[derive(Debug, Clone, Deserialize, Serialize)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
 pub struct OpenAIEmbedding {
     pub title: String,
     pub embedding: OpenAIVector,

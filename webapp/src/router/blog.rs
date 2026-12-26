@@ -13,14 +13,14 @@ use crate::state::AppState;
 
 const NOON: NaiveTime = NaiveTime::from_hms_opt(12, 0, 0).expect("12:00:00 is a valid time");
 
-#[derive(Template)]
+#[derive(Template, Debug)]
 #[template(path = "blog_list.html")]
 struct BlogListTemplate<'a> {
     current_fosdem: shared::model::CurrentFosdem,
     posts: &'a [::blog::Post],
 }
 
-#[derive(Template)]
+#[derive(Template, Debug)]
 #[template(path = "blog_post.html")]
 struct BlogPostTemplate<'a> {
     current_fosdem: shared::model::CurrentFosdem,

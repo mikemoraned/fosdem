@@ -142,9 +142,10 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   - [x] Split each `--include-*-content <path>` flag, in `fly` and `fetch_openai_embeddings`, into
     an on/off switch and a path. Each switch requires its `--*-content-dir`, since the content has
     no usual directory
-  - [ ] Derive `Debug` on `TempFile`, `ItemsInYear` and `EventsOnDay`, which lack it. Derive the
+  - [x] Derive `Debug` on `TempFile`, `ItemsInYear` and `EventsOnDay`, which lack it. Derive the
     other common traits wherever they apply, such as `Eq` and `Hash` on `Event`, `Person`, `Link`,
-    `Import` and `RoomId`
+    `Import` and `RoomId`. A type that holds an `f64`, such as `SearchItem`, stops at
+    `PartialEq`. `TempFile` derives only `Debug`, since `commit` consumes it
   - [ ] Split `planning/src/lib.rs`, at 508 lines, into modules under the 300-line limit, each
     with its own tests
   - [ ] Test `planning`'s invariants with `proptest` properties, beside its bespoke examples
