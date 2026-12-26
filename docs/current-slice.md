@@ -139,8 +139,9 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     `nav_room`. Only templates call them, so they become askama filters
   - [x] Make `fetch_openai_embeddings --timeout` take a span such as `30s`, read by `humantime`,
     in place of a count of seconds
-  - [ ] Split each `--include-*-content <path>` flag, in `fly` and `fetch_openai_embeddings`, into
-    an on/off switch and a path
+  - [x] Split each `--include-*-content <path>` flag, in `fly` and `fetch_openai_embeddings`, into
+    an on/off switch and a path. Each switch requires its `--*-content-dir`, since the content has
+    no usual directory
   - [ ] Derive `Debug` on `TempFile`, `ItemsInYear` and `EventsOnDay`, which lack it. Derive the
     other common traits wherever they apply, such as `Eq` and `Hash` on `Event`, `Person`, `Link`,
     `Import` and `RoomId`

@@ -36,13 +36,21 @@ struct Args {
     #[arg(long, default_value = "5")]
     retries: u32,
 
-    /// include slide content at path
-    #[arg(long)]
-    include_slide_content: Option<PathBuf>,
+    /// include slide content in each event's embedding
+    #[arg(long, requires = "slide_content_dir")]
+    include_slide_content: bool,
 
-    /// include video content at path
+    /// path to slide content directory
     #[arg(long)]
-    include_video_content: Option<PathBuf>,
+    slide_content_dir: Option<PathBuf>,
+
+    /// include video content in each event's embedding
+    #[arg(long, requires = "video_content_dir")]
+    include_video_content: bool,
+
+    /// path to video content directory
+    #[arg(long)]
+    video_content_dir: Option<PathBuf>,
 }
 
 #[tokio::main]
@@ -69,7 +77,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let events: Vec<Event> = serde_json::from_reader(reader)?;
 
     let mut slide_content_for_event: HashMap<model::EventId, String> = HashMap::new();
-    if let Some(base_path) = args.include_slide_content {
+    if args.include_slide_content
+        && let Some(base_path) = args.slide_content_dir
+    {
         info!("Fetching slide content from {:?} ... ", base_path);
         let mut slide_content_count = 0;
         for event in events.iter() {
@@ -85,7 +95,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         info!("Read {} events with slide content ", slide_content_count);
     }
 
-    let video_index = if let Some(base_path) = args.include_video_content {
+    let video_index = if args.include_video_content
+        && let Some(base_path) = args.video_content_dir
+    {
         VideoIndex::from_content_area(&base_path)?
     } else {
         VideoIndex::empty_index()
@@ -216,6 +228,8 @@ fn trim_input(input: &str) -> Result<String, Box<dyn std::error::Error>> {
 
 #[cfg(test)]
 mod tests {
+    use clap::error::ErrorKind;
+
     use super::*;
 
     const BINARY_NAME: &str = "fetch_openai_embeddings";
@@ -234,5 +248,31 @@ mod tests {
         let args = Args::try_parse_from([BINARY_NAME, "--model-dir", MODEL_DIR]).unwrap();
 
         assert_eq!(args.timeout, Duration::from_secs(30));
+    }
+
+    #[test]
+    fn test_include_slide_content_requires_a_directory() {
+        let error = Args::try_parse_from([
+            BINARY_NAME,
+            "--model-dir",
+            MODEL_DIR,
+            "--include-slide-content",
+        ])
+        .unwrap_err();
+
+        assert_eq!(error.kind(), ErrorKind::MissingRequiredArgument);
+    }
+
+    #[test]
+    fn test_include_video_content_requires_a_directory() {
+        let error = Args::try_parse_from([
+            BINARY_NAME,
+            "--model-dir",
+            MODEL_DIR,
+            "--include-video-content",
+        ])
+        .unwrap_err();
+
+        assert_eq!(error.kind(), ErrorKind::MissingRequiredArgument);
     }
 }
