@@ -162,7 +162,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     `--model-dir` in terms of CSV files, and three flags read "where to to put"
   - [ ] Clear or rewrite the comments that `does-it-bring-joy.md` and the Rust rules do not keep.
     Absorb each into a name, a function or a test-local `const` where one fits:
-    - [ ] the comments in `planning/src/lib.rs`, most of which narrate a step. Its invariant
+    - [x] the comments in `planning/src/lib.rs`, most of which narrate a step. Its invariant
       blocks are the likeliest to stay, as doc comments
     - [ ] the comments in `blog/src/lib.rs`, most of which restate a name, such as "Load all
       posts from a directory" on `load_from_dir`

@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use chrono::{Duration, NaiveDate};
+use chrono::{Duration, NaiveDate, NaiveTime};
 use shared::model::Event;
 use thiserror::Error;
 
@@ -17,49 +17,42 @@ enum AllocationResult {
     Unsatisfied,
 }
 
-// takes multiple events and allocates them to Slots in a Timetable
-// automatically determines the maximum slot_duration that satisfies invariants
-// invariants:
-// * Timetables are returned in sorted order, ordered by `day`
-// * each Event may only appear in a single Timetable
-pub fn allocate(events: &[Event]) -> Result<Vec<Timetable>, AllocationError> {
-    let slot_durations = [
-        Duration::minutes(15),
-        Duration::minutes(10),
-        Duration::minutes(5),
-        Duration::minutes(1),
-    ];
+const SLOT_DURATIONS_LONGEST_FIRST: [Duration; 4] = [
+    Duration::minutes(15),
+    Duration::minutes(10),
+    Duration::minutes(5),
+    Duration::minutes(1),
+];
 
-    // Group events by day
+/// Lays out the events in one timetable for each day, sorted by day.
+///
+/// Each timetable holds the events of its day, in the longest slot duration in which no two
+/// events of one room share a slot. Returns an error naming a day that no slot duration fits.
+pub fn allocate(events: &[Event]) -> Result<Vec<Timetable>, AllocationError> {
     let mut events_by_day: HashMap<NaiveDate, Vec<&Event>> = HashMap::new();
     for event in events {
         events_by_day.entry(event.date).or_default().push(event);
     }
 
-    // Create a Timetable for each day, finding the maximum slot duration that works
-    let mut timetables: Vec<Timetable> = Vec::new();
-
-    for (day, day_events) in events_by_day {
-        let mut found = false;
-        for &duration in &slot_durations {
-            match create_timetable_for_day(day, &day_events, duration) {
-                AllocationResult::Satisfied(timetable) => {
-                    timetables.push(timetable);
-                    found = true;
-                    break;
-                }
-                AllocationResult::Unsatisfied => continue,
-            }
-        }
-        if !found {
-            return Err(AllocationError::NoValidSlotDuration(day));
-        }
-    }
-
-    // Sort by day
+    let mut timetables = events_by_day
+        .into_iter()
+        .map(|(day, day_events)| timetable_for_day(day, &day_events))
+        .collect::<Result<Vec<_>, _>>()?;
     timetables.sort_by_key(|t| t.day);
 
     Ok(timetables)
+}
+
+fn timetable_for_day(day: NaiveDate, events: &[&Event]) -> Result<Timetable, AllocationError> {
+    SLOT_DURATIONS_LONGEST_FIRST
+        .iter()
+        .find_map(
+            |&slot_duration| match create_timetable_for_day(day, events, slot_duration) {
+                AllocationResult::Satisfied(timetable) => Some(timetable),
+                AllocationResult::Unsatisfied => None,
+            },
+        )
+        .ok_or(AllocationError::NoValidSlotDuration(day))
 }
 
 fn create_timetable_for_day(
@@ -67,7 +60,6 @@ fn create_timetable_for_day(
     events: &[&Event],
     slot_duration: Duration,
 ) -> AllocationResult {
-    // Find the earliest start and latest end times for this day
     let (Some(earliest_start), Some(latest_end)) = (
         events.iter().map(|e| e.starting_time().time()).min(),
         events.iter().map(|e| e.ending_time().time()).max(),
@@ -79,35 +71,11 @@ fn create_timetable_for_day(
         });
     };
 
-    // Create contiguous slots from earliest to latest
-    let mut slots: Vec<TimeSlot> = vec![];
-    let mut current_time = earliest_start;
-    while current_time < latest_end {
-        slots.push(TimeSlot {
-            start: current_time,
-            overlaps: HashMap::new(),
-        });
-        current_time += slot_duration;
-    }
+    let mut slots = empty_slots(earliest_start, latest_end, slot_duration);
 
-    // Allocate each event to its overlapping slots
     for event in events {
-        let event_start = event.starting_time().time();
-        let event_end = event.ending_time().time();
         let stream = Stream::Room(event.room.clone());
-
-        // Find slots this event overlaps with
-        let overlapping_slots: Vec<usize> = slots
-            .iter()
-            .enumerate()
-            .filter(|(_, slot)| {
-                let slot_start = slot.start;
-                let slot_end = slot.start + slot_duration;
-                // Event overlaps with slot if they intersect
-                event_start < slot_end && event_end > slot_start
-            })
-            .map(|(idx, _)| idx)
-            .collect();
+        let overlapping_slots = slots_overlapping(&slots, event, slot_duration);
 
         let (Some(&first_slot), Some(&last_slot)) =
             (overlapping_slots.first(), overlapping_slots.last())
@@ -116,8 +84,8 @@ fn create_timetable_for_day(
         };
 
         for slot_idx in overlapping_slots {
-            // Check invariant: same Event cannot have multiple occurrences in same Stream
-            if slots[slot_idx].overlaps.contains_key(&stream) {
+            let stream_already_filled = slots[slot_idx].overlaps.contains_key(&stream);
+            if stream_already_filled {
                 return AllocationResult::Unsatisfied;
             }
 
@@ -144,14 +112,35 @@ fn create_timetable_for_day(
     })
 }
 
+fn empty_slots(start: NaiveTime, end: NaiveTime, slot_duration: Duration) -> Vec<TimeSlot> {
+    let mut slots = vec![];
+    let mut current_time = start;
+    while current_time < end {
+        slots.push(TimeSlot {
+            start: current_time,
+            overlaps: HashMap::new(),
+        });
+        current_time += slot_duration;
+    }
+    slots
+}
+
+fn slots_overlapping(slots: &[TimeSlot], event: &Event, slot_duration: Duration) -> Vec<usize> {
+    let event_start = event.starting_time().time();
+    let event_end = event.ending_time().time();
+    slots
+        .iter()
+        .enumerate()
+        .filter(|(_, slot)| event_start < slot.start + slot_duration && event_end > slot.start)
+        .map(|(idx, _)| idx)
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use chrono::NaiveTime;
     use shared::model::EventId;
     use test_shared::make_event;
-
-    // Assertion helpers for invariants
 
     fn assert_timetable_never_spans_multiple_days(timetable: &Timetable) {
         for event in timetable.unique_events() {
@@ -243,8 +232,6 @@ mod tests {
         );
     }
 
-    // Tests
-
     #[test]
     fn test_timetable_single_day() {
         let day1 = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();
@@ -325,8 +312,6 @@ mod tests {
         assert_event_appears_in_single_timetable(&timetables);
     }
 
-    // slot_coverage tests
-
     fn get_slot_coverage_for_event(timetable: &Timetable, event_id: EventId) -> Option<usize> {
         for slot in &timetable.slots {
             for overlap in slot.overlaps.values() {
@@ -340,69 +325,53 @@ mod tests {
         None
     }
 
-    #[test]
-    fn test_slot_coverage_15min_event_with_5min_slots() {
-        // 15 minute event with 5 minute slots = 3 slots
+    fn slot_coverage_of_one_event(event_minutes: u32, slot_minutes: i64) -> Option<usize> {
         let day = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();
         let start = NaiveTime::from_hms_opt(10, 0, 0).unwrap();
-
-        let events = [make_event(1, day, start, 15, "Room1")];
+        let events = [make_event(1, day, start, event_minutes, "Room1")];
         let event_refs: Vec<&Event> = events.iter().collect();
 
-        let result = create_timetable_for_day(day, &event_refs, Duration::minutes(5));
+        let result = create_timetable_for_day(day, &event_refs, Duration::minutes(slot_minutes));
         let AllocationResult::Satisfied(timetable) = result else {
             panic!("Expected Satisfied result");
         };
 
-        let coverage = get_slot_coverage_for_event(&timetable, events[0].id);
+        get_slot_coverage_for_event(&timetable, events[0].id)
+    }
+
+    #[test]
+    fn test_slot_coverage_15min_event_with_5min_slots() {
+        const EVENT_MINUTES: u32 = 15;
+        const SLOT_MINUTES: i64 = 5;
+        const SLOTS_FILLED: usize = 3;
+
         assert_eq!(
-            coverage,
-            Some(3),
-            "15min event with 5min slots should cover 3 slots"
+            slot_coverage_of_one_event(EVENT_MINUTES, SLOT_MINUTES),
+            Some(SLOTS_FILLED)
         );
     }
 
     #[test]
     fn test_slot_coverage_30min_event_with_15min_slots() {
-        // 30 minute event with 15 minute slots = 2 slots
-        let day = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();
-        let start = NaiveTime::from_hms_opt(10, 0, 0).unwrap();
+        const EVENT_MINUTES: u32 = 30;
+        const SLOT_MINUTES: i64 = 15;
+        const SLOTS_FILLED: usize = 2;
 
-        let events = [make_event(1, day, start, 30, "Room1")];
-        let event_refs: Vec<&Event> = events.iter().collect();
-
-        let result = create_timetable_for_day(day, &event_refs, Duration::minutes(15));
-        let AllocationResult::Satisfied(timetable) = result else {
-            panic!("Expected Satisfied result");
-        };
-
-        let coverage = get_slot_coverage_for_event(&timetable, events[0].id);
         assert_eq!(
-            coverage,
-            Some(2),
-            "30min event with 15min slots should cover 2 slots"
+            slot_coverage_of_one_event(EVENT_MINUTES, SLOT_MINUTES),
+            Some(SLOTS_FILLED)
         );
     }
 
     #[test]
     fn test_slot_coverage_60min_event_with_15min_slots() {
-        // 60 minute event with 15 minute slots = 4 slots
-        let day = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();
-        let start = NaiveTime::from_hms_opt(10, 0, 0).unwrap();
+        const EVENT_MINUTES: u32 = 60;
+        const SLOT_MINUTES: i64 = 15;
+        const SLOTS_FILLED: usize = 4;
 
-        let events = [make_event(1, day, start, 60, "Room1")];
-        let event_refs: Vec<&Event> = events.iter().collect();
-
-        let result = create_timetable_for_day(day, &event_refs, Duration::minutes(15));
-        let AllocationResult::Satisfied(timetable) = result else {
-            panic!("Expected Satisfied result");
-        };
-
-        let coverage = get_slot_coverage_for_event(&timetable, events[0].id);
         assert_eq!(
-            coverage,
-            Some(4),
-            "60min event with 15min slots should cover 4 slots"
+            slot_coverage_of_one_event(EVENT_MINUTES, SLOT_MINUTES),
+            Some(SLOTS_FILLED)
         );
     }
 }

@@ -19,14 +19,12 @@ const ROOMS: usize = 4;
 const DAY_STARTS_AT: (u32, u32) = (9, 0);
 const MAX_EVENTS_IN_A_ROOM: usize = 6;
 
-/// An event that follows the previous event in its room after `gap` minutes.
 #[derive(Debug, Clone)]
 struct Booking {
-    gap: u32,
-    duration: u32,
+    minutes_after_previous: u32,
+    duration_minutes: u32,
 }
 
-/// The events of one day in one room, back to back with gaps, so none overlap.
 #[derive(Debug, Clone)]
 struct RoomDay {
     day_offset: u64,
@@ -35,7 +33,10 @@ struct RoomDay {
 }
 
 fn booking() -> impl Strategy<Value = Booking> {
-    (0u32..30, 1u32..90).prop_map(|(gap, duration)| Booking { gap, duration })
+    (0u32..30, 1u32..90).prop_map(|(minutes_after_previous, duration_minutes)| Booking {
+        minutes_after_previous,
+        duration_minutes,
+    })
 }
 
 fn room_days() -> impl Strategy<Value = Vec<RoomDay>> {
@@ -70,17 +71,16 @@ fn events_from(room_days: &[RoomDay]) -> Vec<Event> {
         let room = format!("Room{}", room_day.room_index);
         let mut start = day_start;
         for booking in &room_day.bookings {
-            start += Duration::minutes(booking.gap.into());
+            start += Duration::minutes(booking.minutes_after_previous.into());
             let id = u32::try_from(events.len()).unwrap();
-            events.push(make_event(id, date, start, booking.duration, &room));
-            start += Duration::minutes(booking.duration.into());
+            events.push(make_event(id, date, start, booking.duration_minutes, &room));
+            start += Duration::minutes(booking.duration_minutes.into());
         }
     }
     events
 }
 
-/// The slots, by index, in which each event's stream holds that event.
-fn slots_by_event(
+fn overlaps_by_event_and_stream(
     timetable: &Timetable,
 ) -> HashMap<(EventId, Stream), Vec<(usize, &EventOverlap)>> {
     let mut by_event: HashMap<_, Vec<_>> = HashMap::new();
@@ -149,7 +149,7 @@ proptest! {
         let timetables = allocate(&events_from(&room_days)).unwrap();
 
         for timetable in &timetables {
-            for (key, slots) in slots_by_event(timetable) {
+            for (key, slots) in overlaps_by_event_and_stream(timetable) {
                 let beginnings: Vec<usize> = slots
                     .iter()
                     .filter(|(_, o)| matches!(o, EventOverlap::Beginning { .. }))
@@ -176,7 +176,7 @@ proptest! {
         let timetables = allocate(&events_from(&room_days)).unwrap();
 
         for timetable in &timetables {
-            for (key, slots) in slots_by_event(timetable) {
+            for (key, slots) in overlaps_by_event_and_stream(timetable) {
                 let slot_coverage = slots.iter().find_map(|(_, o)| match o {
                     EventOverlap::Beginning { slot_coverage, .. } => Some(*slot_coverage),
                     _ => None,

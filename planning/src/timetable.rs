@@ -3,10 +3,9 @@ use std::collections::{HashMap, HashSet};
 use chrono::{Duration, NaiveDate, NaiveTime};
 use shared::model::Event;
 
-// A Timetable is an allocation of Events into TimeSlots for a single day.
-// invariants:
-// * A Timetable never spans multiple days
-// * `slots` is an ordered series of TimeSlots separated by `slot_duration`. In other words `slots` has no gaps
+/// The events of one day, laid out in slots.
+///
+/// Every event is on `day`. The slots run in order, each `slot_duration` after the one before.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Timetable {
     pub day: NaiveDate,
@@ -39,10 +38,6 @@ impl Timetable {
     }
 }
 
-// A TimeSlot has a start and can overlap with different Events in different Streams
-// invariants:
-// * The same Event event may appear in an EventOverlap in multiple Streams
-// * The same Event cannot have multiple occurrences via different EventOverlaps in the same Stream
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TimeSlot {
     pub start: NaiveTime,
@@ -54,11 +49,11 @@ pub enum Stream {
     Room(String),
 }
 
-// an Event overlaps with a Slot via it's Beginning, Middle, or End
-// invariants:
-// * An Event has one Beginning overlap
-// * An Event that fills more than one Slot also has one End overlap, in a later Slot
-// * An Event may have zero to many Middle overlaps
+/// How an event fills one slot of its stream.
+///
+/// An event has one `Beginning`, in its first slot, whose `slot_coverage` counts the slots the
+/// event fills. An event that fills more than one slot has one `End`, in its last slot, and a
+/// `Middle` in each slot between.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum EventOverlap {
     Beginning {
