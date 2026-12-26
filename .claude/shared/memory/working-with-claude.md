@@ -129,11 +129,3 @@ On 26 December 2026, a flag that took an optional path became a switch and a pat
 rejected `args.video_content_dir.filter(|_| args.include_video_content)`, which rebuilt the old
 `Option`, as indirect. The replacement checks the switch first, and reads the path only once the
 switch is on.
-
-## Where notes live
-
-Corrections and confirmed working practices live in the repository. A note for any project goes in
-`.claude/shared/`, and one for the project alone goes in its own `.claude/`. A new note is a change
-to a file there, reviewed and committed like any other. Claude Code's global memory, under
-`~/.claude/projects/`, holds none of them. That directory stays on one machine, outside every
-clone. On 26 December 2026, the user stopped Claude writing a note there.
