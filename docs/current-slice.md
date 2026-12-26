@@ -155,7 +155,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   - [x] Run the Rust tests with `cargo nextest run` in every `Justfile` recipe that runs
     `cargo test`, and install `cargo-nextest` in `just prerequisites`. The `--skip end_to_end`
     in `just test` becomes the `default-filter` of nextest's default profile, as in lookout
-  - [ ] Delete the template comment "See more keys and their definitions" from the `Cargo.toml`
+  - [x] Delete the template comment "See more keys and their definitions" from the `Cargo.toml`
     of `content`, `shared` and `test_shared`
   - [ ] Correct the CLI help that is wrong. `fetch_video_content` and
     `fetch_video_content_chained` call themselves "Fetch Slide Content". Four binaries describe
