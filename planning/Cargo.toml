@@ -9,7 +9,8 @@ chrono = { workspace = true }
 shared = { path = "../shared" }
 
 [dev-dependencies]
-url = { workspace = true }
+proptest = { workspace = true }
+test_shared = { path = "../test_shared" }
 
 [lints]
 workspace = true

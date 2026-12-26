@@ -56,7 +56,8 @@ pub enum Stream {
 
 // an Event overlaps with a Slot via it's Beginning, Middle, or End
 // invariants:
-// * An Event has one Beginning and one End overlap, with different Slots
+// * An Event has one Beginning overlap
+// * An Event that fills more than one Slot also has one End overlap, in a later Slot
 // * An Event may have zero to many Middle overlaps
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum EventOverlap {
@@ -81,8 +82,8 @@ impl EventOverlap {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::make_event;
     use shared::model::EventId;
+    use test_shared::make_event;
 
     fn timetable_with(overlaps_by_slot: Vec<Vec<(Stream, EventOverlap)>>) -> Timetable {
         let day = NaiveDate::from_ymd_opt(2024, 2, 3).unwrap();

@@ -4,8 +4,10 @@
     reason = "a test reports failure by panicking"
 )]
 
+use chrono::{Datelike, NaiveDate, NaiveTime};
 use const_format::formatcp;
-use shared::model::EventId;
+use shared::model::{Event, EventId, Person, PersonId};
+use url::Url;
 
 // common theme here is a search on "gnome" which should find these related events in the different years
 
@@ -37,4 +39,28 @@ pub fn event_id_as_anchor_text(event_id: EventId) -> String {
         event_id.year(),
         event_id.event_in_year()
     )
+}
+
+pub fn make_event(id: u32, date: NaiveDate, start: NaiveTime, duration: u32, room: &str) -> Event {
+    let year = u32::try_from(date.year()).unwrap();
+    Event {
+        id: EventId::new(year, id),
+        guid: format!("guid-{id}"),
+        year,
+        date,
+        start,
+        duration,
+        room: room.to_string(),
+        track: "Test Track".to_string(),
+        title: format!("Event {id}"),
+        slug: format!("event-{id}"),
+        url: Url::parse("https://example.com").unwrap(),
+        r#abstract: String::new(),
+        slides: vec![],
+        presenters: vec![Person {
+            id: PersonId::new(year, 1),
+            name: "Test".to_string(),
+        }],
+        links: vec![],
+    }
 }

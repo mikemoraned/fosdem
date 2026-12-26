@@ -147,9 +147,9 @@ fn create_timetable_for_day(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::make_event;
     use chrono::NaiveTime;
     use shared::model::EventId;
+    use test_shared::make_event;
 
     // Assertion helpers for invariants
 

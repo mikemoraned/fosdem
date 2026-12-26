@@ -149,7 +149,9 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   - [x] Split `planning/src/lib.rs`, at 508 lines, into modules under the 300-line limit, each
     with its own tests. `timetable` holds the types, and `allocation` holds `allocate`. Callers
     import from each module, since `lib.rs` re-exports nothing
-  - [ ] Test `planning`'s invariants with `proptest` properties, beside its bespoke examples
+  - [x] Test `planning`'s invariants with `proptest` properties, beside its bespoke examples.
+    The properties found that an event filling one slot has a `Beginning` and no `End`. The
+    invariant now requires an `End`, in a later slot, only of an event that fills several
   - [ ] Run the Rust tests with `cargo nextest run` in every `Justfile` recipe that runs
     `cargo test`, and install `cargo-nextest` in `just prerequisites`. The `--skip end_to_end`
     in `just test` becomes the `default-filter` of nextest's default profile, as in lookout
