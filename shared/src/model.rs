@@ -137,24 +137,6 @@ impl RoomId {
     pub fn new(id: String) -> RoomId {
         RoomId(id)
     }
-
-    #[expect(
-        clippy::unwrap_used,
-        reason = "an https URL on a constant host parses whatever its path holds"
-    )]
-    pub fn nav_url(&self) -> Url {
-        Url::parse(&format!("https://nav.fosdem.org/l/{}", self.nav_room())).unwrap()
-    }
-
-    pub fn nav_room(&self) -> String {
-        if self.0.contains(' ') {
-            let parts: Vec<_> = self.0.split(' ').collect();
-            let start = parts[0];
-            start.to_lowercase().replace('.', "")
-        } else {
-            self.0.to_lowercase().replace('.', "")
-        }
-    }
 }
 
 impl Display for RoomId {
@@ -170,44 +152,6 @@ impl Event {
 
     pub fn ending_time(&self) -> NaiveDateTime {
         self.starting_time() + Duration::minutes(self.duration.into())
-    }
-
-    #[expect(
-        clippy::unwrap_used,
-        reason = "an https URL on a constant host parses whatever its path holds"
-    )]
-    pub fn sojourner_url(&self) -> Url {
-        Url::parse(&format!(
-            "https://fosdem.sojourner.rocks/{}/event/{}",
-            self.year, self.guid
-        ))
-        .unwrap()
-    }
-
-    #[expect(
-        clippy::unwrap_used,
-        reason = "an https URL on a constant host parses whatever its path holds"
-    )]
-    pub fn nav_url(&self, current_event: &Option<Event>) -> Url {
-        match current_event {
-            Some(event) => Url::parse(&format!(
-                "https://nav.fosdem.org/r/{}/{}",
-                event.nav_room(),
-                self.nav_room()
-            ))
-            .unwrap(),
-            None => Url::parse(&format!("https://nav.fosdem.org/l/{}", self.nav_room())).unwrap(),
-        }
-    }
-
-    pub fn nav_room(&self) -> String {
-        if self.room.contains(' ') {
-            let parts: Vec<_> = self.room.split(' ').collect();
-            let start = parts[0];
-            start.to_lowercase().replace('.', "")
-        } else {
-            self.room.to_lowercase().replace('.', "")
-        }
     }
 
     pub fn mp4_video_link(&self) -> Option<Url> {

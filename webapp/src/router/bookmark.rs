@@ -4,6 +4,7 @@ use axum::{extract::State, response::Html};
 use shared::{model::Event, queryable::Queryable};
 
 use super::error::RouteError;
+use crate::filters;
 use crate::state::AppState;
 
 #[derive(Template, Debug)]

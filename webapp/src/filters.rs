@@ -1,7 +1,8 @@
 use chrono::NaiveDate;
-use shared::model::{Event, SearchItem};
+use shared::model::{Event, RoomId, SearchItem};
 use std::collections::BTreeMap;
 use unicode_segmentation::UnicodeSegmentation;
+use url::Url;
 
 pub struct ItemsInYear {
     pub year: u32,
@@ -130,4 +131,61 @@ pub fn group_events_by_day(
         .collect();
 
     Ok(result)
+}
+
+fn nav_room(room: &str) -> String {
+    let first_word = room
+        .split_once(' ')
+        .map_or(room, |(first_word, _)| first_word);
+    first_word.to_lowercase().replace('.', "")
+}
+
+#[askama::filter_fn]
+pub fn nav_url(
+    event: &Event,
+    _: &dyn askama::Values,
+    current_event: &Option<Event>,
+) -> ::askama::Result<Url> {
+    let path = match current_event {
+        Some(current_event) => format!(
+            "r/{}/{}",
+            nav_room(&current_event.room),
+            nav_room(&event.room)
+        ),
+        None => format!("l/{}", nav_room(&event.room)),
+    };
+    #[expect(
+        clippy::unwrap_used,
+        reason = "an https URL on a constant host parses whatever its path holds"
+    )]
+    let url = Url::parse(&format!("https://nav.fosdem.org/{path}")).unwrap();
+    Ok(url)
+}
+
+#[askama::filter_fn]
+pub fn room_nav_url(room: &RoomId, _: &dyn askama::Values) -> ::askama::Result<Url> {
+    #[expect(
+        clippy::unwrap_used,
+        reason = "an https URL on a constant host parses whatever its path holds"
+    )]
+    let url = Url::parse(&format!(
+        "https://nav.fosdem.org/l/{}",
+        nav_room(&room.to_string())
+    ))
+    .unwrap();
+    Ok(url)
+}
+
+#[askama::filter_fn]
+pub fn sojourner_url(event: &Event, _: &dyn askama::Values) -> ::askama::Result<Url> {
+    #[expect(
+        clippy::unwrap_used,
+        reason = "an https URL on a constant host parses whatever its path holds"
+    )]
+    let url = Url::parse(&format!(
+        "https://fosdem.sojourner.rocks/{}/event/{}",
+        event.year, event.guid
+    ))
+    .unwrap();
+    Ok(url)
 }

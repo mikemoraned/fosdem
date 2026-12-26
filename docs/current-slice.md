@@ -134,9 +134,9 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     "3", edition 2024's default, which a virtual workspace sets by hand
   - [x] Move `pulldown-cmark`, which `blog` and `content` both declare, into
     `[workspace.dependencies]`
-  - [ ] Move the methods that build the web app's links from `shared::model` into `webapp`. These
+  - [x] Move the methods that build the web app's links from `shared::model` into `webapp`. These
     are `Event`'s `nav_url`, `nav_room` and `sojourner_url`, and `RoomId`'s `nav_url` and
-    `nav_room`
+    `nav_room`. Only templates call them, so they become askama filters
   - [ ] Make `fetch_openai_embeddings --timeout` take a span such as `30s`, read by `humantime`,
     in place of a count of seconds
   - [ ] Split each `--include-*-content <path>` flag, in `fly` and `fetch_openai_embeddings`, into
