@@ -45,12 +45,9 @@ impl Post {
     }
 }
 
-/// Parse a markdown file into a Post
 pub fn parse_post(filename: &str, content: &str) -> Result<Post, BlogError> {
-    // Extract date from filename (e.g., "2026-02-02.md")
     let date = parse_date_from_filename(filename)?;
 
-    // Parse frontmatter
     let matter = Matter::<YAML>::new();
     let parsed = matter
         .parse::<PostFrontmatter>(content)
@@ -60,7 +57,6 @@ pub fn parse_post(filename: &str, content: &str) -> Result<Post, BlogError> {
         .data
         .ok_or_else(|| BlogError::MissingFrontmatter("title".to_string()))?;
 
-    // Convert markdown to HTML
     let content_markdown = parsed.content.clone();
     let content_html = markdown_to_html(&content_markdown);
 
@@ -95,14 +91,14 @@ fn markdown_to_html(markdown: &str) -> String {
     html_output
 }
 
-/// A collection of blog posts
+/// Blog posts, newest first.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct BlogIndex {
     posts: Vec<Post>,
 }
 
 impl BlogIndex {
-    /// Load all posts from a directory
+    /// Finds no posts in a directory that does not exist.
     pub fn load_from_dir(dir: &Path) -> Result<Self, BlogError> {
         let mut posts = Vec::new();
 
@@ -126,23 +122,19 @@ impl BlogIndex {
             }
         }
 
-        // Sort by date, newest first
         posts.sort_by_key(|p| std::cmp::Reverse(p.date));
 
         Ok(Self { posts })
     }
 
-    /// Get all posts, newest first
     pub fn all_posts(&self) -> &[Post] {
         &self.posts
     }
 
-    /// Get the most recent N posts
     pub fn recent_posts(&self, count: usize) -> Vec<&Post> {
         self.posts.iter().take(count).collect()
     }
 
-    /// Find a post by its date slug (e.g., "2026-02-02")
     pub fn find_by_slug(&self, slug: &str) -> Option<&Post> {
         self.posts.iter().find(|p| p.slug() == slug)
     }

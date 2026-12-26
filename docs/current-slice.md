@@ -164,7 +164,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     Absorb each into a name, a function or a test-local `const` where one fits:
     - [x] the comments in `planning/src/lib.rs`, most of which narrate a step. Its invariant
       blocks are the likeliest to stay, as doc comments
-    - [ ] the comments in `blog/src/lib.rs`, most of which restate a name, such as "Load all
+    - [x] the comments in `blog/src/lib.rs`, most of which restate a name, such as "Load all
       posts from a directory" on `load_from_dir`
     - [ ] the step comments in `webapp/src/router/timetable.rs`, `webapp/src/router/mod.rs`,
       `webapp/src/filters.rs` and `import_events`
