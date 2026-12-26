@@ -13,7 +13,7 @@ use shared::{model::Event, queryable::Queryable};
 struct RoomTemplate {
     room: RoomId,
     events: Vec<Event>,
-    current_event: Option<Event>, // TODO: remove this
+    current_event: Option<Event>,
     current_fosdem: shared::model::CurrentFosdem,
 }
 

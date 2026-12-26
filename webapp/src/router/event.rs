@@ -18,7 +18,7 @@ use shared::queryable::{Queryable, YearFilter};
 struct EventTemplate {
     pub event: Event,
     pub related: Option<Vec<SearchItem>>,
-    pub current_event: Option<Event>, // TODO: remove this
+    pub current_event: Option<Event>,
     pub current_fosdem: shared::model::CurrentFosdem,
     pub canonical_url: String,
 }
@@ -34,10 +34,6 @@ pub async fn event(
     State(state): State<AppState>,
     Path((year, event_in_year_id)): Path<(u32, u32)>,
 ) -> Result<Html<String>, RouteError> {
-    // TODO: this is all a bit contorted, as InMemoryOpenAIQueryable should really natively support
-    // finding related events, as opposed to us having to find by event.title in
-    // `find_related_events`. Best thing is to move more of the responsibility into
-    // `InMemoryOpenAIQueryable` out of here
     let base_url = base_url_from_host(&host.to_string())?;
     let event_id = model::EventId::new(year, event_in_year_id);
     let event = state

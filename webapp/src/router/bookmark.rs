@@ -11,7 +11,7 @@ use crate::state::AppState;
 #[template(path = "bookmarks.html")]
 struct BookmarksTemplate {
     events: Vec<Event>,
-    current_event: Option<Event>, // TODO: remove this
+    current_event: Option<Event>,
     current_fosdem: shared::model::CurrentFosdem,
 }
 

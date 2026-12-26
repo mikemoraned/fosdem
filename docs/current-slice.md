@@ -168,7 +168,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
       posts from a directory" on `load_from_dir`
     - [x] the step comments in `webapp/src/router/timetable.rs`, `webapp/src/router/mod.rs`,
       `webapp/src/filters.rs` and `import_events`
-    - [ ] the TODO comments that "tidy the web app" records: `current_event` in four routes,
+    - [x] the TODO comments that "tidy the web app" records: `current_event` in four routes,
       related events in the `event` route, and `RoomId` in `shared/src/model.rs`
     - [ ] the comments in tests that restate the assertion beside them, in `shared/src/summary.rs`
       and `webapp/tests/integration_tests.rs`. The web app's tests in `webapp/tests/server/`,

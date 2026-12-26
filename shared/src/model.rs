@@ -131,7 +131,7 @@ pub struct Link {
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
-pub struct RoomId(String); // TODO: use RoomId instead of String in Event
+pub struct RoomId(String);
 
 impl RoomId {
     pub fn new(id: String) -> RoomId {

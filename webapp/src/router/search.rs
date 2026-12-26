@@ -49,7 +49,7 @@ struct SearchTemplate {
     year: Option<u32>,
     items: Vec<SearchItem>,
     has_videos: bool,
-    current_event: Option<Event>, // TODO: remove this
+    current_event: Option<Event>,
     current_fosdem: shared::model::CurrentFosdem,
 }
 
