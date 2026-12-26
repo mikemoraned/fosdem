@@ -11,7 +11,6 @@ use super::error::RouteError;
 use crate::filters;
 use crate::state::AppState;
 
-/// Redirect /next/ to the current year's timetable
 #[tracing::instrument(skip(state))]
 pub async fn next_redirect(State(state): State<AppState>) -> Redirect {
     let year = state.current_fosdem.year;
@@ -36,10 +35,8 @@ pub async fn timetable(
         .await
         .map_err(RouteError::EventsLoadFailed)?;
 
-    // Filter events for the requested year
     let events_for_year: Vec<_> = all_events.into_iter().filter(|e| e.year == year).collect();
 
-    // Allocate events into timetables
     let timetables = planning::allocation::allocate(&events_for_year)?;
 
     let page = TimetablesTemplate {

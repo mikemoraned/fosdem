@@ -61,7 +61,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         presenters: presenters(*year, event.persons),
                         links: links(event.links)?,
                     };
-                    apply_fixups(&mut model_event, *year)?;
+                    fix_url_year_segment(&mut model_event, *year)?;
                     model_events.push(model_event);
                     events_added_count += 1;
                 }
@@ -127,8 +127,7 @@ fn events_updated_at(
     }
 }
 
-fn apply_fixups(event: &mut Event, year: u32) -> Result<(), Box<dyn std::error::Error>> {
-    // Fixup URL year segment if needed
+fn fix_url_year_segment(event: &mut Event, year: u32) -> Result<(), Box<dyn std::error::Error>> {
     if let Some(segments) = event.url.path_segments() {
         let segments: Vec<&str> = segments.collect();
         if !segments.is_empty() {

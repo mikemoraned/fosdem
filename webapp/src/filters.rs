@@ -98,14 +98,11 @@ pub fn group_items_by_year(
             .push(item.clone());
     }
 
-    // Convert to Vec and sort by year (descending - most recent first)
-    let mut result: Vec<ItemsInYear> = grouped
+    Ok(grouped
         .into_iter()
+        .rev()
         .map(|(year, items)| ItemsInYear { year, items })
-        .collect();
-    result.sort_by_key(|r| std::cmp::Reverse(r.year));
-
-    Ok(result)
+        .collect())
 }
 
 #[askama::filter_fn]

@@ -71,7 +71,6 @@ pub async fn app_state(
 pub async fn router(state: AppState, assets_dir: &Path) -> Router {
     let cors = CorsLayer::new()
         .allow_methods([Method::GET])
-        // allow requests from any origin
         .allow_origin(Any);
 
     Router::new()
