@@ -152,7 +152,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
   - [x] Test `planning`'s invariants with `proptest` properties, beside its bespoke examples.
     The properties found that an event filling one slot has a `Beginning` and no `End`. The
     invariant now requires an `End`, in a later slot, only of an event that fills several
-  - [ ] Run the Rust tests with `cargo nextest run` in every `Justfile` recipe that runs
+  - [x] Run the Rust tests with `cargo nextest run` in every `Justfile` recipe that runs
     `cargo test`, and install `cargo-nextest` in `just prerequisites`. The `--skip end_to_end`
     in `just test` becomes the `default-filter` of nextest's default profile, as in lookout
   - [ ] Delete the template comment "See more keys and their definitions" from the `Cargo.toml`

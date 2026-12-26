@@ -1,0 +1,5 @@
+[profile.default]
+default-filter = "not test(/end_to_end/)"
+
+[profile.end-to-end]
+default-filter = "test(/end_to_end/)"

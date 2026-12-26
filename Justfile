@@ -15,9 +15,10 @@ claude:
 prerequisites:
     cargo install --git https://github.com/mikemoraned/prose-gate
     cargo install --git https://github.com/mikemoraned/doclinks
+    cargo install cargo-nextest --locked
 
 test: test-doc-links
-    cargo test --release -- --skip end_to_end
+    cargo nextest run --release --workspace
 
 # Check that every link between the docs, and between the shared Claude Code files, resolves.
 test-doc-links:
@@ -26,7 +27,7 @@ test-doc-links:
 fresh_test:
     cargo clean
     cargo build --release
-    cargo test --release -- --skip end_to_end
+    cargo nextest run --release --workspace
 
 fetch_schedules:
     for year in {{ pentabarf_years }}; do \
@@ -47,14 +48,14 @@ embeddings_next:
     gzip -9v  --force {{ model_dir }}/embeddings.json
 
 bring_up_to_date: fetch_schedules import_schedules index_next
-    cargo test -p shared --test integration_tests
+    cargo nextest run -p shared --test integration_tests
     RUST_LOG=info op run --env-file=local.env -- cargo run --bin add_data_post --release -- --model-dir {{ model_dir }} --blog-content-dir {{ blog_content_dir }}
 
 webapp:
     RUST_LOG=debug op run --env-file=local.env -- cargo run --bin fly --release -- --model-dir {{ model_dir }} --blog-content-dir {{ blog_content_dir }} --current-year {{ current_year }} --selectable-years "{{ years }}"
 
 test_webapp:
-    cargo test --release -p webapp --test server
+    cargo nextest run --release -p webapp --test server
 
 # Capture, from OpenAI, the embedding that answers the searches in the web app's tests. It reads the key from 1Password.
 capture_search_embedding:
@@ -70,7 +71,7 @@ deploy_staging_app:
     fly deploy --config fly.staging.toml
 
 test_staging:
-    TEST_BASE_URL=https://fosdem2024-staging.fly.dev cargo test --release -p webapp --test end_to_end
+    TEST_BASE_URL=https://fosdem2024-staging.fly.dev cargo nextest run --release -p webapp --profile end-to-end
 
 deploy_prod: deploy_prod_secrets deploy_prod_app test_prod
 
@@ -81,4 +82,4 @@ deploy_prod_app:
     fly deploy --config fly.prod.toml
 
 test_prod:
-    TEST_BASE_URL=https://fosdem.houseofmoran.io cargo test --release -p webapp --test end_to_end
+    TEST_BASE_URL=https://fosdem.houseofmoran.io cargo nextest run --release -p webapp --profile end-to-end
