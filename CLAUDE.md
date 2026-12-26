@@ -14,7 +14,9 @@ relevant note before working in its area:
   step as a tree until it is committed, keeping a slice's decomposition to a plan the user can
   check, keeping formatting out of feature commits, tracing a repeat to its source before
   memoising it, keeping an optimisation only once a measurement justifies it, committing a spike
-  before removing it, keeping shell plain, and clearing prose that states a rejected design
+  before removing it, keeping shell plain, clearing prose that states a rejected design, writing
+  code for a changed design as though that design had been there from the start, and keeping every
+  note in the repository, never in Claude Code's global memory
 - [`.claude/shared/memory/test-expectations.md`](.claude/shared/memory/test-expectations.md) — a
   test writes its expected values as literals, never through the code's own constants or helpers,
   and names a literal that stands for something in a test-local `const`
