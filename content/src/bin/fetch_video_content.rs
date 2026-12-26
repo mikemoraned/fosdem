@@ -353,7 +353,6 @@ async fn extract_audio(
         .arg("-acodec")
         .arg("copy")
         .arg(&tmp_audio_path);
-    // .output();
     debug!("starting extract using command: \'{:?}\'", command);
     let output = command.output().await?;
     if output.status.success() {

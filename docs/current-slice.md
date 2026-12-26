@@ -173,7 +173,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     - [x] the comments in tests that restate the assertion beside them, in `shared/src/summary.rs`
       and `webapp/tests/integration_tests.rs`. The web app's tests in `webapp/tests/server/`,
       which replace that file, carry none
-    - [ ] the commented-out code in `fetch_video_content`
+    - [x] the commented-out code in `fetch_video_content`
     - [ ] the module comment of `pretalx_to_pentabarf`, which gives the circumstance behind the
       binary, not its contract
     - [ ] the doc comments on `pretalx_to_pentabarf`'s `markdown_to_html` and `person_id`, whose
