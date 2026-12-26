@@ -1,7 +1,3 @@
-//! Workaround until FOSDEM publishes the Pentabarf schedule for a year
-//! (see https://git.fosdem.org/FOSDEM/website/issues/34): fetch the pretalx
-//! schedule JSON and write it out in the Pentabarf XML format read by `import_events`.
-
 use std::{collections::HashMap, fs, num::ParseIntError, path::PathBuf};
 
 use clap::Parser;
@@ -15,7 +11,7 @@ use thiserror::Error;
 use tracing::info;
 use url::Url;
 
-/// Convert a pretalx schedule JSON into a Pentabarf XML file
+/// Fetch a year's schedule from pretalx, and write it as a Pentabarf XML file
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
 struct Args {
