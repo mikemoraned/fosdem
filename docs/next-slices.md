@@ -15,6 +15,43 @@ An "I'm feeling lucky" or "spin the wheel" choice that picks an event at random.
 
 # Unassigned
 
+## Slice: prove planning's invariants
+
+### Target
+
+A verifier checks the invariants of `planning`, which comments in `planning/src/timetable.rs` and
+`planning/src/allocation.rs` state today. The invariants become specifications in the code, and
+every run of the tests checks them. The proptest properties in
+`planning/tests/allocation_properties.rs` sample their inputs, but a proof covers every input. A
+property that a proof covers goes.
+
+The invariants:
+
+- A `Timetable` never spans more than one day.
+- A `Timetable`'s slots are in order, each `slot_duration` after the one before.
+- In one slot, an event appears in at most one overlap of each stream.
+- An event has one `Beginning`. An event that fills more than one slot also has one `End`, in a
+  later slot.
+- `allocate` returns its timetables sorted by day, and each event appears in exactly one of them.
+
+### Straw Man
+
+Choose one of these verifiers:
+
+- [Verus](https://github.com/verus-lang/verus), which takes specifications and proofs written in
+  Rust syntax, and checks them with an SMT solver.
+- [Aeneas](https://aeneasverif.github.io), which translates Rust into a proof assistant, such as
+  [Lean](https://lean-lang.org), where the proofs are written.
+- [Kani](https://github.com/model-checking/kani), a model checker. It checks every input up to a
+  bound, which puts it between proptest and a proof.
+
+Each verifier accepts a subset of Rust. `planning` uses `chrono`'s types, `HashMap` and
+`shared::model::Event`. Either the verifier gets models of these, or the proved code works on
+simpler types, which `planning` converts to and from.
+
+A verifier that takes long to install or run can have a recipe of its own, in place of a place in
+`just test`.
+
 ## Slice: upgrades that wait on upstream
 
 ### Target
