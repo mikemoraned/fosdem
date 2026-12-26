@@ -79,6 +79,29 @@ before it is committed leaves only its conclusion, with no way to check the conc
 Say in the spike commit message what is being asked; say in the removing commit what the
 answer was.
 
+## Memory
+
+Every memory belongs in a source repo: a project's own notes in its `.claude/memory/`, and notes
+that hold in any project in claude-dev's `memory/`. None goes in Claude Code's external memory
+under `~/.claude/projects/`. That covers project knowledge, working preferences, and corrections
+alike. A note in a repo is reviewed in a diff, shared with whoever else works there, and kept in
+step with the code it describes. A note outside the repos gets none of that, so a note found
+there moves into its repo.
+
+Claude Code's configuration follows the same rule. Rules, skills, and settings live in each
+project's `.claude/`. Outside the repos sits only what a machine needs to run Claude Code.
+
+## Verifying a change
+
+Verify a change with an integration test, never with a manual smoke test such as a server started
+in the background and probed with `curl`. A smoke test is thrown away, fails at random, and leaves
+no regression cover. An integration test is committed, and runs again on every change.
+
+The test boots the real application, such as on an ephemeral `TcpListener`, and drives it
+through its public interface with a real client. A seam that runs anywhere, such as a trait with an
+in-memory implementation, is preferred over a dependency on Docker. A test that does need Docker
+carries the `_docker` suffix, so a run without Docker skips it.
+
 ## Reference docs
 
 See [docs-style.md](docs-style.md).
