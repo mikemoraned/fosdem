@@ -4,7 +4,7 @@ use axum::{
     response::{Html, Redirect},
 };
 
-use planning::Timetable;
+use planning::timetable::Timetable;
 use shared::queryable::Queryable;
 
 use super::error::RouteError;
@@ -40,7 +40,7 @@ pub async fn timetable(
     let events_for_year: Vec<_> = all_events.into_iter().filter(|e| e.year == year).collect();
 
     // Allocate events into timetables
-    let timetables = planning::allocate(&events_for_year)?;
+    let timetables = planning::allocation::allocate(&events_for_year)?;
 
     let page = TimetablesTemplate {
         timetables,

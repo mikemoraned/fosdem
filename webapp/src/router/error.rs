@@ -2,7 +2,7 @@ use axum::{
     http::StatusCode,
     response::{IntoResponse, Response},
 };
-use planning::AllocationError;
+use planning::allocation::AllocationError;
 use shared::model::{EventId, RoomId};
 use shared::queryable::QueryError;
 use thiserror::Error;

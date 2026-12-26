@@ -146,8 +146,9 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
     other common traits wherever they apply, such as `Eq` and `Hash` on `Event`, `Person`, `Link`,
     `Import` and `RoomId`. A type that holds an `f64`, such as `SearchItem`, stops at
     `PartialEq`. `TempFile` derives only `Debug`, since `commit` consumes it
-  - [ ] Split `planning/src/lib.rs`, at 508 lines, into modules under the 300-line limit, each
-    with its own tests
+  - [x] Split `planning/src/lib.rs`, at 508 lines, into modules under the 300-line limit, each
+    with its own tests. `timetable` holds the types, and `allocation` holds `allocate`. Callers
+    import from each module, since `lib.rs` re-exports nothing
   - [ ] Test `planning`'s invariants with `proptest` properties, beside its bespoke examples
   - [ ] Run the Rust tests with `cargo nextest run` in every `Justfile` recipe that runs
     `cargo test`, and install `cargo-nextest` in `just prerequisites`. The `--skip end_to_end`

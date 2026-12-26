@@ -53,7 +53,7 @@
                     <tr>
                         <th>Time</th>
                         {% for stream in timetable.unique_streams() %}
-                        {% if let planning::Stream::Room(room_name) = stream %}
+                        {% if let planning::timetable::Stream::Room(room_name) = stream %}
                         <th class="room"><a href="/room/{{ room_name }}/#{{ timetable.day.format("%a")|lower }}">
                                 {{ room_name }}
                             </a>
@@ -67,11 +67,11 @@
                     <tr>
                         <td>{{ slot.start.format("%H:%M") }}</td>
                         {% for stream in timetable.unique_streams() %}
-                        {% if let planning::Stream::Room(room_name) = stream %}
+                        {% if let planning::timetable::Stream::Room(room_name) = stream %}
                         {% match slot.overlaps.get(stream) %}
                         {% when Some with (overlap) %}
                         {% match overlap %}
-                        {% when planning::EventOverlap::Beginning { event, slot_coverage } %}
+                        {% when planning::timetable::EventOverlap::Beginning { event, slot_coverage } %}
                         <td rowspan="{{ slot_coverage }}">
                             <a href="/{{ event.id.year() }}/event/{{ event.id.event_in_year() }}/"
                                 title="{{ event.starting_time().format(" %H:%M") }}->{{
@@ -104,9 +104,9 @@
                                 </a>
                             </div>
                         </td>
-                        {% when planning::EventOverlap::Middle with (event) %}
+                        {% when planning::timetable::EventOverlap::Middle with (event) %}
                         {# Skip - covered by rowspan from Beginning #}
-                        {% when planning::EventOverlap::End with (event) %}
+                        {% when planning::timetable::EventOverlap::End with (event) %}
                         {# Skip - covered by rowspan from Beginning #}
                         {% endmatch %}
                         {% when None %}
