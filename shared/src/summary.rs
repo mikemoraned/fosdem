@@ -248,35 +248,33 @@ mod tests {
 
     #[tokio::test]
     async fn test_videos_slides_links_counts() {
+        const VIDEO_MINUTES: i64 = 30;
+        let event_with_video = make_event(
+            2024,
+            "Room1",
+            "Track1",
+            vec![],
+            vec![make_slide(), make_slide()],
+            vec![make_video_link(), make_link(), make_link()],
+        );
+        let event_without_video = make_event(
+            2024,
+            "Room1",
+            "Track1",
+            vec![],
+            vec![make_slide()],
+            vec![make_link()],
+        );
         let queryable = TestQueryable {
-            events: vec![
-                // Event with video, 2 slides, 3 links (including video link)
-                make_event(
-                    2024,
-                    "Room1",
-                    "Track1",
-                    vec![],
-                    vec![make_slide(), make_slide()],
-                    vec![make_video_link(), make_link(), make_link()],
-                ),
-                // Event with no video, 1 slide, 1 link
-                make_event(
-                    2024,
-                    "Room1",
-                    "Track1",
-                    vec![],
-                    vec![make_slide()],
-                    vec![make_link()],
-                ),
-            ],
+            events: vec![event_with_video, event_without_video],
         };
         let summary = load_summary(&queryable).await.unwrap();
 
         let year_2024 = summary.by_year.get(&2024).unwrap();
-        assert_eq!(year_2024.videos, 1); // Only first event has video
-        assert_eq!(year_2024.video_duration, Duration::minutes(30)); // 30 min event duration
-        assert_eq!(year_2024.slides, 3); // 2 + 1
-        assert_eq!(year_2024.links, 4); // 3 + 1
+        assert_eq!(year_2024.videos, 1);
+        assert_eq!(year_2024.video_duration, Duration::minutes(VIDEO_MINUTES));
+        assert_eq!(year_2024.slides, 3);
+        assert_eq!(year_2024.links, 4);
     }
 
     #[tokio::test]

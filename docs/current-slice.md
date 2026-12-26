@@ -170,7 +170,7 @@ every rule that [claude-dev](https://github.com/mikemoraned/claude-dev) shares i
       `webapp/src/filters.rs` and `import_events`
     - [x] the TODO comments that "tidy the web app" records: `current_event` in four routes,
       related events in the `event` route, and `RoomId` in `shared/src/model.rs`
-    - [ ] the comments in tests that restate the assertion beside them, in `shared/src/summary.rs`
+    - [x] the comments in tests that restate the assertion beside them, in `shared/src/summary.rs`
       and `webapp/tests/integration_tests.rs`. The web app's tests in `webapp/tests/server/`,
       which replace that file, carry none
     - [ ] the commented-out code in `fetch_video_content`
