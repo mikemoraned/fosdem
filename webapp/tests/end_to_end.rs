@@ -85,3 +85,11 @@ fn test_search_for_any_year_end_to_end() {
     assert!(body.contains(&event_id_as_anchor_text(EVENT_ID_2025)));
     assert!(body.contains(&event_id_as_anchor_text(EVENT_ID_2026)));
 }
+
+#[test]
+fn test_random_leads_to_an_event_end_to_end() {
+    let response = get("/2026/random/");
+
+    assert_eq!(response.status(), StatusCode::OK);
+    assert!(response.url().path().starts_with("/2026/event/"));
+}

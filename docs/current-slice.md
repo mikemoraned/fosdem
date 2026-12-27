@@ -41,16 +41,16 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 
 #### The route
 
-- [ ] Add `webapp/tests/server/random.rs`: the route answers `307`, its `Location` is an event
+- [x] Add `webapp/tests/server/random.rs`: the route answers `307`, its `Location` is an event
   path of that year, and that path answers `200`
-- [ ] Test there that a year with no events answers `404`
-- [ ] Add a test to `webapp/tests/end_to_end.rs` that follows `/2026/random/` to a `200`
-- [ ] Add `rand` 0.10 to `webapp/Cargo.toml`, the newer of the two versions in `Cargo.lock`
-- [ ] Add `webapp/src/router/random.rs`, with a handler that picks from
+- [x] Test there that a year with no events answers `404`
+- [x] Add a test to `webapp/tests/end_to_end.rs` that follows `/2026/random/` to a `200`
+- [x] Add `rand` 0.10 to `webapp/Cargo.toml`, the newer of the two versions in `Cargo.lock`
+- [x] Add `webapp/src/router/random.rs`, with a handler that picks from
   `Queryable::load_all_events` filtered to the year, as `timetable::timetable` filters
-- [ ] Add `RouteError::NoEventsInYear(u32)` in `webapp/src/router/error.rs`, mapped to `404`
-- [ ] Register `/{year}/random/` in `webapp/src/router/mod.rs`
-- [ ] Commit, once the route's tests pass
+- [x] Add `RouteError::NoEventsInYear(u32)` in `webapp/src/router/error.rs`, mapped to `404`
+- [x] Register `/{year}/random/` in `webapp/src/router/mod.rs`
+- [x] Commit, once the route's tests pass
 
 #### Hidden from crawlers
 

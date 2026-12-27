@@ -3826,6 +3826,7 @@ dependencies = [
  "indicatif",
  "openai_dive",
  "planning",
+ "rand 0.10.5",
  "reqwest 0.12.28",
  "rss",
  "serde",

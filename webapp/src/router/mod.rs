@@ -26,6 +26,7 @@ mod error;
 mod event;
 mod health;
 mod index;
+mod random;
 mod robots;
 mod room;
 mod search;
@@ -85,6 +86,7 @@ pub async fn router(state: AppState, assets_dir: &Path) -> Router {
         .route("/bookmarks", get(bookmark::bookmarks))
         .route("/{year}/timetable/", get(timetable::timetable))
         .route("/next/", get(timetable::next_redirect))
+        .route("/{year}/random/", get(random::random))
         .route("/event/{event_in_year_id}/", get(event::event_2025))
         .route("/{year}/event/{event_in_year_id}/", get(event::event))
         .route("/room/{room_id}/", get(room::room))
