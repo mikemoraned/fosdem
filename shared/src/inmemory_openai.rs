@@ -57,15 +57,16 @@ impl Queryable for InMemoryOpenAIQueryable {
     #[tracing::instrument(skip(self))]
     async fn find_related_events(
         &self,
-        title: &str,
+        event_id: EventId,
         limit: u8,
         year_filter: YearFilter,
     ) -> Result<Vec<SearchItem>, QueryError> {
-        debug!("Finding embedding for title");
-        let event = match self.events.iter().find(|e| e.event.title == *title) {
-            Some(e) => e,
-            None => return Err(QueryError::NoEventTitled(title.to_string())),
-        };
+        debug!("Finding embedding for event");
+        let event = self
+            .events
+            .iter()
+            .find(|e| e.event.id == event_id)
+            .ok_or(QueryError::NoEvent(event_id))?;
 
         debug!("Finding all distances from embedding");
         let mut entries = vec![];
@@ -120,12 +121,8 @@ impl Queryable for InMemoryOpenAIQueryable {
                 let mut entries_with_related = vec![];
                 for mut entry in entries.into_iter() {
                     entry.related = Some(
-                        self.find_related_events(
-                            &entry.event.title,
-                            MAX_RELATED_EVENTS,
-                            year_filter,
-                        )
-                        .await?,
+                        self.find_related_events(entry.event.id, MAX_RELATED_EVENTS, year_filter)
+                            .await?,
                     );
                     entries_with_related.push(entry);
                 }

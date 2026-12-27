@@ -44,7 +44,7 @@ pub async fn event(
         .ok_or(RouteError::EventNotFound(event_id))?;
     let related = state
         .queryable
-        .find_related_events(&event.title, 10, YearFilter::All)
+        .find_related_events(event_id, 10, YearFilter::All)
         .await
         .map_err(RouteError::RelatedEventsFailed)?;
     let page = EventTemplate {

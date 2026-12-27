@@ -10,6 +10,7 @@ const MISSING_EVENT_PATH: &str = "/2027/event/999999/";
 const MISSING_EVENT_VIDEO_PATH: &str = "/2027/video/999999/";
 const DISALLOWED_HOST: &str = "example.com";
 const EVENT_ID_2025_NAV_URL: &str = "https://nav.fosdem.org/l/h2215";
+const EVENT_SHARING_ITS_TITLE_PATH: &str = "/2027/event/13462/";
 const EVENT_ID_2025_SOJOURNER_URL: &str =
     "https://fosdem.sojourner.rocks/2025/event/00ffeee9-43fd-56db-b9fb-d8ee5a0b93d2";
 
@@ -100,4 +101,16 @@ async fn test_2026_content_in_canonical_place() {
 
     assert_eq!(reply.status, StatusCode::OK);
     assert!(reply.text().contains(EVENT_ID_2026_CONTENT_SAMPLE));
+}
+
+#[tokio::test]
+async fn test_event_sharing_its_title_with_others_is_not_related_to_itself() {
+    let reply = get(&app().await, EVENT_SHARING_ITS_TITLE_PATH).await;
+
+    assert_eq!(reply.status, StatusCode::OK);
+    assert!(
+        !reply
+            .text()
+            .contains(&format!("href=\"{EVENT_SHARING_ITS_TITLE_PATH}\""))
+    );
 }

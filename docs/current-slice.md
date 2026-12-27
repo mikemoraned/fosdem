@@ -41,13 +41,13 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 
 #### Related events by id
 
-- [ ] Test in `webapp/tests/server/events.rs` that `/2027/event/13462/`, "The state of Go", has
+- [x] Test in `webapp/tests/server/events.rs` that `/2027/event/13462/`, "The state of Go", has
   no related link to itself
-- [ ] Change `Queryable::find_related_events` in `shared/src/queryable.rs` to take an `EventId`
-- [ ] Look the source event up by id in `InMemoryOpenAIQueryable`, in
+- [x] Change `Queryable::find_related_events` in `shared/src/queryable.rs` to take an `EventId`
+- [x] Look the source event up by id in `InMemoryOpenAIQueryable`, in
   `shared/src/inmemory_openai.rs`, for both `find_related_events` and `search`
-- [ ] Replace `QueryError::NoEventTitled` with a variant that names the `EventId`
-- [ ] Pass the event's id from `webapp/src/router/event.rs`
+- [x] Replace `QueryError::NoEventTitled` with a variant that names the `EventId`
+- [x] Pass the event's id from `webapp/src/router/event.rs`
 - [ ] Commit, once the tests pass
 
 #### No current_event
