@@ -3,8 +3,7 @@ use axum::http::StatusCode;
 use crate::support::{app, get};
 
 const RANDOM_2027_HREF: &str = "href=\"/2027/random/\"";
-const RANDOM_2027_INTRODUCTION_LINK: &str =
-    "<a href=\"/2027/random/\">pick one at random</a>";
+const RANDOM_2027_INTRODUCTION_LINK: &str = "<a href=\"/2027/random/\">pick one at random</a>";
 
 #[tokio::test]
 async fn test_homepage_exists() {
