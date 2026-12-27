@@ -61,10 +61,11 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 
 #### The links
 
-- [ ] Test in `webapp/tests/server/pages.rs` that the homepage links to `/2027/random/`
-- [ ] Add the dice link to the navbar in `webapp/templates/layout.html`
-- [ ] Add the link to the introduction in `webapp/templates/index.html`
-- [ ] Commit, once the test passes
+- [x] Test in `webapp/tests/server/pages.rs` that the homepage links to `/2027/random/`. A
+  second test checks the navbar's link, on `/blog/`
+- [x] Add the dice link to the navbar in `webapp/templates/layout.html`
+- [x] Add the link to the introduction in `webapp/templates/index.html`
+- [x] Commit, once the test passes
 
 #### Wrap-up
 
