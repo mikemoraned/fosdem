@@ -1,23 +1,15 @@
 use askama::Template;
 use axum::{
     extract::{Path, State},
-    http::{header, StatusCode},
+    http::{StatusCode, header},
     response::{Html, IntoResponse},
 };
 
-use serde::Deserialize;
 use shared::model::{self, Event};
-use validator::Validate;
 
+use super::error::RouteError;
 use crate::state::AppState;
 use shared::queryable::Queryable;
-
-#[derive(Deserialize, Validate, Debug)]
-#[allow(dead_code)]
-pub struct EventVideoParams {
-    #[validate(range(min = 1, max = 20000))]
-    id: Option<u32>,
-}
 
 #[derive(Template, Debug)]
 #[template(path = "event_video.html")]
@@ -30,21 +22,19 @@ struct EventVideoTemplate {
 pub async fn event_video(
     State(state): State<AppState>,
     Path((year, event_in_year_id)): Path<(u32, u32)>,
-) -> axum::response::Result<Html<String>> {
-    match state
-        .queryable
-        .find_event_by_id(model::EventId::new(year, event_in_year_id))
-        .await
-    {
+) -> Result<Html<String>, RouteError> {
+    let event_id = model::EventId::new(year, event_in_year_id);
+    match state.queryable.find_event_by_id(event_id).await {
         Ok(Some(event)) => {
             let page = EventVideoTemplate {
                 event,
                 current_fosdem: state.current_fosdem.clone(),
             };
-            let html = page.render().unwrap();
+            let html = page.render()?;
             Ok(Html(html))
         }
-        _ => Err("failed".into()),
+        Ok(None) => Err(RouteError::EventNotFound(event_id)),
+        Err(error) => Err(RouteError::EventLookupFailed(error)),
     }
 }
 

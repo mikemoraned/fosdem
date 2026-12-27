@@ -1,19 +1,30 @@
 use std::collections::HashMap;
 
 use opentelemetry::trace::TracerProvider as _;
-use opentelemetry::{global, KeyValue};
+use opentelemetry::{KeyValue, global};
 
 use opentelemetry_otlp::{WithExportConfig, WithHttpConfig};
 use opentelemetry_sdk::propagation::TraceContextPropagator;
 use opentelemetry_sdk::resource::ResourceBuilder;
-use opentelemetry_sdk::{trace as sdktrace, Resource};
+use opentelemetry_sdk::{Resource, trace as sdktrace};
 use opentelemetry_semantic_conventions as semcov;
-use shared::env::{load_public, load_secret};
+use shared::env::{EnvError, load_public, load_secret};
+use thiserror::Error;
 use tracing::{debug, info, span};
 use tracing_subscriber::layer::SubscriberExt;
-use tracing_subscriber::{fmt, EnvFilter, Registry};
+use tracing_subscriber::{EnvFilter, Registry, fmt};
 
-pub fn init_opentelemetry_from_environment() -> Result<(), Box<dyn std::error::Error>> {
+#[derive(Debug, Error)]
+pub enum TracingError {
+    #[error(transparent)]
+    Env(#[from] EnvError),
+    #[error("failed to build the span exporter")]
+    Exporter(#[from] opentelemetry_otlp::ExporterBuildError),
+    #[error("failed to set the global tracing subscriber")]
+    Subscriber(#[from] tracing::subscriber::SetGlobalDefaultError),
+}
+
+pub fn init_opentelemetry_from_environment() -> Result<(), TracingError> {
     let honeycomb_api_key = load_secret("HONEYCOMB_API_KEY")?;
     let tracing_exporter_http_endpoint = load_public("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT")?;
     debug!("using '{}' as endpoint", tracing_exporter_http_endpoint);
@@ -22,8 +33,10 @@ pub fn init_opentelemetry_from_environment() -> Result<(), Box<dyn std::error::E
     let resource = Resource::builder().with_service_name("fosdem2024");
     let resource =
         add_optional_resource_from_env(resource, "FLY_REGION", semcov::resource::CLOUD_REGION);
-    // kept as `deployment.environment` (rather than `deployment.environment.name`) so existing queries still work
-    #[allow(deprecated)]
+    #[expect(
+        deprecated,
+        reason = "kept as `deployment.environment`, not `deployment.environment.name`, so existing queries still work"
+    )]
     let resource = add_optional_resource_from_env(
         resource,
         "OTEL_DEPLOYMENT_ENVIRONMENT",
@@ -53,9 +66,7 @@ pub fn init_opentelemetry_from_environment() -> Result<(), Box<dyn std::error::E
     let telemetry_layer = tracing_opentelemetry::layer().with_tracer(tracer);
 
     let fmt_layer = fmt::layer().with_target(false);
-    let filter_layer = EnvFilter::try_from_default_env()
-        .or_else(|_| EnvFilter::try_new("info"))
-        .unwrap();
+    let filter_layer = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
 
     let subscriber = Registry::default()
         .with(telemetry_layer)
@@ -82,8 +93,6 @@ fn add_optional_resource_from_env(
     }
 }
 
-pub fn init_safe_default_from_environment() -> Result<(), Box<dyn std::error::Error>> {
+pub fn init_safe_default_from_environment() {
     tracing_subscriber::fmt::init();
-
-    Ok(())
 }

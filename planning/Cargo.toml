@@ -4,8 +4,13 @@ version = "0.0.0"
 edition = "2024"
 
 [dependencies]
+thiserror = { workspace = true }
 chrono = { workspace = true }
 shared = { path = "../shared" }
 
 [dev-dependencies]
-url = { workspace = true }
+proptest = { workspace = true }
+test_shared = { path = "../test_shared" }
+
+[lints]
+workspace = true

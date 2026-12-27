@@ -82,5 +82,9 @@
 
     document.bookmarksCallbacks = [ bindSearchVideoPlayer ];
 </script>
+{% else %}
+<script type="module">
+    document.bookmarksCallbacks = [];
+</script>
 {% endif %}
 {% endblock %}

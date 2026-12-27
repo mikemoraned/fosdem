@@ -1,19 +1,17 @@
-//! Workaround until FOSDEM publishes the Pentabarf schedule for a year
-//! (see https://git.fosdem.org/FOSDEM/website/issues/34): fetch the pretalx
-//! schedule JSON and write it out in the Pentabarf XML format read by `import_events`.
-
-use std::{collections::HashMap, fs, path::PathBuf};
+use std::{collections::HashMap, fs, num::ParseIntError, path::PathBuf};
 
 use clap::Parser;
+use pulldown_cmark::{Event as MarkdownEvent, Options, html};
 use quick_xml::{
-    events::{BytesDecl, BytesText, Event},
     Writer,
+    events::{BytesDecl, BytesText, Event},
 };
 use serde::Deserialize;
+use thiserror::Error;
 use tracing::info;
 use url::Url;
 
-/// Convert a pretalx schedule JSON into a Pentabarf XML file
+/// Fetch a year's schedule from pretalx, and write it as a Pentabarf XML file
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
 struct Args {
@@ -156,13 +154,16 @@ fn write_event(
             text_element(
                 w,
                 "abstract",
-                talk.r#abstract.as_deref().unwrap_or_default(),
+                &markdown_to_html(talk.r#abstract.as_deref().unwrap_or_default()),
             )?;
             w.create_element("persons").write_inner_content(|w| {
                 for person in &talk.persons {
                     let name = person.public_name.as_deref().unwrap_or(&person.name);
+                    let id = person_id(&person.code).map_err(|error| {
+                        std::io::Error::new(std::io::ErrorKind::InvalidData, error)
+                    })?;
                     w.create_element("person")
-                        .with_attribute(("id", person_id(&person.code).to_string().as_str()))
+                        .with_attribute(("id", id.to_string().as_str()))
                         .write_text_content(BytesText::new(name))?;
                 }
                 Ok(())
@@ -200,10 +201,55 @@ fn text_element(w: &mut Writer<Vec<u8>>, name: &str, text: &str) -> std::io::Res
     Ok(())
 }
 
-/// Pentabarf person ids are numeric, but pretalx uses 6 character codes (e.g. `37RA83`);
-/// these are base-36, so map them to a stable number (36^6 fits in a u32)
-fn person_id(code: &str) -> u32 {
-    u32::from_str_radix(code, 36).unwrap_or(0)
+/// Renders markdown as HTML that is safe to show unescaped.
+///
+/// An inline tag that sanitising would remove stays, as text. A tag such as `<a-box>` more
+/// likely names an element than marks one up.
+fn markdown_to_html(markdown: &str) -> String {
+    if markdown.trim().is_empty() {
+        return String::new();
+    }
+    let sanitiser = ammonia::Builder::default();
+    let allowed_tags = sanitiser.clone_tags();
+    let parser =
+        pulldown_cmark::Parser::new_ext(markdown, Options::ENABLE_STRIKETHROUGH).map(|event| {
+            match event {
+                MarkdownEvent::InlineHtml(tag) if !allowed_tags.contains(inline_tag_name(&tag)) => {
+                    MarkdownEvent::Text(tag)
+                }
+                event => event,
+            }
+        });
+    let mut unsafe_html = String::new();
+    html::push_html(&mut unsafe_html, parser);
+    sanitiser.clean(&unsafe_html).to_string()
+}
+
+/// e.g. `<a href="...">` -> `a`, `</em>` -> `em`
+fn inline_tag_name(tag: &str) -> &str {
+    tag.trim_start_matches('<')
+        .trim_start_matches('/')
+        .split(|c: char| c.is_whitespace() || c == '>' || c == '/')
+        .next()
+        .unwrap_or_default()
+}
+
+/// Reads a pretalx person code, such as `37RA83`, as a base-36 number.
+///
+/// Pentabarf gives each person a number, where pretalx gives a code. A code of six base-36
+/// digits fits in a `u32`.
+fn person_id(code: &str) -> Result<u32, InvalidPersonCode> {
+    u32::from_str_radix(code, 36).map_err(|source| InvalidPersonCode {
+        code: code.to_string(),
+        source,
+    })
+}
+
+#[derive(Debug, Error)]
+#[error("pretalx person code '{code}' is not base-36")]
+struct InvalidPersonCode {
+    code: String,
+    source: ParseIntError,
 }
 
 #[cfg(test)]
@@ -284,8 +330,43 @@ mod tests {
     }
 
     #[test]
+    fn test_abstract_markdown_is_converted_to_html() {
+        let markdown = "Some **bold** text.\r\n\r\n* [a link](https://example.com)\r\n* item";
+        assert_eq!(
+            markdown_to_html(markdown),
+            "<p>Some <strong>bold</strong> text.</p>\n<ul>\n<li><a href=\"https://example.com\" rel=\"noopener noreferrer\">a link</a></li>\n<li>item</li>\n</ul>\n"
+        );
+    }
+
+    #[test]
+    fn test_abstract_html_is_sanitised() {
+        assert_eq!(
+            markdown_to_html("<p>Hi<script>alert(1)</script></p>"),
+            "<p>Hi</p>"
+        );
+    }
+
+    #[test]
+    fn test_abstract_unknown_inline_tags_are_shown_as_text() {
+        assert_eq!(
+            markdown_to_html("we write <a-box color=green> and <em>see</em>"),
+            "<p>we write &lt;a-box color=green&gt; and <em>see</em></p>\n"
+        );
+    }
+
+    #[test]
+    fn test_empty_abstract_stays_empty() {
+        assert_eq!(markdown_to_html(""), "");
+    }
+
+    #[test]
     fn test_person_id_is_base36() {
-        assert_eq!(person_id("10"), 36);
-        assert_eq!(person_id("ZZZZZZ"), 36u32.pow(6) - 1);
+        assert_eq!(person_id("10").unwrap(), 36);
+        assert_eq!(person_id("ZZZZZZ").unwrap(), 36u32.pow(6) - 1);
+    }
+
+    #[test]
+    fn test_person_id_refuses_a_code_that_is_not_base36() {
+        assert!(person_id("37RA8!").is_err());
     }
 }

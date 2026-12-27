@@ -1,0 +1,9 @@
+[[ignore]]
+file = "skills/softaworks-agent-toolkit-writing-clearly-and-concisely/signs-of-ai-writing.md"
+target = '{"attribution":{"attributableIndex":"1009-1"}}'
+reason = "quotes ChatGPT's attribution artefact as an example, in a vendored file"
+
+[[ignore]]
+file = "skills/softaworks-agent-toolkit-writing-clearly-and-concisely/signs-of-ai-writing.md"
+target = '{"attribution":{"attributableIndex":"1009-2"}}'
+reason = "quotes ChatGPT's attribution artefact as an example, in a vendored file"

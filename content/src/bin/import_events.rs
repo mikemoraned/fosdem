@@ -1,14 +1,13 @@
 use std::{
-    fs::File,
-    io::{BufWriter, Write},
-    path::PathBuf,
+    io::ErrorKind,
+    path::{Path, PathBuf},
     vec,
 };
 
-use chrono::{NaiveDate, NaiveTime, Timelike};
+use chrono::{DateTime, NaiveDate, NaiveTime, Timelike, Utc};
 use clap::Parser;
 use content::pentabarf::{Attachment, Schedule};
-use shared::model::{self, Event};
+use shared::model::{self, Event, Import, ImportError};
 use tracing::{debug, info, warn};
 use url::Url;
 use xmlserde::xml_deserialize_from_str;
@@ -49,8 +48,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         id: model::EventId::new(*year, event.id),
                         year: *year,
                         guid: event.guid,
-                        date: NaiveDate::parse_from_str(&day.date, "%Y-%m-%d").unwrap(),
-                        start: NaiveTime::parse_from_str(&event.start.value, "%H:%M").unwrap(),
+                        date: NaiveDate::parse_from_str(&day.date, "%Y-%m-%d")?,
+                        start: NaiveTime::parse_from_str(&event.start.value, "%H:%M")?,
                         duration: parse_into_minutes(&event.duration.value)?,
                         room: room.name.clone(),
                         track: event.track.value,
@@ -62,7 +61,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         presenters: presenters(*year, event.persons),
                         links: links(event.links)?,
                     };
-                    apply_fixups(&mut model_event, *year)?;
+                    fix_url_year_segment(&mut model_event, *year)?;
                     model_events.push(model_event);
                     events_added_count += 1;
                 }
@@ -75,16 +74,60 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let event_path = args.model_dir.join("events").with_extension("json");
-    let event_file = File::create(event_path)?;
-    let mut writer = BufWriter::new(event_file);
-    serde_json::to_writer_pretty(&mut writer, &model_events)?;
-    writer.flush()?;
+    let events_json = serde_json::to_string_pretty(&model_events)?;
+    let previous_events_json = read_previous_events(&event_path)?;
+    let previous_import = load_previous_import(&args.model_dir)?;
+    let import = Import {
+        events_updated_at: events_updated_at(
+            previous_events_json.as_deref(),
+            previous_import.as_ref(),
+            &events_json,
+            Utc::now(),
+        ),
+    };
+    info!("Events last updated at {}", import.events_updated_at);
+    std::fs::write(&event_path, &events_json)?;
+    std::fs::write(
+        Import::path(&args.model_dir),
+        serde_json::to_string_pretty(&import)?,
+    )?;
 
     Ok(())
 }
 
-fn apply_fixups(event: &mut Event, year: u32) -> Result<(), Box<dyn std::error::Error>> {
-    // Fixup URL year segment if needed
+fn read_previous_events(event_path: &Path) -> std::io::Result<Option<String>> {
+    match std::fs::read_to_string(event_path) {
+        Ok(json) => Ok(Some(json)),
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error),
+    }
+}
+
+fn load_previous_import(model_dir: &Path) -> Result<Option<Import>, ImportError> {
+    match Import::load(model_dir) {
+        Ok(import) => Ok(Some(import)),
+        Err(ImportError::Read { source, .. }) if source.kind() == ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error),
+    }
+}
+
+fn events_updated_at(
+    previous_events_json: Option<&str>,
+    previous_import: Option<&Import>,
+    events_json: &str,
+    now: DateTime<Utc>,
+) -> DateTime<Utc> {
+    match (previous_events_json, previous_import) {
+        (Some(previous_events_json), Some(previous_import))
+            if previous_events_json == events_json =>
+        {
+            previous_import.events_updated_at
+        }
+        _ => now,
+    }
+}
+
+fn fix_url_year_segment(event: &mut Event, year: u32) -> Result<(), Box<dyn std::error::Error>> {
     if let Some(segments) = event.url.path_segments() {
         let segments: Vec<&str> = segments.collect();
         if !segments.is_empty() {
@@ -170,6 +213,70 @@ mod tests {
     #[test]
     fn test_parse_into_minutes_max_value() {
         assert_eq!((23 * 60) + 59, parse_into_minutes("23:59").unwrap());
+    }
+
+    const EARLIER: &str = "2026-12-01T09:00:00Z";
+    const NOW: &str = "2026-12-24T12:00:00Z";
+    const MISSING_EVENTS_PATH: &str = "no/such/events.json";
+    const MISSING_MODEL_DIR: &str = "no/such/model";
+    const A_DIRECTORY: &str = ".";
+
+    #[test]
+    fn test_read_previous_events_is_none_for_a_missing_file() {
+        assert!(
+            read_previous_events(Path::new(MISSING_EVENTS_PATH))
+                .unwrap()
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn test_read_previous_events_fails_for_a_directory() {
+        assert!(read_previous_events(Path::new(A_DIRECTORY)).is_err());
+    }
+
+    #[test]
+    fn test_load_previous_import_is_none_for_a_missing_file() {
+        assert!(
+            load_previous_import(Path::new(MISSING_MODEL_DIR))
+                .unwrap()
+                .is_none()
+        );
+    }
+
+    fn at(timestamp: &str) -> DateTime<Utc> {
+        timestamp.parse().unwrap()
+    }
+
+    #[test]
+    fn test_events_updated_at_keeps_previous_when_events_unchanged() {
+        let previous_import = Import {
+            events_updated_at: at(EARLIER),
+        };
+        assert_eq!(
+            at(EARLIER),
+            events_updated_at(Some("[1]"), Some(&previous_import), "[1]", at(NOW))
+        );
+    }
+
+    #[test]
+    fn test_events_updated_at_is_now_when_events_changed() {
+        let previous_import = Import {
+            events_updated_at: at(EARLIER),
+        };
+        assert_eq!(
+            at(NOW),
+            events_updated_at(Some("[1]"), Some(&previous_import), "[2]", at(NOW))
+        );
+    }
+
+    #[test]
+    fn test_events_updated_at_is_now_without_previous_import() {
+        assert_eq!(
+            at(NOW),
+            events_updated_at(Some("[1]"), None, "[1]", at(NOW))
+        );
+        assert_eq!(at(NOW), events_updated_at(None, None, "[1]", at(NOW)));
     }
 
     #[test]

@@ -1,11 +1,10 @@
 [package]
 name = "shared"
 version = "0.0.0"
-edition = "2021"
-
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+edition = "2024"
 
 [dependencies]
+thiserror = { workspace = true }
 nalgebra = { workspace = true }
 openai_dive = { workspace = true }
 log = { workspace = true }
@@ -16,7 +15,11 @@ indicatif = { workspace = true }
 chrono = { workspace = true }
 serde_json = { workspace = true }
 flate2 = { workspace = true }
+async-trait = { workspace = true }
 
 [dev-dependencies]
 tokio = { workspace = true }
 test_shared = { path = "../test_shared" }
+
+[lints]
+workspace = true

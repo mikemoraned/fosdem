@@ -14,11 +14,11 @@ use url::Url;
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
 struct Args {
-    /// input csv path
+    /// model directory, which holds the events
     #[arg(long)]
     model_dir: PathBuf,
 
-    /// where to to put slide text content
+    /// where to put slide text content
     #[arg(long)]
     slides: String,
 }
@@ -39,7 +39,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let events_path = args.model_dir.join("events").with_extension("json");
 
-    info!("Reading events from {} ... ", events_path.to_str().unwrap());
+    info!("Reading events from {} ... ", events_path.display());
     let reader = BufReader::new(File::open(events_path)?);
     let events: Vec<Event> = serde_json::from_reader(reader)?;
     println!("done ");

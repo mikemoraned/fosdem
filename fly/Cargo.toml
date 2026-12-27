@@ -1,9 +1,10 @@
 [package]
 name = "fly"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [dependencies]
+thiserror = { workspace = true }
 opentelemetry = { version = "0.33", features = ["trace", "metrics"] }
 opentelemetry_sdk = { version = "0.33", features = ["trace"] }
 opentelemetry-otlp = { version = "0.33", default-features = false, features = [
@@ -25,3 +26,6 @@ clap = { workspace = true }
 webapp = { path = "../webapp" }
 shared = { path = "../shared" }
 chrono = { workspace = true }
+
+[lints]
+workspace = true

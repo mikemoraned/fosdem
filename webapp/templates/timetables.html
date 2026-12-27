@@ -21,6 +21,14 @@
     section.compact table {
         font-size: x-small;
     }
+
+    .top-scroll {
+        overflow-x: auto;
+    }
+
+    .top-scroll div {
+        height: 1px;
+    }
 </style>
 <section class="section compact">
     <div class="column is-flex is-justify-content-flex-end">
@@ -38,13 +46,14 @@
                 <span>{{ timetable.day.format("%A, %B %e, %Y") }}</span>
             </span>
         </h2>
+        <div class="top-scroll"><div></div></div>
         <div class="table-container">
             <table class="table is-bordered is-narrow is-fullwidth highlight-bookmarked">
                 <thead>
                     <tr>
                         <th>Time</th>
                         {% for stream in timetable.unique_streams() %}
-                        {% if let planning::Stream::Room(room_name) = stream %}
+                        {% if let planning::timetable::Stream::Room(room_name) = stream %}
                         <th class="room"><a href="/room/{{ room_name }}/#{{ timetable.day.format("%a")|lower }}">
                                 {{ room_name }}
                             </a>
@@ -58,11 +67,11 @@
                     <tr>
                         <td>{{ slot.start.format("%H:%M") }}</td>
                         {% for stream in timetable.unique_streams() %}
-                        {% if let planning::Stream::Room(room_name) = stream %}
+                        {% if let planning::timetable::Stream::Room(room_name) = stream %}
                         {% match slot.overlaps.get(stream) %}
                         {% when Some with (overlap) %}
                         {% match overlap %}
-                        {% when planning::EventOverlap::Beginning { event, slot_coverage } %}
+                        {% when planning::timetable::EventOverlap::Beginning { event, slot_coverage } %}
                         <td rowspan="{{ slot_coverage }}">
                             <a href="/{{ event.id.year() }}/event/{{ event.id.event_in_year() }}/"
                                 title="{{ event.starting_time().format(" %H:%M") }}->{{
@@ -95,9 +104,9 @@
                                 </a>
                             </div>
                         </td>
-                        {% when planning::EventOverlap::Middle with (event) %}
+                        {% when planning::timetable::EventOverlap::Middle with (event) %}
                         {# Skip - covered by rowspan from Beginning #}
-                        {% when planning::EventOverlap::End with (event) %}
+                        {% when planning::timetable::EventOverlap::End with (event) %}
                         {# Skip - covered by rowspan from Beginning #}
                         {% endmatch %}
                         {% when None %}
@@ -118,6 +127,22 @@
         document.querySelectorAll('section').forEach(function (section) {
             section.classList.toggle('compact');
         });
+        this.closest('.container').classList.toggle('is-fluid');
+        resizeTopScrolls();
     });
+
+    // mirror each table's horizontal scrollbar at the top
+    function resizeTopScrolls() {
+        document.querySelectorAll('.top-scroll').forEach(function (topScroll) {
+            topScroll.firstElementChild.style.width = topScroll.nextElementSibling.scrollWidth + 'px';
+        });
+    }
+    document.querySelectorAll('.top-scroll').forEach(function (topScroll) {
+        const tableContainer = topScroll.nextElementSibling;
+        topScroll.addEventListener('scroll', function () { tableContainer.scrollLeft = topScroll.scrollLeft; });
+        tableContainer.addEventListener('scroll', function () { topScroll.scrollLeft = tableContainer.scrollLeft; });
+    });
+    window.addEventListener('resize', resizeTopScrolls);
+    resizeTopScrolls();
 </script>
 {% endblock %}

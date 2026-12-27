@@ -1,3 +1,4 @@
+use super::error::RouteError;
 use crate::filters;
 use crate::state::AppState;
 use askama::Template;
@@ -12,7 +13,7 @@ use shared::{model::Event, queryable::Queryable};
 struct RoomTemplate {
     room: RoomId,
     events: Vec<Event>,
-    current_event: Option<Event>, // TODO: remove this
+    current_event: Option<Event>,
     current_fosdem: shared::model::CurrentFosdem,
 }
 
@@ -23,8 +24,15 @@ pub struct RoomIdParam(String);
 pub async fn room(
     State(state): State<AppState>,
     Path(RoomIdParam(room_id)): Path<RoomIdParam>,
-) -> axum::response::Result<Html<String>> {
-    let all_events = state.queryable.load_all_events().await.unwrap();
+) -> Result<Html<String>, RouteError> {
+    let all_events = state
+        .queryable
+        .load_all_events()
+        .await
+        .map_err(RouteError::EventsLoadFailed)?;
+    if !all_events.iter().any(|e| e.room == room_id) {
+        return Err(RouteError::RoomNotFound(RoomId::new(room_id)));
+    }
     let mut events: Vec<Event> = all_events
         .into_iter()
         .filter(|e| e.room == room_id && e.year == state.current_fosdem.year)
@@ -37,6 +45,6 @@ pub async fn room(
         current_event: None,
         current_fosdem: state.current_fosdem.clone(),
     };
-    let html = page.render().unwrap();
+    let html = page.render()?;
     Ok(Html(html))
 }

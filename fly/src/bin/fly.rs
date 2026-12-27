@@ -1,17 +1,11 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
-use axum::{http::StatusCode, routing::get};
-use chrono::Utc;
 use clap::Parser;
 use fly::tracing::{init_opentelemetry_from_environment, init_safe_default_from_environment};
-use shared::env::load_secret;
+use shared::{env::load_secret, query_embedder::OpenAIQueryEmbedder};
 use tokio::net::TcpListener;
 use tracing::info;
 use webapp::router::{app_state, router};
-
-async fn health() -> StatusCode {
-    StatusCode::NO_CONTENT
-}
 
 /// start on fly.io
 #[derive(Parser, Debug)]
@@ -25,13 +19,17 @@ struct Args {
     #[arg(short, long, value_delimiter = ' ')]
     selectable_years: Vec<u32>,
 
-    /// path to directory where CSV files are kept
+    /// model directory, which holds the events and their embeddings
     #[arg(short, long)]
     model_dir: PathBuf,
 
-    /// include video content at path
+    /// serve video content
+    #[arg(long, requires = "video_content_dir")]
+    include_video_content: bool,
+
+    /// path to video content directory
     #[arg(long)]
-    include_video_content: Option<PathBuf>,
+    video_content_dir: Option<PathBuf>,
 
     /// path to blog posts directory
     #[arg(long)]
@@ -56,31 +54,63 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     "Failed to initialise Opentelemetry ('{:?}'), falling back to default",
                     e
                 );
-                init_safe_default_from_environment()?;
+                init_safe_default_from_environment();
             }
         }
     } else {
-        init_safe_default_from_environment()?;
+        init_safe_default_from_environment();
     }
 
     let openai_api_key = load_secret("OPENAI_API_KEY")?;
+    let video_content_dir = if args.include_video_content {
+        args.video_content_dir
+    } else {
+        None
+    };
     let app_state = app_state(
-        &openai_api_key,
+        Box::new(OpenAIQueryEmbedder::new(&openai_api_key)),
         &args.model_dir,
-        &args.include_video_content,
+        &video_content_dir,
         &args.blog_content_dir,
         args.current_year,
         args.selectable_years,
-        Utc::now(),
     )
-    .await;
+    .await?;
 
-    let router = router(app_state).await;
-    let app = router.route("/health", get(health));
+    let app = router(app_state, Path::new("assets")).await;
 
     let listener = TcpListener::bind("0.0.0.0:8000").await?;
     info!("will listen on {:?}", listener);
     axum::serve(listener, app).await?;
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use clap::error::ErrorKind;
+
+    use super::*;
+
+    const BINARY_NAME: &str = "fly";
+    const CURRENT_YEAR: &str = "2027";
+    const MODEL_DIR: &str = "model";
+    const BLOG_CONTENT_DIR: &str = "posts";
+
+    #[test]
+    fn test_include_video_content_requires_a_directory() {
+        let error = Args::try_parse_from([
+            BINARY_NAME,
+            "--current-year",
+            CURRENT_YEAR,
+            "--model-dir",
+            MODEL_DIR,
+            "--blog-content-dir",
+            BLOG_CONTENT_DIR,
+            "--include-video-content",
+        ])
+        .unwrap_err();
+
+        assert_eq!(error.kind(), ErrorKind::MissingRequiredArgument);
+    }
 }

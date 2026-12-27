@@ -1,10 +1,17 @@
-use std::{path::PathBuf, sync::Arc};
+use std::{
+    path::{Path, PathBuf},
+    sync::Arc,
+};
 
-use ::blog::BlogIndex;
-use axum::{http::Method, routing::get, Router};
-use chrono::{DateTime, Utc};
-use content::video_index::VideoIndex;
-use shared::inmemory_openai::InMemoryOpenAIQueryable;
+use ::blog::{BlogError, BlogIndex};
+use axum::{Router, http::Method, routing::get};
+use content::video_index::{VideoIndex, VideoIndexError};
+use shared::{
+    inmemory_openai::{InMemoryOpenAIQueryable, LoadError},
+    model::{Import, ImportError},
+    query_embedder::QueryEmbedder,
+};
+use thiserror::Error;
 use tower_http::{
     cors::{Any, CorsLayer},
     services::ServeDir,
@@ -15,51 +22,61 @@ use crate::state::AppState;
 mod base_url;
 mod blog;
 mod bookmark;
+mod error;
 mod event;
+mod health;
 mod index;
+mod robots;
 mod room;
 mod search;
 mod sitemap;
 mod timetable;
 mod video;
 
+#[derive(Debug, Error)]
+pub enum AppStateError {
+    #[error(transparent)]
+    Events(#[from] LoadError),
+    #[error(transparent)]
+    VideoIndex(#[from] VideoIndexError),
+    #[error(transparent)]
+    Import(#[from] ImportError),
+    #[error(transparent)]
+    Blog(#[from] BlogError),
+}
+
 pub async fn app_state(
-    openai_api_key: &str,
-    model_dir: &std::path::Path,
+    query_embedder: Box<dyn QueryEmbedder>,
+    model_dir: &Path,
     video_content_dir: &Option<PathBuf>,
-    blog_content_dir: &std::path::Path,
+    blog_content_dir: &Path,
     current_year: u32,
     selectable_years: Vec<u32>,
-    started_at: DateTime<Utc>,
-) -> AppState {
-    AppState {
-        queryable: Arc::new(
-            InMemoryOpenAIQueryable::connect(model_dir, openai_api_key)
-                .await
-                .unwrap(),
-        ),
-        video_index: Arc::new(if let Some(base_path) = video_content_dir {
-            VideoIndex::from_content_area(base_path).unwrap()
-        } else {
-            VideoIndex::empty_index()
+) -> Result<AppState, AppStateError> {
+    Ok(AppState {
+        queryable: Arc::new(InMemoryOpenAIQueryable::connect(model_dir, query_embedder).await?),
+        video_index: Arc::new(match video_content_dir {
+            Some(base_path) => VideoIndex::from_content_area(base_path)?,
+            None => VideoIndex::empty_index(),
         }),
         current_fosdem: shared::model::CurrentFosdem {
             year: current_year,
             selectable_years,
-            updated_at: started_at,
+            events_updated_at: Import::load(model_dir)?.events_updated_at,
         },
-        blog_index: Arc::new(BlogIndex::load_from_dir(blog_content_dir).unwrap()),
-    }
+        blog_index: Arc::new(BlogIndex::load_from_dir(blog_content_dir)?),
+    })
 }
 
-pub async fn router(state: AppState) -> Router {
+pub async fn router(state: AppState, assets_dir: &Path) -> Router {
     let cors = CorsLayer::new()
         .allow_methods([Method::GET])
-        // allow requests from any origin
         .allow_origin(Any);
 
     Router::new()
         .route("/", get(index::index))
+        .route("/health", get(health::health))
+        .route("/robots.txt", get(robots::robots))
         .route("/sitemap.xml", get(sitemap::sitemap))
         .route("/rss.xml", get(blog::rss_feed))
         .route("/blog/", get(blog::blog_list))
@@ -77,6 +94,6 @@ pub async fn router(state: AppState) -> Router {
             get(video::event_video_webvtt),
         )
         .layer(cors)
-        .nest_service("/assets", ServeDir::new("assets"))
+        .nest_service("/assets", ServeDir::new(assets_dir))
         .with_state(state)
 }

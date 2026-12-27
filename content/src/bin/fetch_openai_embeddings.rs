@@ -28,26 +28,29 @@ struct Args {
     #[arg(long)]
     model_dir: PathBuf,
 
-    /// timeout for embedding requests in seconds
-    #[arg(long, value_parser = parse_seconds_duration, default_value = "30")]
+    /// timeout for each embedding request, such as 2m
+    #[arg(long, value_parser = humantime::parse_duration, default_value = "30s")]
     timeout: Duration,
 
     /// maximum number of retries for embedding requests
     #[arg(long, default_value = "5")]
     retries: u32,
 
-    /// include slide content at path
-    #[arg(long)]
-    include_slide_content: Option<PathBuf>,
+    /// include slide content in each event's embedding
+    #[arg(long, requires = "slide_content_dir")]
+    include_slide_content: bool,
 
-    /// include video content at path
+    /// path to slide content directory
     #[arg(long)]
-    include_video_content: Option<PathBuf>,
-}
+    slide_content_dir: Option<PathBuf>,
 
-fn parse_seconds_duration(arg: &str) -> Result<std::time::Duration, std::num::ParseIntError> {
-    let seconds = arg.parse()?;
-    Ok(std::time::Duration::from_secs(seconds))
+    /// include video content in each event's embedding
+    #[arg(long, requires = "video_content_dir")]
+    include_video_content: bool,
+
+    /// path to video content directory
+    #[arg(long)]
+    video_content_dir: Option<PathBuf>,
 }
 
 #[tokio::main]
@@ -69,12 +72,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let events_path = args.model_dir.join("events").with_extension("json");
 
-    info!("Reading events from {} ... ", events_path.to_str().unwrap());
+    info!("Reading events from {} ... ", events_path.display());
     let reader = BufReader::new(File::open(events_path)?);
     let events: Vec<Event> = serde_json::from_reader(reader)?;
 
     let mut slide_content_for_event: HashMap<model::EventId, String> = HashMap::new();
-    if let Some(base_path) = args.include_slide_content {
+    if args.include_slide_content
+        && let Some(base_path) = args.slide_content_dir
+    {
         info!("Fetching slide content from {:?} ... ", base_path);
         let mut slide_content_count = 0;
         for event in events.iter() {
@@ -90,7 +95,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         info!("Read {} events with slide content ", slide_content_count);
     }
 
-    let video_index = if let Some(base_path) = args.include_video_content {
+    let video_index = if args.include_video_content
+        && let Some(base_path) = args.video_content_dir
+    {
         VideoIndex::from_content_area(&base_path)?
     } else {
         VideoIndex::empty_index()
@@ -100,7 +107,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     info!(
         "Looking up and writing embeddings to {} ... ",
-        embedding_path.to_str().unwrap()
+        embedding_path.display()
     );
     let mut embeddings = vec![];
     let progress = progress_bar(events.len() as u64);
@@ -157,7 +164,7 @@ async fn get_embedding(
         writeln!(preferred_input, "Subtitles:{}", block_content.join("\n"))?;
     }
 
-    let trimmed_input = trim_input(&preferred_input);
+    let trimmed_input = trim_input(&preferred_input)?;
 
     let parameters = EmbeddingParameters {
         model: "text-embedding-ada-002".to_string(),
@@ -209,12 +216,63 @@ fn format_basic_input(event: &Event) -> String {
     lines.join("\n")
 }
 
-fn trim_input(input: &str) -> String {
+fn trim_input(input: &str) -> Result<String, Box<dyn std::error::Error>> {
     use tiktoken_rs::cl100k_base;
     let max_tokens = 8192 - 100;
-    let token_estimator = cl100k_base().unwrap();
+    let token_estimator = cl100k_base()?;
 
-    let tokens = token_estimator.split_by_token(input, false).unwrap();
+    let tokens = token_estimator.split_by_token(input, false)?;
     let trimmed: Vec<_> = tokens.into_iter().take(max_tokens).collect();
-    trimmed.join("")
+    Ok(trimmed.join(""))
+}
+
+#[cfg(test)]
+mod tests {
+    use clap::error::ErrorKind;
+
+    use super::*;
+
+    const BINARY_NAME: &str = "fetch_openai_embeddings";
+    const MODEL_DIR: &str = "model";
+
+    #[test]
+    fn test_timeout_reads_a_span() {
+        let args = Args::try_parse_from([BINARY_NAME, "--model-dir", MODEL_DIR, "--timeout", "2m"])
+            .unwrap();
+
+        assert_eq!(args.timeout, Duration::from_secs(2 * 60));
+    }
+
+    #[test]
+    fn test_timeout_defaults_to_30_seconds() {
+        let args = Args::try_parse_from([BINARY_NAME, "--model-dir", MODEL_DIR]).unwrap();
+
+        assert_eq!(args.timeout, Duration::from_secs(30));
+    }
+
+    #[test]
+    fn test_include_slide_content_requires_a_directory() {
+        let error = Args::try_parse_from([
+            BINARY_NAME,
+            "--model-dir",
+            MODEL_DIR,
+            "--include-slide-content",
+        ])
+        .unwrap_err();
+
+        assert_eq!(error.kind(), ErrorKind::MissingRequiredArgument);
+    }
+
+    #[test]
+    fn test_include_video_content_requires_a_directory() {
+        let error = Args::try_parse_from([
+            BINARY_NAME,
+            "--model-dir",
+            MODEL_DIR,
+            "--include-video-content",
+        ])
+        .unwrap_err();
+
+        assert_eq!(error.kind(), ErrorKind::MissingRequiredArgument);
+    }
 }

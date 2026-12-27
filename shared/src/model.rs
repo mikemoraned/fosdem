@@ -3,13 +3,49 @@ use nalgebra::DVector;
 use openai_dive::v1::resources::embedding::{EmbeddingOutput, EmbeddingResponse};
 use serde::{Deserialize, Serialize};
 use std::fmt::{Display, Formatter};
+use std::path::{Path, PathBuf};
+use thiserror::Error;
 use url::Url;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CurrentFosdem {
     pub year: u32,
     pub selectable_years: Vec<u32>,
-    pub updated_at: DateTime<Utc>,
+    pub events_updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
+pub struct Import {
+    pub events_updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Error)]
+pub enum ImportError {
+    #[error("failed to read {}", path.display())]
+    Read {
+        path: PathBuf,
+        source: std::io::Error,
+    },
+    #[error("failed to parse {}", path.display())]
+    Parse {
+        path: PathBuf,
+        source: serde_json::Error,
+    },
+}
+
+impl Import {
+    pub fn path(model_dir: &Path) -> PathBuf {
+        model_dir.join("import").with_extension("json")
+    }
+
+    pub fn load(model_dir: &Path) -> Result<Import, ImportError> {
+        let path = Import::path(model_dir);
+        let json = std::fs::read_to_string(&path).map_err(|source| ImportError::Read {
+            path: path.clone(),
+            source,
+        })?;
+        serde_json::from_str(&json).map_err(|source| ImportError::Parse { path, source })
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -45,7 +81,7 @@ impl Display for EventId {
     }
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
 pub struct Event {
     pub id: EventId,
     pub guid: String,
@@ -82,39 +118,24 @@ impl Display for PersonId {
     }
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
 pub struct Person {
     pub id: PersonId,
     pub name: String,
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
 pub struct Link {
     pub url: Url,
     pub name: String,
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
-pub struct RoomId(String); // TODO: use RoomId instead of String in Event
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
+pub struct RoomId(String);
 
 impl RoomId {
     pub fn new(id: String) -> RoomId {
         RoomId(id)
-    }
-
-    pub fn nav_url(&self) -> Url {
-        let location_base_url = Url::parse("https://nav.fosdem.org/l/").unwrap();
-        location_base_url.join(&self.nav_room()).unwrap()
-    }
-
-    pub fn nav_room(&self) -> String {
-        if self.0.contains(' ') {
-            let parts: Vec<_> = self.0.split(' ').collect();
-            let start = parts[0];
-            start.to_lowercase().replace('.', "")
-        } else {
-            self.0.to_lowercase().replace('.', "")
-        }
     }
 }
 
@@ -131,38 +152,6 @@ impl Event {
 
     pub fn ending_time(&self) -> NaiveDateTime {
         self.starting_time() + Duration::minutes(self.duration.into())
-    }
-
-    pub fn sojourner_url(&self) -> Url {
-        let base_url =
-            Url::parse(format!("https://fosdem.sojourner.rocks/{}/event/", self.year).as_str())
-                .unwrap();
-        base_url.join(&self.guid.to_string()).unwrap()
-    }
-
-    pub fn nav_url(&self, current_event: &Option<Event>) -> Url {
-        match current_event {
-            Some(event) => Url::parse(&format!(
-                "https://nav.fosdem.org/r/{}/{}",
-                event.nav_room(),
-                self.nav_room()
-            ))
-            .unwrap(),
-            None => {
-                let location_base_url = Url::parse("https://nav.fosdem.org/l/").unwrap();
-                location_base_url.join(&self.nav_room()).unwrap()
-            }
-        }
-    }
-
-    pub fn nav_room(&self) -> String {
-        if self.room.contains(' ') {
-            let parts: Vec<_> = self.room.split(' ').collect();
-            let start = parts[0];
-            start.to_lowercase().replace('.', "")
-        } else {
-            self.room.to_lowercase().replace('.', "")
-        }
     }
 
     pub fn mp4_video_link(&self) -> Option<Url> {
@@ -185,22 +174,24 @@ impl Event {
 
 pub type OpenAIVector = DVector<f64>;
 
-#[derive(Debug, Clone, Deserialize, Serialize)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
 pub struct OpenAIEmbedding {
     pub title: String,
     pub embedding: OpenAIVector,
 }
 
+#[derive(Debug, Error)]
+#[error("an embedding encoded as base64 is not supported")]
+pub struct UnsupportedEncoding;
+
 impl OpenAIEmbedding {
     pub fn embedding_from_response(
         response: &EmbeddingResponse,
-    ) -> Result<OpenAIVector, Box<dyn std::error::Error>> {
+    ) -> Result<OpenAIVector, UnsupportedEncoding> {
         let output = response.data[0].embedding.clone();
         match output {
             EmbeddingOutput::Float(parts) => Ok(OpenAIVector::from(parts)),
-            EmbeddingOutput::Base64(base64) => {
-                Err(format!("Base64 encoding not supported: {}", base64).into())
-            }
+            EmbeddingOutput::Base64(_) => Err(UnsupportedEncoding),
         }
     }
 }

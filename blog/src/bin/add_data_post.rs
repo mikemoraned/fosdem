@@ -2,7 +2,7 @@ use std::path::PathBuf;
 
 use chrono::Utc;
 use clap::Parser;
-use shared::{env::load_secret, inmemory_openai::InMemoryOpenAIQueryable, summary::load_summary};
+use shared::{inmemory_openai::load_events, summary::summarise};
 use tracing::info;
 
 #[derive(Parser, Debug)]
@@ -17,16 +17,12 @@ struct Args {
     blog_content_dir: PathBuf,
 }
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     tracing_subscriber::fmt::init();
 
     let args = Args::parse();
 
-    let openai_api_key = load_secret("OPENAI_API_KEY")?;
-    let queryable = InMemoryOpenAIQueryable::connect(&args.model_dir, &openai_api_key).await?;
-
-    let summary = load_summary(&queryable).await?;
+    let summary = summarise(&load_events(&args.model_dir)?);
 
     let today = Utc::now().format("%Y-%m-%d").to_string();
     let post_path = args.blog_content_dir.join(format!("{}.md", today));

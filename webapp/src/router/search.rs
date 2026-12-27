@@ -7,14 +7,15 @@ use axum::{
 };
 use axum_valid::Valid;
 
-use serde::{de, Deserialize, Deserializer};
+use serde::{Deserialize, Deserializer, de};
 use shared::model::{Event, SearchItem};
 use tracing::info;
 use validator::Validate;
 
+use super::error::RouteError;
 use crate::filters;
 use crate::state::AppState;
-use shared::queryable::Queryable;
+use shared::queryable::{Queryable, YearFilter};
 
 #[derive(Deserialize, Validate, Debug)]
 pub struct SearchParams {
@@ -48,7 +49,7 @@ struct SearchTemplate {
     year: Option<u32>,
     items: Vec<SearchItem>,
     has_videos: bool,
-    current_event: Option<Event>, // TODO: remove this
+    current_event: Option<Event>,
     current_fosdem: shared::model::CurrentFosdem,
 }
 
@@ -56,11 +57,11 @@ struct SearchTemplate {
 pub async fn search(
     State(state): State<AppState>,
     Valid(Query(params)): Valid<Query<SearchParams>>,
-) -> axum::response::Result<Html<String>> {
+) -> Result<Html<String>, RouteError> {
     info!("search params: {:?}", params);
     match state
         .queryable
-        .search(&params.q, params.limit, true, params.year)
+        .search(&params.q, params.limit, YearFilter::from(params.year))
         .await
     {
         Ok(items) => {
@@ -73,9 +74,9 @@ pub async fn search(
                 current_event: None,
                 current_fosdem: state.current_fosdem.clone(),
             };
-            let html = page.render().unwrap();
+            let html = page.render()?;
             Ok(Html(html))
         }
-        Err(_) => Err("search failed".into()),
+        Err(error) => Err(RouteError::SearchFailed(error)),
     }
 }
