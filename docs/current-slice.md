@@ -27,6 +27,10 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
   disallows `/*/random/`, a wildcard that [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309)
   defines. Each crawl of the route lands on a different event, and the sitemap already lists
   every event page.
+- **A test of the year filter repeats the pick.** 20 picks from `/2026/random/` each redirect
+  into 2026. 2026 holds 1,079 of the test data's 4,106 events, so 20 picks with no filter all
+  land in 2026 with a probability near 10⁻¹². A seeded generator gives one fixed pick, which the
+  filter's absence can leave unchanged.
 - **Each group writes its tests first, and commits only once they pass.** A test written first
   fails for the reason the group sets out to fix. A commit never holds a failing test, so the
   tests and the code that passes them land together.
@@ -51,6 +55,8 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 - [x] Add `RouteError::NoEventsInYear(u32)` in `webapp/src/router/error.rs`, mapped to `404`
 - [x] Register `/{year}/random/` in `webapp/src/router/mod.rs`
 - [x] Commit, once the route's tests pass
+- [x] Build the redirect's path from the picked event's `EventId`, and test that 20 picks from
+  `/2026/random/` all land in 2026
 
 #### Hidden from crawlers
 
@@ -69,5 +75,5 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 
 #### Wrap-up
 
-- [ ] Run `just test`
-- [ ] Run `just test_webapp`
+- [x] Run `just test`
+- [x] Run `just test_webapp`

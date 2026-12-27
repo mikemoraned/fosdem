@@ -27,7 +27,7 @@ pub async fn random(
 
     Ok(Redirect::temporary(&format!(
         "/{}/event/{}/",
-        year,
+        event.id.year(),
         event.id.event_in_year()
     )))
 }
