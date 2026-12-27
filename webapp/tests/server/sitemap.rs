@@ -2,6 +2,9 @@ use axum::http::StatusCode;
 
 use crate::support::{app, get};
 
+const RANDOM_PATH_FRAGMENT: &str = "/random/";
+const DISALLOW_RANDOM: &str = "Disallow: /*/random/";
+
 #[tokio::test]
 async fn test_sitemap_exists() {
     let reply = get(&app().await, "/sitemap.xml").await;
@@ -31,4 +34,20 @@ async fn test_robots_txt_points_to_sitemap() {
             .text()
             .contains("Sitemap: http://localhost/sitemap.xml")
     );
+}
+
+#[tokio::test]
+async fn test_robots_txt_disallows_random() {
+    let reply = get(&app().await, "/robots.txt").await;
+
+    assert_eq!(reply.status, StatusCode::OK);
+    assert!(reply.text().contains(DISALLOW_RANDOM));
+}
+
+#[tokio::test]
+async fn test_sitemap_holds_no_random_url() {
+    let reply = get(&app().await, "/sitemap.xml").await;
+
+    assert_eq!(reply.status, StatusCode::OK);
+    assert!(!reply.text().contains(RANDOM_PATH_FRAGMENT));
 }

@@ -6,6 +6,7 @@
 
 mod events;
 mod pages;
+mod random;
 mod rooms;
 mod search;
 mod sitemap;

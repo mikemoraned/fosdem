@@ -22,6 +22,8 @@ pub enum RouteError {
     RelatedEventsFailed(#[source] QueryError),
     #[error("failed to load the events")]
     EventsLoadFailed(#[source] QueryError),
+    #[error("no events in {0}")]
+    NoEventsInYear(u32),
     #[error("no room {0}")]
     RoomNotFound(RoomId),
     #[error("search failed")]
@@ -38,7 +40,9 @@ impl IntoResponse for RouteError {
     fn into_response(self) -> Response {
         let status = match &self {
             RouteError::HostNotAllowed(_) => StatusCode::BAD_REQUEST,
-            RouteError::EventNotFound(_) | RouteError::RoomNotFound(_) => StatusCode::NOT_FOUND,
+            RouteError::EventNotFound(_)
+            | RouteError::NoEventsInYear(_)
+            | RouteError::RoomNotFound(_) => StatusCode::NOT_FOUND,
             RouteError::EventLookupFailed(_)
             | RouteError::RelatedEventsFailed(_)
             | RouteError::EventsLoadFailed(_)

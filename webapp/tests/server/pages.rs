@@ -2,6 +2,9 @@ use axum::http::StatusCode;
 
 use crate::support::{app, get};
 
+const RANDOM_2027_HREF: &str = "href=\"/2027/random/\"";
+const RANDOM_2027_INTRODUCTION_LINK: &str = "<a href=\"/2027/random/\">pick one at random</a>";
+
 #[tokio::test]
 async fn test_homepage_exists() {
     let reply = get(&app().await, "/").await;
@@ -27,6 +30,22 @@ async fn test_homepage_contains_expected_content() {
         ),
         "footer"
     );
+}
+
+#[tokio::test]
+async fn test_homepage_introduction_links_to_a_random_pick() {
+    let reply = get(&app().await, "/").await;
+
+    assert_eq!(reply.status, StatusCode::OK);
+    assert!(reply.text().contains(RANDOM_2027_INTRODUCTION_LINK));
+}
+
+#[tokio::test]
+async fn test_navbar_links_to_a_random_pick() {
+    let reply = get(&app().await, "/blog/").await;
+
+    assert_eq!(reply.status, StatusCode::OK);
+    assert!(reply.text().contains(RANDOM_2027_HREF));
 }
 
 fn assert_generic_timetable_content(body: &str) {

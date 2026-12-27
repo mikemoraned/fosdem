@@ -7,12 +7,6 @@
 The site serves FOSDEM 2027. It holds the 2027 schedule, runs on current libraries, and is ready
 for the weekend of the conference.
 
-## Slice: a random pick
-
-### Target
-
-An "I'm feeling lucky" or "spin the wheel" choice that picks an event at random.
-
 ## Slice: Rust 1.101.0
 
 ### Target
