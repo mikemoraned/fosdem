@@ -23,6 +23,26 @@ The builder copies `rust-toolchain.toml` into the image, so the two move togethe
 
 # Unassigned
 
+## Slice: switch to LanceDB for event and embedding storage
+
+### Target
+
+We have a bunch of home-grown ways to store embeddings and events which we'd be better replacing with something more off-the-shelf and designed for this use-case. [LanceDB](https://www.lancedb.com) is one such choice we should try.
+
+We should leverage this to make computing summaries easier and nicer e.g. the data blog post should be able to more easily calculate counts, and also show diffs i.e. which events / rooms / whatever actually changed in each data update.
+
+### Straw Man
+
+This is also an opportunity to get rid of the other cruft, like the bespok OpenAI coupling. So, if there are modern generic interfaces we can switch to, with swappable backends, then this is an opportunity, though we can move that to a different slice if it's too big.
+
+We probably also want to refactor into a hierarchy of traits, so we factor out what needs 1Password access for secrets. It also *maybe* is an opportunity to switch to an embeddable model, if it's small enough, but again that's possibly too big for a single slice. However, we should make it more easier to reach. So, we should factor out the central database trait (which encapsulates event storage) from the Queryable trait which layers on top of this. We may want to ensure they are couple to the same embedding through the type system i.e. the embedding the database uses should be the same the Queryable uses.
+
+## Slice: make a local-first bookmarks system that works across device and across site
+
+### Target
+
+It would be really nice to have an extension that works in Safari and Chrome (Safari at least) which allows events to be bookmarked on the main fosdem site, and then see them in my site. Additionally, finally having a system that works across devices would be good. This still should be local first, but will need a generic sync backend that supports catch-up of devices, and also authentication/security, that is at least as strong enough to stop people accidentally reading each others bookmarks.
+
 ## Slice: prove planning's invariants
 
 ### Target
