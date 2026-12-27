@@ -45,3 +45,13 @@ The site is ready for FOSDEM 2027, and the code follows the rules that
   event that fills no slot is refused, not dropped.
 - Comments the rules do not keep became names, functions, or a README of the blog's post format.
 - The move to Rust 1.101.0 waits for its Docker image, in a slice of its own.
+
+## a random pick
+
+A visitor can ask for an event picked at random from one year. `/{year}/random/` redirects to a
+random event of that year, and a year with no events answers 404. The navbar's dice icon and a
+link in the home page's introduction lead to the current year's pick.
+
+- The pick is a temporary redirect to the existing event page, so it needs no JavaScript.
+- [`rand`](https://github.com/rust-random/rand) makes the pick, as a new dependency of the web app.
+- Crawlers stay away from the pick. `robots.txt` disallows it, and the sitemap leaves it out.
