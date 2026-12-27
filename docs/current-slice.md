@@ -8,6 +8,7 @@ Milestone: 2027
 - Remove `current_event` from the routes that do not need it.
 - Use `RoomId` instead of a `String` for an event's room.
 - Find related events through `InMemoryOpenAIQueryable`.
+- Give each event its own embedding.
 
 ### Decisions
 
@@ -22,6 +23,13 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
   data's 4,106 events share a title with another, such as "The state of Go" in each of four
   years. A lookup by title takes the first of them, so an event can list itself as related.
   Matching on title and year still fails where a title repeats within a year.
+- **An embedding names its event by `EventId`.** `embeddings.json.gz` holds a title and a vector
+  per event, and the loader takes the first vector whose title matches. The four "The state of
+  Go" events have four different vectors in the file, and all four load the 2024 one. 49 titles
+  repeat in the file. `OpenAIEmbedding` swaps `title` for `id`, `fetch_openai_embeddings` writes
+  the id, and the loader matches on it.
+- **The embeddings are fetched again from OpenAI, not migrated.** `just embeddings_next` writes
+  `embeddings.json.gz` from scratch, with each event's id.
 - **`Event::room` is a `RoomId`.** Serde writes a newtype struct as its inner string, so
   `events.json` keeps its format. `RoomId` gains `Ord` for the sort in `filters.rs`, and the room
   route takes a `RoomId` from its path in place of `RoomIdParam`.
@@ -48,6 +56,17 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
   `shared/src/inmemory_openai.rs`, for both `find_related_events` and `search`
 - [x] Replace `QueryError::NoEventTitled` with a variant that names the `EventId`
 - [x] Pass the event's id from `webapp/src/router/event.rs`
+- [x] Commit, once the tests pass
+
+#### Embeddings by id
+
+- [ ] Test in `shared/tests/integration_tests.rs` that the 2024 and 2027 "The state of Go" events,
+  1681 and 13462, are related at a distance above zero
+- [ ] Replace `OpenAIEmbedding::title` in `shared/src/model.rs` with an `id: EventId`
+- [ ] Write the event's id from `content/src/bin/fetch_openai_embeddings.rs`
+- [ ] Match each event to its embedding by id in `shared/src/inmemory_openai.rs`, and have
+  `LoadError::NoEmbedding` name the `EventId`
+- [ ] Fetch `shared/data/model/embeddings.json.gz` again with `just embeddings_next`
 - [ ] Commit, once the tests pass
 
 #### No current_event
