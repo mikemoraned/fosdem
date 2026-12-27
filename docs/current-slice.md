@@ -54,10 +54,10 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 
 #### Hidden from crawlers
 
-- [ ] Test in `webapp/tests/server/sitemap.rs` that `robots.txt` disallows `/*/random/`
-- [ ] Test there that the sitemap holds no `/random/` URL
-- [ ] Add `Disallow: /*/random/` in `webapp/src/router/robots.rs`
-- [ ] Commit, once these tests pass
+- [x] Test in `webapp/tests/server/sitemap.rs` that `robots.txt` disallows `/*/random/`
+- [x] Test there that the sitemap holds no `/random/` URL
+- [x] Add `Disallow: /*/random/` in `webapp/src/router/robots.rs`
+- [x] Commit, once these tests pass
 
 #### The links
 
