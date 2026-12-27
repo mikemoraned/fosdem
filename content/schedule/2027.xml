@@ -4298,7 +4298,7 @@ https://github.com/kulikov0/whitelist-bypass&lt;/p&gt;
         <track>Digital Dissident</track>
         <abstract>&lt;p&gt;Digital Self-Determination through Federated Nanoservers (DiSDeFeN) is a research project on small, salvaged, and federated servers in households and community spaces, with a special focus on usability, adoption, migration, maintenance and social reconfiguration.&lt;/p&gt;
 &lt;p&gt;This talk is an introduction to the research project as well as a call for collaboration with relevant projects and people.&lt;/p&gt;
-&lt;p&gt;Although still in an early phase, we have initiated several strands of work to explore relevant software and topics, such as; a local-first naming system over LoRa networks in proximity, neighbourhood backups with ZFS and zrepl, distributed storage on old hardware, and a special attention to - and deployment of - relay services such as Iroh, Reticulum and Delta Chat.&lt;/p&gt;
+&lt;p&gt;Although still in an early phase, we have initiated several strands of work to explore relevant software and topics, such as; a local-first naming system over LoRa networks in proximity, neighbourhood backups with ZFS and zrepl, distributed storage on old hardware, and a special attention to - and deployment of - relays such as Iroh relay, Nostr relay, Reticulum transport, and chatmail relay (Delta Chat).&lt;/p&gt;
 &lt;p&gt;Self- and community-hosting also shifts the landscape of risks, threat models, moderation, and other social factors. We will examine these inevitable questions through our upcoming in-situ deployments and follow-up interviews, aiming to create a solidarity-based twofold feedback loop between laypeople and established server collectives.&lt;/p&gt;
 </abstract>
         <persons>
@@ -7997,24 +7997,6 @@ Code: https://github.com/rboudrouss/rocq-web, https://github.com/rboudrouss/mops
         <links>
         </links>
       </event>
-      <event id="12774" guid="b3917c1e-1cab-5b2f-b675-1561828c95ec">
-        <start>18:35</start>
-        <duration>00:20</duration>
-        <slug>fosdem-2027-12774-inside-wgpu-and-naga-for-the-web-optimizing-webgpu-shaders-without-breaking-soundness</slug>
-        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-12774-inside-wgpu-and-naga-for-the-web-optimizing-webgpu-shaders-without-breaking-soundness/</url>
-        <title>Inside wgpu and Naga for the Web: Optimizing WebGPU Shaders Without Breaking Soundness</title>
-        <track>Browser and web platform</track>
-        <abstract>&lt;p&gt;WebGPU brings modern GPU compute and rendering to the web, but browsers have to uphold a strict memory-safety contract on top of unsafe native APIs like Vulkan, Metal, and D3D12. In Firefox, Servo, and Deno, that job falls to wgpu and its shader compiler, Naga. Native Rust GPU engines often disable Naga&apos;s runtime bounds checks in production because they trust their own shaders, while browsers never have that option for untrusted web content. As web graphics and on-device ML runtimes push heavier compute shaders through the browser, optimizing safety checks without introducing security bugs has become a core browser-engine problem.&lt;/p&gt;
-&lt;p&gt;This talk introduces how wgpu and Naga fit into the browser WebGPU stack, how compiler optimizations are being developed for them, and why browser integration and cross-backend soundness make those optimizations much trickier than they first appear. Using our work on static bounds-check elision in Naga as a concrete case study, I will walk through how backend differences across Vulkan, Metal, and D3D12 affect safety policies, how subtle semantics like fragment &lt;code&gt;discard&lt;/code&gt; and helper invocations can turn a seemingly safe proof into an out-of-bounds read risk across targets, and what real web and ML workloads (including ONNX Runtime Web and WebLLM) reveal about where wgpu&apos;s compiler needs to go next.&lt;/p&gt;
-</abstract>
-        <persons>
-          <person id="1523843116">Bhuvan B</person>
-        </persons>
-        <attachments>
-        </attachments>
-        <links>
-        </links>
-      </event>
     </room>
     <room name="UB2.252A (Lameere)">
       <event id="13162" guid="8e043aeb-b1b0-5e08-a1a2-a97766f97f79">
@@ -8153,6 +8135,7 @@ https://github.com/alpha-omega-security/scrutineer&lt;/p&gt;
 </abstract>
         <persons>
           <person id="1707590422">Michael Winser</person>
+          <person id="1623978488">Volker Dusch</person>
         </persons>
         <attachments>
         </attachments>
@@ -17257,32 +17240,6 @@ https://tripletrail.eu/&lt;/p&gt;
 </abstract>
         <persons>
           <person id="474651228">Fabio Baltieri</person>
-        </persons>
-        <attachments>
-        </attachments>
-        <links>
-        </links>
-      </event>
-      <event id="13308" guid="65b5b1cf-bb58-556a-ad89-8b12a19ee12d">
-        <start>10:35</start>
-        <duration>00:10</duration>
-        <slug>fosdem-2027-13308-booting-rtems-on-arm-with-clang-lld</slug>
-        <url>https://fosdem.org/2027/schedule/event/fosdem-2027-13308-booting-rtems-on-arm-with-clang-lld/</url>
-        <title>Booting RTEMS on Arm with Clang, LLD</title>
-        <track>Embedded &amp; Resource-Constrained OS</track>
-        <abstract>&lt;p&gt;I built an experimental arm-rtems7 toolchain with Clang, LLD, Newlib, and compiler-rt, and used it to boot RTEMS Hello World in QEMU.&lt;/p&gt;
-&lt;p&gt;Two things tripped me up. The Newlib build was using the Arm compiler for utilities that needed to run on my build machine. Later, in my RTEMS build, -fuse-ld=lld didn&apos;t make it to the final link. I&apos;ll show how I tracked down both problems, then boot the resulting binary. If you&apos;re trying Clang on another RTOS, I&apos;ll show two checks you can take back to your own build: which compiler builds the host tools, and which linker actually runs.&lt;/p&gt;
-&lt;p&gt;Projects and references:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;RTEMS: https://gitlab.rtems.org/rtems/rtos/rtems&lt;/li&gt;
-&lt;li&gt;RTEMS Source Builder (RSB): https://gitlab.rtems.org/rtems/tools/rtems-source-builder&lt;/li&gt;
-&lt;li&gt;RTEMS LLVM RSB tracking issue: https://gitlab.rtems.org/rtems/programs/gsoc/-/issues/56&lt;/li&gt;
-&lt;li&gt;LLVM Project: https://llvm.org/&lt;/li&gt;
-&lt;li&gt;Newlib: https://sourceware.org/newlib/&lt;/li&gt;
-&lt;/ul&gt;
-</abstract>
-        <persons>
-          <person id="1523843116">Bhuvan B</person>
         </persons>
         <attachments>
         </attachments>

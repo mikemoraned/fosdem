@@ -180888,7 +180888,7 @@
     "title": "Digital Self-Determination through Federated Nanoservers, or; Community-Oriented Servers for Civil Society",
     "slug": "fosdem-2027-13600-digital-self-determination-through-federated-nanoservers-or-community-oriented-servers-for-civil-society",
     "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-13600-digital-self-determination-through-federated-nanoservers-or-community-oriented-servers-for-civil-society/",
-    "abstract": "<p>Digital Self-Determination through Federated Nanoservers (DiSDeFeN) is a research project on small, salvaged, and federated servers in households and community spaces, with a special focus on usability, adoption, migration, maintenance and social reconfiguration.</p>\n<p>This talk is an introduction to the research project as well as a call for collaboration with relevant projects and people.</p>\n<p>Although still in an early phase, we have initiated several strands of work to explore relevant software and topics, such as; a local-first naming system over LoRa networks in proximity, neighbourhood backups with ZFS and zrepl, distributed storage on old hardware, and a special attention to - and deployment of - relay services such as Iroh, Reticulum and Delta Chat.</p>\n<p>Self- and community-hosting also shifts the landscape of risks, threat models, moderation, and other social factors. We will examine these inevitable questions through our upcoming in-situ deployments and follow-up interviews, aiming to create a solidarity-based twofold feedback loop between laypeople and established server collectives.</p>\n",
+    "abstract": "<p>Digital Self-Determination through Federated Nanoservers (DiSDeFeN) is a research project on small, salvaged, and federated servers in households and community spaces, with a special focus on usability, adoption, migration, maintenance and social reconfiguration.</p>\n<p>This talk is an introduction to the research project as well as a call for collaboration with relevant projects and people.</p>\n<p>Although still in an early phase, we have initiated several strands of work to explore relevant software and topics, such as; a local-first naming system over LoRa networks in proximity, neighbourhood backups with ZFS and zrepl, distributed storage on old hardware, and a special attention to - and deployment of - relays such as Iroh relay, Nostr relay, Reticulum transport, and chatmail relay (Delta Chat).</p>\n<p>Self- and community-hosting also shifts the landscape of risks, threat models, moderation, and other social factors. We will examine these inevitable questions through our upcoming in-situ deployments and follow-up interviews, aiming to create a solidarity-based twofold feedback loop between laypeople and established server collectives.</p>\n",
     "slides": [],
     "presenters": [
       {
@@ -185959,34 +185959,6 @@
   {
     "id": {
       "year": 2027,
-      "id": 12774
-    },
-    "guid": "b3917c1e-1cab-5b2f-b675-1561828c95ec",
-    "year": 2027,
-    "date": "2027-01-30",
-    "start": "18:35:00",
-    "duration": 20,
-    "room": "UB2.147",
-    "track": "Browser and web platform",
-    "title": "Inside wgpu and Naga for the Web: Optimizing WebGPU Shaders Without Breaking Soundness",
-    "slug": "fosdem-2027-12774-inside-wgpu-and-naga-for-the-web-optimizing-webgpu-shaders-without-breaking-soundness",
-    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-12774-inside-wgpu-and-naga-for-the-web-optimizing-webgpu-shaders-without-breaking-soundness/",
-    "abstract": "<p>WebGPU brings modern GPU compute and rendering to the web, but browsers have to uphold a strict memory-safety contract on top of unsafe native APIs like Vulkan, Metal, and D3D12. In Firefox, Servo, and Deno, that job falls to wgpu and its shader compiler, Naga. Native Rust GPU engines often disable Naga's runtime bounds checks in production because they trust their own shaders, while browsers never have that option for untrusted web content. As web graphics and on-device ML runtimes push heavier compute shaders through the browser, optimizing safety checks without introducing security bugs has become a core browser-engine problem.</p>\n<p>This talk introduces how wgpu and Naga fit into the browser WebGPU stack, how compiler optimizations are being developed for them, and why browser integration and cross-backend soundness make those optimizations much trickier than they first appear. Using our work on static bounds-check elision in Naga as a concrete case study, I will walk through how backend differences across Vulkan, Metal, and D3D12 affect safety policies, how subtle semantics like fragment <code>discard</code> and helper invocations can turn a seemingly safe proof into an out-of-bounds read risk across targets, and what real web and ML workloads (including ONNX Runtime Web and WebLLM) reveal about where wgpu's compiler needs to go next.</p>\n",
-    "slides": [],
-    "presenters": [
-      {
-        "id": {
-          "year": 2027,
-          "id": 1523843116
-        },
-        "name": "Bhuvan B"
-      }
-    ],
-    "links": []
-  },
-  {
-    "id": {
-      "year": 2027,
       "id": 13162
     },
     "guid": "8e043aeb-b1b0-5e08-a1a2-a97766f97f79",
@@ -186176,6 +186148,13 @@
           "id": 1707590422
         },
         "name": "Michael Winser"
+      },
+      {
+        "id": {
+          "year": 2027,
+          "id": 1623978488
+        },
+        "name": "Volker Dusch"
       }
     ],
     "links": []
@@ -198458,34 +198437,6 @@
           "id": 474651228
         },
         "name": "Fabio Baltieri"
-      }
-    ],
-    "links": []
-  },
-  {
-    "id": {
-      "year": 2027,
-      "id": 13308
-    },
-    "guid": "65b5b1cf-bb58-556a-ad89-8b12a19ee12d",
-    "year": 2027,
-    "date": "2027-01-31",
-    "start": "10:35:00",
-    "duration": 10,
-    "room": "K.4.201",
-    "track": "Embedded & Resource-Constrained OS",
-    "title": "Booting RTEMS on Arm with Clang, LLD",
-    "slug": "fosdem-2027-13308-booting-rtems-on-arm-with-clang-lld",
-    "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-13308-booting-rtems-on-arm-with-clang-lld/",
-    "abstract": "<p>I built an experimental arm-rtems7 toolchain with Clang, LLD, Newlib, and compiler-rt, and used it to boot RTEMS Hello World in QEMU.</p>\n<p>Two things tripped me up. The Newlib build was using the Arm compiler for utilities that needed to run on my build machine. Later, in my RTEMS build, -fuse-ld=lld didn't make it to the final link. I'll show how I tracked down both problems, then boot the resulting binary. If you're trying Clang on another RTOS, I'll show two checks you can take back to your own build: which compiler builds the host tools, and which linker actually runs.</p>\n<p>Projects and references:</p>\n<ul>\n<li>RTEMS: https://gitlab.rtems.org/rtems/rtos/rtems</li>\n<li>RTEMS Source Builder (RSB): https://gitlab.rtems.org/rtems/tools/rtems-source-builder</li>\n<li>RTEMS LLVM RSB tracking issue: https://gitlab.rtems.org/rtems/programs/gsoc/-/issues/56</li>\n<li>LLVM Project: https://llvm.org/</li>\n<li>Newlib: https://sourceware.org/newlib/</li>\n</ul>\n",
-    "slides": [],
-    "presenters": [
-      {
-        "id": {
-          "year": 2027,
-          "id": 1523843116
-        },
-        "name": "Bhuvan B"
       }
     ],
     "links": []
