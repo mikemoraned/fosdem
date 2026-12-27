@@ -86,15 +86,6 @@ Upgrade the two libraries whose latest major versions their dependents cannot ye
   `ca-certificates`, for `opentelemetry-otlp`.
 - `validator` 0.21, once `axum-valid` supports it.
 
-## Slice: tidy the web app
-
-### Target
-
-- Switch the bookmarks CSS to [nested CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting).
-- Remove `current_event` from the routes that do not need it.
-- Use `RoomId` instead of a `String` for an event's room.
-- Find related events through `InMemoryOpenAIQueryable`.
-
 ## Slice: upgrade / tidy opentelemetry
 
 ### Target
