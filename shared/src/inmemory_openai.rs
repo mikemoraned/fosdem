@@ -152,11 +152,15 @@ impl InMemoryOpenAIQueryable {
     }
 }
 
+pub fn load_events(model_dir: &Path) -> Result<Vec<Event>, LoadError> {
+    parsing::parse_events(model_dir)
+}
+
 mod parsing {
     use std::{
         fs::File,
         io::{BufReader, Read},
-        path::Path,
+        path::{Path, PathBuf},
     };
 
     use flate2::read::GzDecoder;
@@ -166,8 +170,16 @@ mod parsing {
 
     use super::{EmbeddedEvent, LoadError};
 
+    pub fn parse_events(model_dir: &Path) -> Result<Vec<Event>, LoadError> {
+        parse_all_events(&events_path(model_dir))
+    }
+
+    fn events_path(model_dir: &Path) -> PathBuf {
+        model_dir.join("events").with_extension("json")
+    }
+
     pub fn parse_embedded_events(model_dir: &Path) -> Result<Vec<EmbeddedEvent>, LoadError> {
-        let events_path = model_dir.join("events").with_extension("json");
+        let events_path = events_path(model_dir);
         let events = parse_all_events(&events_path)?;
         let embeddings_path = model_dir.join("embeddings").with_extension("json.gz");
         let embeddings: Vec<OpenAIEmbedding> = parse_all_embeddings(&embeddings_path)?;

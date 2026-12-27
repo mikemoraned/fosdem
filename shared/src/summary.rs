@@ -2,10 +2,7 @@ use std::collections::{BTreeMap, HashSet};
 
 use chrono::Duration;
 
-use crate::{
-    model::PersonId,
-    queryable::{QueryError, Queryable},
-};
+use crate::model::{Event, PersonId};
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Summary {
@@ -24,9 +21,7 @@ pub struct DataSummary {
     pub by_year: BTreeMap<u32, Summary>,
 }
 
-pub async fn load_summary<Q: Queryable>(queryable: &Q) -> Result<DataSummary, QueryError> {
-    let events = queryable.load_all_events().await?;
-
+pub fn summarise(events: &[Event]) -> DataSummary {
     let mut events_by_year: BTreeMap<u32, usize> = BTreeMap::new();
     let mut people_by_year: BTreeMap<u32, HashSet<PersonId>> = BTreeMap::new();
     let mut rooms_by_year: BTreeMap<u32, HashSet<String>> = BTreeMap::new();
@@ -84,47 +79,15 @@ pub async fn load_summary<Q: Queryable>(queryable: &Q) -> Result<DataSummary, Qu
         );
     }
 
-    Ok(DataSummary { by_year })
+    DataSummary { by_year }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model::{Event, EventId, Link, Person, PersonId};
+    use crate::model::{EventId, Link, Person};
     use chrono::NaiveDate;
     use url::Url;
-
-    struct TestQueryable {
-        events: Vec<Event>,
-    }
-
-    impl crate::queryable::Queryable for TestQueryable {
-        async fn load_all_events(&self) -> Result<Vec<Event>, QueryError> {
-            Ok(self.events.clone())
-        }
-
-        async fn find_event_by_id(&self, _: EventId) -> Result<Option<Event>, QueryError> {
-            unimplemented!()
-        }
-
-        async fn find_related_events(
-            &self,
-            _: &str,
-            _: u8,
-            _: crate::queryable::YearFilter,
-        ) -> Result<Vec<crate::model::SearchItem>, QueryError> {
-            unimplemented!()
-        }
-
-        async fn search(
-            &self,
-            _: &str,
-            _: u8,
-            _: crate::queryable::YearFilter,
-        ) -> Result<Vec<crate::model::SearchItem>, QueryError> {
-            unimplemented!()
-        }
-    }
 
     fn make_event(
         year: u32,
@@ -177,37 +140,33 @@ mod tests {
         }
     }
 
-    #[tokio::test]
-    async fn test_empty_summary() {
-        let queryable = TestQueryable { events: vec![] };
-        let summary = load_summary(&queryable).await.unwrap();
+    #[test]
+    fn test_empty_summary() {
+        let summary = summarise(&[]);
 
         assert!(summary.by_year.is_empty());
     }
 
-    #[tokio::test]
-    async fn test_single_year_summary() {
-        let queryable = TestQueryable {
-            events: vec![
-                make_event(
-                    2024,
-                    "Room1",
-                    "Track1",
-                    vec![PersonId::new(2024, 1)],
-                    vec![],
-                    vec![],
-                ),
-                make_event(
-                    2024,
-                    "Room2",
-                    "Track1",
-                    vec![PersonId::new(2024, 2)],
-                    vec![],
-                    vec![],
-                ),
-            ],
-        };
-        let summary = load_summary(&queryable).await.unwrap();
+    #[test]
+    fn test_single_year_summary() {
+        let summary = summarise(&[
+            make_event(
+                2024,
+                "Room1",
+                "Track1",
+                vec![PersonId::new(2024, 1)],
+                vec![],
+                vec![],
+            ),
+            make_event(
+                2024,
+                "Room2",
+                "Track1",
+                vec![PersonId::new(2024, 2)],
+                vec![],
+                vec![],
+            ),
+        ]);
 
         assert_eq!(summary.by_year.len(), 1);
         let year_2024 = summary.by_year.get(&2024).unwrap();
@@ -217,37 +176,34 @@ mod tests {
         assert_eq!(year_2024.tracks, 1);
     }
 
-    #[tokio::test]
-    async fn test_multi_year_summary() {
-        let queryable = TestQueryable {
-            events: vec![
-                make_event(
-                    2024,
-                    "Room1",
-                    "Track1",
-                    vec![PersonId::new(2024, 1)],
-                    vec![],
-                    vec![],
-                ),
-                make_event(
-                    2025,
-                    "Room1",
-                    "Track2",
-                    vec![PersonId::new(2025, 1)],
-                    vec![],
-                    vec![],
-                ),
-            ],
-        };
-        let summary = load_summary(&queryable).await.unwrap();
+    #[test]
+    fn test_multi_year_summary() {
+        let summary = summarise(&[
+            make_event(
+                2024,
+                "Room1",
+                "Track1",
+                vec![PersonId::new(2024, 1)],
+                vec![],
+                vec![],
+            ),
+            make_event(
+                2025,
+                "Room1",
+                "Track2",
+                vec![PersonId::new(2025, 1)],
+                vec![],
+                vec![],
+            ),
+        ]);
 
         assert_eq!(summary.by_year.len(), 2);
         assert_eq!(summary.by_year.get(&2024).unwrap().events, 1);
         assert_eq!(summary.by_year.get(&2025).unwrap().events, 1);
     }
 
-    #[tokio::test]
-    async fn test_videos_slides_links_counts() {
+    #[test]
+    fn test_videos_slides_links_counts() {
         const VIDEO_MINUTES: i64 = 30;
         let event_with_video = make_event(
             2024,
@@ -265,10 +221,7 @@ mod tests {
             vec![make_slide()],
             vec![make_link()],
         );
-        let queryable = TestQueryable {
-            events: vec![event_with_video, event_without_video],
-        };
-        let summary = load_summary(&queryable).await.unwrap();
+        let summary = summarise(&[event_with_video, event_without_video]);
 
         let year_2024 = summary.by_year.get(&2024).unwrap();
         assert_eq!(year_2024.videos, 1);
@@ -277,12 +230,9 @@ mod tests {
         assert_eq!(year_2024.links, 4);
     }
 
-    #[tokio::test]
-    async fn test_no_videos_slides_links() {
-        let queryable = TestQueryable {
-            events: vec![make_event(2024, "Room1", "Track1", vec![], vec![], vec![])],
-        };
-        let summary = load_summary(&queryable).await.unwrap();
+    #[test]
+    fn test_no_videos_slides_links() {
+        let summary = summarise(&[make_event(2024, "Room1", "Track1", vec![], vec![], vec![])]);
 
         let year_2024 = summary.by_year.get(&2024).unwrap();
         assert_eq!(year_2024.videos, 0);

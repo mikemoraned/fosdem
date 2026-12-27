@@ -1,6 +1,7 @@
 use askama::Template;
 use axum::{extract::State, response::Html};
-use shared::summary::{DataSummary, load_summary};
+use shared::queryable::Queryable;
+use shared::summary::{DataSummary, summarise};
 use tracing::error;
 
 use super::error::RouteError;
@@ -19,8 +20,11 @@ struct IndexTemplate<'a> {
 
 #[tracing::instrument(skip(state))]
 pub async fn index(State(state): State<AppState>) -> Result<Html<String>, RouteError> {
-    let summary = load_summary(state.queryable.as_ref())
+    let summary = state
+        .queryable
+        .load_all_events()
         .await
+        .map(|events| summarise(&events))
         .unwrap_or_else(|e| {
             error!("Failed to load summary: {}", e);
             DataSummary {

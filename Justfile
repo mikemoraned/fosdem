@@ -49,7 +49,7 @@ embeddings_next:
 
 bring_up_to_date: fetch_schedules import_schedules index_next
     cargo nextest run -p shared --test integration_tests
-    RUST_LOG=info op run --env-file=local.env -- cargo run --bin add_data_post --release -- --model-dir {{ model_dir }} --blog-content-dir {{ blog_content_dir }}
+    RUST_LOG=info cargo run --bin add_data_post --release -- --model-dir {{ model_dir }} --blog-content-dir {{ blog_content_dir }}
 
 webapp:
     RUST_LOG=debug op run --env-file=local.env -- cargo run --bin fly --release -- --model-dir {{ model_dir }} --blog-content-dir {{ blog_content_dir }} --current-year {{ current_year }} --selectable-years "{{ years }}"
