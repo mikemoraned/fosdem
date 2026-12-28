@@ -84,7 +84,7 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 - [x] Follow the change through `planning`'s `Stream::Room`, `shared/src/summary.rs`,
   `content/src/bin/import_events.rs`, `test_shared` and `webapp`
 - [x] Take a `RoomId` from the path in `webapp/src/router/room.rs`, and delete `RoomIdParam`
-- [ ] Commit, once the tests pass
+- [x] Commit, once the tests pass
 
 #### Nested bookmarks CSS
 
