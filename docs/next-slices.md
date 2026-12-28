@@ -13,6 +13,7 @@ for the weekend of the conference.
 
 `rust-toolchain.toml` and the `Dockerfile`'s builder image move from Rust 1.100.1 to 1.101.0,
 the stable release of 2026-12-22. On 2026-12-26, Docker Hub had no `rust:1.101.0-trixie` image.
+The builder copies `rust-toolchain.toml` into the image, so the two move together.
 
 ## Slice: a browser extension that bookmarks events on fosdem.org
 
@@ -29,7 +30,6 @@ device. This slice starts once that one is complete.
 An event's URL on fosdem.org carries its id. The slug of
 `https://fosdem.org/2027/schedule/event/fosdem-2027-13586-makerspace/` holds the id `13586`, from
 the year 2027.
-The builder copies `rust-toolchain.toml` into the image, so the two move together.
 
 # Unassigned
 
