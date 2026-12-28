@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 
 use chrono::{Duration, NaiveDate, NaiveTime};
-use shared::model::Event;
+use shared::model::{Event, RoomId};
 
 /// The events of one day, laid out in slots.
 ///
@@ -46,7 +46,7 @@ pub struct TimeSlot {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Stream {
-    Room(String),
+    Room(RoomId),
 }
 
 /// How an event fills one slot of its stream.
@@ -104,7 +104,7 @@ mod tests {
     }
 
     fn room(name: &str) -> Stream {
-        Stream::Room(name.to_string())
+        Stream::Room(RoomId::new(name.to_string()))
     }
 
     #[test]

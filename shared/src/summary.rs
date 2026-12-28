@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, HashSet};
 
 use chrono::Duration;
 
-use crate::model::{Event, PersonId};
+use crate::model::{Event, PersonId, RoomId};
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Summary {
@@ -24,7 +24,7 @@ pub struct DataSummary {
 pub fn summarise(events: &[Event]) -> DataSummary {
     let mut events_by_year: BTreeMap<u32, usize> = BTreeMap::new();
     let mut people_by_year: BTreeMap<u32, HashSet<PersonId>> = BTreeMap::new();
-    let mut rooms_by_year: BTreeMap<u32, HashSet<String>> = BTreeMap::new();
+    let mut rooms_by_year: BTreeMap<u32, HashSet<RoomId>> = BTreeMap::new();
     let mut tracks_by_year: BTreeMap<u32, HashSet<String>> = BTreeMap::new();
     let mut videos_by_year: BTreeMap<u32, usize> = BTreeMap::new();
     let mut video_duration_by_year: BTreeMap<u32, Duration> = BTreeMap::new();
@@ -104,7 +104,7 @@ mod tests {
             date: NaiveDate::from_ymd_opt(year as i32, 1, 1).unwrap(),
             start: chrono::NaiveTime::from_hms_opt(10, 0, 0).unwrap(),
             duration: 30,
-            room: room.to_string(),
+            room: RoomId::new(room.to_string()),
             track: track.to_string(),
             title: "Title".to_string(),
             slug: "slug".to_string(),

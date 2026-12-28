@@ -75,15 +75,15 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
   and `search.rs`, under `webapp/src/router/`
 - [x] Remove the `r/<from>/<to>` branch and the `current_event` argument from `nav_url` in
   `webapp/src/filters.rs`, and its use in `webapp/templates/components/event.html`
-- [ ] Commit, once the existing nav link test in `webapp/tests/server/events.rs` passes
+- [x] Commit, once the existing nav link test in `webapp/tests/server/events.rs` passes
 
 #### Rooms as RoomId
 
-- [ ] Test that `shared/data/model/events.json` round-trips unchanged through `Event`
-- [ ] Change `Event::room` in `shared/src/model.rs` to a `RoomId`, and derive `Ord` on `RoomId`
-- [ ] Follow the change through `planning`'s `Stream::Room`, `shared/src/summary.rs`,
+- [x] Test that `shared/data/model/events.json` round-trips unchanged through `Event`
+- [x] Change `Event::room` in `shared/src/model.rs` to a `RoomId`, and derive `Ord` on `RoomId`
+- [x] Follow the change through `planning`'s `Stream::Room`, `shared/src/summary.rs`,
   `content/src/bin/import_events.rs`, `test_shared` and `webapp`
-- [ ] Take a `RoomId` from the path in `webapp/src/router/room.rs`, and delete `RoomIdParam`
+- [x] Take a `RoomId` from the path in `webapp/src/router/room.rs`, and delete `RoomIdParam`
 - [ ] Commit, once the tests pass
 
 #### Nested bookmarks CSS

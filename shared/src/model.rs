@@ -89,7 +89,7 @@ pub struct Event {
     pub date: NaiveDate,
     pub start: NaiveTime,
     pub duration: u32,
-    pub room: String,
+    pub room: RoomId,
     pub track: String,
     pub title: String,
     pub slug: String,
@@ -130,7 +130,7 @@ pub struct Link {
     pub name: String,
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct RoomId(String);
 
 impl RoomId {
@@ -209,7 +209,7 @@ mod tests {
             date: NaiveDate::from_ymd_opt(2024, 1, 1).unwrap(),
             start: NaiveTime::from_hms_opt(10, 0, 0).unwrap(),
             duration: 30,
-            room: "Room".to_string(),
+            room: RoomId::new("Room".to_string()),
             track: "Track".to_string(),
             title: "Title".to_string(),
             slug: "slug".to_string(),

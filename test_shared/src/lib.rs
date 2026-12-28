@@ -6,7 +6,7 @@
 
 use chrono::{Datelike, NaiveDate, NaiveTime};
 use const_format::formatcp;
-use shared::model::{Event, EventId, Person, PersonId};
+use shared::model::{Event, EventId, Person, PersonId, RoomId};
 use url::Url;
 
 // common theme here is a search on "gnome" which should find these related events in the different years
@@ -50,7 +50,7 @@ pub fn make_event(id: u32, date: NaiveDate, start: NaiveTime, duration: u32, roo
         date,
         start,
         duration,
-        room: room.to_string(),
+        room: RoomId::new(room.to_string()),
         track: "Test Track".to_string(),
         title: format!("Event {id}"),
         slug: format!("event-{id}"),

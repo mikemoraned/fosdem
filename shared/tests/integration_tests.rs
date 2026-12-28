@@ -4,11 +4,12 @@
     reason = "a test reports failure by panicking"
 )]
 
+use std::fs;
 use std::path::Path;
 
 use shared::{
     inmemory_openai::InMemoryOpenAIQueryable,
-    model::EventId,
+    model::{Event, EventId},
     query_embedder::OpenAIQueryEmbedder,
     queryable::{Queryable, YearFilter},
 };
@@ -60,4 +61,14 @@ async fn test_events_sharing_a_title_have_their_own_embeddings() {
         .find(|item| item.event.id == STATE_OF_GO_2024)
         .unwrap();
     assert!(state_of_go_2024.distance > 0.0);
+}
+
+#[test]
+fn test_events_round_trip_unchanged() {
+    let json = fs::read_to_string("./data/model/events.json").unwrap();
+    let original: serde_json::Value = serde_json::from_str(&json).unwrap();
+
+    let events: Vec<Event> = serde_json::from_value(original.clone()).unwrap();
+
+    assert_eq!(serde_json::to_value(events).unwrap(), original);
 }
