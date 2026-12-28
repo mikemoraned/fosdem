@@ -55,3 +55,23 @@ link in the home page's introduction lead to the current year's pick.
 - The pick is a temporary redirect to the existing event page, so it needs no JavaScript.
 - [`rand`](https://github.com/rust-random/rand) makes the pick, as a new dependency of the web app.
 - Crawlers stay away from the pick. `robots.txt` disallows it, and the sitemap leaves it out.
+
+## fix/tidy the web app
+
+The web app can now tell apart events that share a title, such as "The state of Go" in each of four
+years. Unused code went, and an event's room has a type of its own.
+
+- An event's page lists related events. It looked its own event up by title, which finds the first
+  event with that title. The page of the 2027 "The state of Go" therefore listed itself as related.
+  The page now looks its event up by id.
+- Each embedding names its event by id. Before, an event with a repeated title loaded the
+  embedding of the first event with that title. The embeddings were fetched again from OpenAI,
+  with ids.
+- `current_event` went, since no route set it. The nav.fosdem.org link from one room to another,
+  which only `current_event` used, went with it.
+- An event's room is a `RoomId`. `events.json` keeps its format, which a round-trip test checks.
+- The bookmarks CSS is nested. A temporary test, built on
+  [lightningcss](https://github.com/parcel-bundler/lightningcss), showed that the nested rules
+  flatten to the old ones. The test and the crate went once the nesting was committed.
+- Two `display: span` rules, which browsers ignore, went. Linting CSS for such errors waits for a
+  slice of its own.
