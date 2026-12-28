@@ -101,5 +101,5 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 
 #### Wrap-up
 
-- [ ] Run `just test`
-- [ ] Run `just test_webapp`
+- [x] Run `just test`
+- [x] Run `just test_webapp`
