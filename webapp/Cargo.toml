@@ -35,6 +35,7 @@ test_shared = { path = "../test_shared" }
 async-trait = { workspace = true }
 openai_dive = { workspace = true }
 tower = { version = "0.5", features = ["util"] }
+lightningcss = "1.0.0-alpha.72"
 
 [lints]
 workspace = true

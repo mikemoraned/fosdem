@@ -88,10 +88,12 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 
 #### Nested bookmarks CSS
 
-- [ ] Add `lightningcss` as a dev-dependency of `webapp`
-- [ ] Delete the two `display: span` declarations from `assets/bookmarks.css`, and commit
-- [ ] Test in `webapp/tests/` that `assets/bookmarks.css`, flattened, equals today's rules
-- [ ] Nest the rules in `assets/bookmarks.css`
+- [x] Add `lightningcss` as a dev-dependency of `webapp`
+- [x] Delete the two `display: span` declarations from `assets/bookmarks.css`, and commit
+- [x] Test in `webapp/tests/` that `assets/bookmarks.css`, flattened, equals today's rules
+- [x] Nest the rules in `assets/bookmarks.css`. The two `button.bookmark` rules stay flat. They share
+  no leading selector, and lightningcss flattens a `&` that follows another selector into
+  `:is(button.bookmark)`, which differs in text from today's rule
 - [ ] Commit, once the test passes
 
 #### Wrap-up

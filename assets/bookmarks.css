@@ -1,10 +1,12 @@
 /* hide items which are not bookmarked */
-.hide-non-bookmarked [data-bookmark-status="false"] {
-    display: none;
-}
+.hide-non-bookmarked {
+    & [data-bookmark-status="false"] {
+        display: none;
+    }
 
-.hide-non-bookmarked button.only-show-bookmarked {
-    display: none;
+    & button.only-show-bookmarked {
+        display: none;
+    }
 }
 
 .show-all button.show-all {
@@ -12,12 +14,14 @@
 }
 
 /* highlight bookmark status in card */
-.highlight-bookmarked [data-bookmark-status="true"] {
-    border: 1px solid gray;
-}
+.highlight-bookmarked {
+    & [data-bookmark-status="true"] {
+        border: 1px solid gray;
+    }
 
-.highlight-bookmarked [data-bookmark-status="false"] {
-    border: 1px solid transparent;
+    & [data-bookmark-status="false"] {
+        border: 1px solid transparent;
+    }
 }
 
 
