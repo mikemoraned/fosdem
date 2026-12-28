@@ -25,8 +25,8 @@ pub enum LoadError {
         path: PathBuf,
         source: serde_json::Error,
     },
-    #[error("no embedding for the event titled '{0}'")]
-    NoEmbedding(String),
+    #[error("no embedding for event {0}")]
+    NoEmbedding(EventId),
 }
 
 fn distance(lhs: &OpenAIVector, rhs: &OpenAIVector) -> f64 {
@@ -188,13 +188,13 @@ mod parsing {
 
         let mut embedded_events = vec![];
         for event in events {
-            let result = embeddings.iter().find(|e| e.title == event.title);
+            let result = embeddings.iter().find(|e| e.id == event.id);
             match result {
                 Some(embedding) => embedded_events.push(EmbeddedEvent {
                     event,
                     openai_embedding: embedding.embedding.clone(),
                 }),
-                None => return Err(LoadError::NoEmbedding(event.title)),
+                None => return Err(LoadError::NoEmbedding(event.id)),
             }
         }
         Ok(embedded_events)

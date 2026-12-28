@@ -60,13 +60,13 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 
 #### Embeddings by id
 
-- [ ] Test in `shared/tests/integration_tests.rs` that the 2024 and 2027 "The state of Go" events,
+- [x] Test in `shared/tests/integration_tests.rs` that the 2024 and 2027 "The state of Go" events,
   1681 and 13462, are related at a distance above zero
-- [ ] Replace `OpenAIEmbedding::title` in `shared/src/model.rs` with an `id: EventId`
-- [ ] Write the event's id from `content/src/bin/fetch_openai_embeddings.rs`
-- [ ] Match each event to its embedding by id in `shared/src/inmemory_openai.rs`, and have
+- [x] Replace `OpenAIEmbedding::title` in `shared/src/model.rs` with an `id: EventId`
+- [x] Write the event's id from `content/src/bin/fetch_openai_embeddings.rs`
+- [x] Match each event to its embedding by id in `shared/src/inmemory_openai.rs`, and have
   `LoadError::NoEmbedding` name the `EventId`
-- [ ] Fetch `shared/data/model/embeddings.json.gz` again with `just embeddings_next`
+- [x] Fetch `shared/data/model/embeddings.json.gz` again with `just embeddings_next`
 - [ ] Commit, once the tests pass
 
 #### No current_event

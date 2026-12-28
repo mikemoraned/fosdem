@@ -121,7 +121,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
         .await?;
         let embedding = OpenAIEmbedding {
-            title: event.title,
+            id: event.id,
             embedding: OpenAIEmbedding::embedding_from_response(&response)?,
         };
         embeddings.push(embedding);

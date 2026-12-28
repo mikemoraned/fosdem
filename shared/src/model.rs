@@ -176,7 +176,7 @@ pub type OpenAIVector = DVector<f64>;
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
 pub struct OpenAIEmbedding {
-    pub title: String,
+    pub id: EventId,
     pub embedding: OpenAIVector,
 }
 
