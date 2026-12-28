@@ -25,8 +25,8 @@ pub enum LoadError {
         path: PathBuf,
         source: serde_json::Error,
     },
-    #[error("no embedding for the event titled '{0}'")]
-    NoEmbedding(String),
+    #[error("no embedding for event {0}")]
+    NoEmbedding(EventId),
 }
 
 fn distance(lhs: &OpenAIVector, rhs: &OpenAIVector) -> f64 {
@@ -57,15 +57,16 @@ impl Queryable for InMemoryOpenAIQueryable {
     #[tracing::instrument(skip(self))]
     async fn find_related_events(
         &self,
-        title: &str,
+        event_id: EventId,
         limit: u8,
         year_filter: YearFilter,
     ) -> Result<Vec<SearchItem>, QueryError> {
-        debug!("Finding embedding for title");
-        let event = match self.events.iter().find(|e| e.event.title == *title) {
-            Some(e) => e,
-            None => return Err(QueryError::NoEventTitled(title.to_string())),
-        };
+        debug!("Finding embedding for event");
+        let event = self
+            .events
+            .iter()
+            .find(|e| e.event.id == event_id)
+            .ok_or(QueryError::NoEvent(event_id))?;
 
         debug!("Finding all distances from embedding");
         let mut entries = vec![];
@@ -120,12 +121,8 @@ impl Queryable for InMemoryOpenAIQueryable {
                 let mut entries_with_related = vec![];
                 for mut entry in entries.into_iter() {
                     entry.related = Some(
-                        self.find_related_events(
-                            &entry.event.title,
-                            MAX_RELATED_EVENTS,
-                            year_filter,
-                        )
-                        .await?,
+                        self.find_related_events(entry.event.id, MAX_RELATED_EVENTS, year_filter)
+                            .await?,
                     );
                     entries_with_related.push(entry);
                 }
@@ -191,13 +188,13 @@ mod parsing {
 
         let mut embedded_events = vec![];
         for event in events {
-            let result = embeddings.iter().find(|e| e.title == event.title);
+            let result = embeddings.iter().find(|e| e.id == event.id);
             match result {
                 Some(embedding) => embedded_events.push(EmbeddedEvent {
                     event,
                     openai_embedding: embedding.embedding.clone(),
                 }),
-                None => return Err(LoadError::NoEmbedding(event.title)),
+                None => return Err(LoadError::NoEmbedding(event.id)),
             }
         }
         Ok(embedded_events)

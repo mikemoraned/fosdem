@@ -17,6 +17,16 @@ The builder copies `rust-toolchain.toml` into the image, so the two move togethe
 
 # Unassigned
 
+## Slice: catch CSS errors ahead of time and automatically
+
+### Target
+
+I'd had `display: span` as an invalid definition for a while, without noticing it. I'd like to avoid things like that.
+
+### Straw Man
+
+Pick one of the options in <docs/research/2026-12-28-css-linting.md>
+
 ## Slice: switch to LanceDB for event and embedding storage
 
 ### Target
@@ -85,15 +95,6 @@ Upgrade the two libraries whose latest major versions their dependents cannot ye
   operating system's trust store rather than bundled roots. The runner image already installs
   `ca-certificates`, for `opentelemetry-otlp`.
 - `validator` 0.21, once `axum-valid` supports it.
-
-## Slice: tidy the web app
-
-### Target
-
-- Switch the bookmarks CSS to [nested CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting).
-- Remove `current_event` from the routes that do not need it.
-- Use `RoomId` instead of a `String` for an event's room.
-- Find related events through `InMemoryOpenAIQueryable`.
 
 ## Slice: upgrade / tidy opentelemetry
 

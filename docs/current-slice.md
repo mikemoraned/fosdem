@@ -1,3 +1,3 @@
 # Current Slice
 
-There is no slice in progress.
+No slice is in progress.

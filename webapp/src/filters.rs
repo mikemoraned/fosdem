@@ -132,32 +132,25 @@ pub fn group_events_by_day(
     Ok(result)
 }
 
-fn nav_room(room: &str) -> String {
+fn nav_room(room: &RoomId) -> String {
+    let room = room.to_string();
     let first_word = room
         .split_once(' ')
-        .map_or(room, |(first_word, _)| first_word);
+        .map_or(room.as_str(), |(first_word, _)| first_word);
     first_word.to_lowercase().replace('.', "")
 }
 
 #[askama::filter_fn]
-pub fn nav_url(
-    event: &Event,
-    _: &dyn askama::Values,
-    current_event: &Option<Event>,
-) -> ::askama::Result<Url> {
-    let path = match current_event {
-        Some(current_event) => format!(
-            "r/{}/{}",
-            nav_room(&current_event.room),
-            nav_room(&event.room)
-        ),
-        None => format!("l/{}", nav_room(&event.room)),
-    };
+pub fn nav_url(event: &Event, _: &dyn askama::Values) -> ::askama::Result<Url> {
     #[expect(
         clippy::unwrap_used,
         reason = "an https URL on a constant host parses whatever its path holds"
     )]
-    let url = Url::parse(&format!("https://nav.fosdem.org/{path}")).unwrap();
+    let url = Url::parse(&format!(
+        "https://nav.fosdem.org/l/{}",
+        nav_room(&event.room)
+    ))
+    .unwrap();
     Ok(url)
 }
 
@@ -167,11 +160,7 @@ pub fn room_nav_url(room: &RoomId, _: &dyn askama::Values) -> ::askama::Result<U
         clippy::unwrap_used,
         reason = "an https URL on a constant host parses whatever its path holds"
     )]
-    let url = Url::parse(&format!(
-        "https://nav.fosdem.org/l/{}",
-        nav_room(&room.to_string())
-    ))
-    .unwrap();
+    let url = Url::parse(&format!("https://nav.fosdem.org/l/{}", nav_room(room))).unwrap();
     Ok(url)
 }
 

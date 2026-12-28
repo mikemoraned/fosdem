@@ -7,7 +7,7 @@ use axum::{
 };
 use axum_extra::{TypedHeader, headers};
 use chrono::{DateTime, NaiveTime, Utc};
-use shared::model::Event;
+use shared::model::{Event, RoomId};
 use shared::queryable::Queryable;
 use sitemap_rs::jiff::{Timestamp, Zoned, tz::TimeZone};
 use sitemap_rs::url::Url;
@@ -67,10 +67,10 @@ fn sitemap_xml(
     }
 
     let base = url::Url::parse(base_url)?;
-    let rooms: BTreeSet<&str> = events
+    let rooms: BTreeSet<&RoomId> = events
         .iter()
         .filter(|event| event.year == state.current_fosdem.year)
-        .map(|event| event.room.as_str())
+        .map(|event| &event.room)
         .collect();
     for room in rooms {
         let mut room_url = base.clone();
@@ -81,7 +81,7 @@ fn sitemap_xml(
         room_url
             .path_segments_mut()
             .unwrap()
-            .extend(["room", room, ""]);
+            .extend(["room", &room.to_string(), ""]);
         urls.push(Url::builder(room_url.to_string()).build()?);
     }
 

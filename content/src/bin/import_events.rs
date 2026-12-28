@@ -7,7 +7,7 @@ use std::{
 use chrono::{DateTime, NaiveDate, NaiveTime, Timelike, Utc};
 use clap::Parser;
 use content::pentabarf::{Attachment, Schedule};
-use shared::model::{self, Event, Import, ImportError};
+use shared::model::{self, Event, Import, ImportError, RoomId};
 use tracing::{debug, info, warn};
 use url::Url;
 use xmlserde::xml_deserialize_from_str;
@@ -51,7 +51,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         date: NaiveDate::parse_from_str(&day.date, "%Y-%m-%d")?,
                         start: NaiveTime::parse_from_str(&event.start.value, "%H:%M")?,
                         duration: parse_into_minutes(&event.duration.value)?,
-                        room: room.name.clone(),
+                        room: RoomId::new(room.name.clone()),
                         track: event.track.value,
                         title: event.title.value,
                         slug: event.slug.value,

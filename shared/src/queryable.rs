@@ -7,8 +7,8 @@ pub const MAX_RELATED_EVENTS: u8 = 5;
 
 #[derive(Debug, Error)]
 pub enum QueryError {
-    #[error("no event titled '{0}'")]
-    NoEventTitled(String),
+    #[error("no event {0}")]
+    NoEvent(EventId),
     #[error("failed to embed the query")]
     Embed(#[from] EmbedError),
 }
@@ -48,7 +48,7 @@ pub trait Queryable {
 
     async fn find_related_events(
         &self,
-        title: &str,
+        event_id: EventId,
         limit: u8,
         year_filter: YearFilter,
     ) -> Result<Vec<SearchItem>, QueryError>;
