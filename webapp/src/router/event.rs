@@ -18,7 +18,6 @@ use shared::queryable::{Queryable, YearFilter};
 struct EventTemplate {
     pub event: Event,
     pub related: Option<Vec<SearchItem>>,
-    pub current_event: Option<Event>,
     pub current_fosdem: shared::model::CurrentFosdem,
     pub canonical_url: String,
 }
@@ -50,7 +49,6 @@ pub async fn event(
     let page = EventTemplate {
         event,
         related: Some(related),
-        current_event: None,
         current_fosdem: state.current_fosdem.clone(),
         canonical_url: format!("{}/{}/event/{}/", base_url, year, event_in_year_id),
     };

@@ -140,24 +140,16 @@ fn nav_room(room: &str) -> String {
 }
 
 #[askama::filter_fn]
-pub fn nav_url(
-    event: &Event,
-    _: &dyn askama::Values,
-    current_event: &Option<Event>,
-) -> ::askama::Result<Url> {
-    let path = match current_event {
-        Some(current_event) => format!(
-            "r/{}/{}",
-            nav_room(&current_event.room),
-            nav_room(&event.room)
-        ),
-        None => format!("l/{}", nav_room(&event.room)),
-    };
+pub fn nav_url(event: &Event, _: &dyn askama::Values) -> ::askama::Result<Url> {
     #[expect(
         clippy::unwrap_used,
         reason = "an https URL on a constant host parses whatever its path holds"
     )]
-    let url = Url::parse(&format!("https://nav.fosdem.org/{path}")).unwrap();
+    let url = Url::parse(&format!(
+        "https://nav.fosdem.org/l/{}",
+        nav_room(&event.room)
+    ))
+    .unwrap();
     Ok(url)
 }
 

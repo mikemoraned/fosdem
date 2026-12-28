@@ -11,7 +11,6 @@ use crate::state::AppState;
 #[template(path = "bookmarks.html")]
 struct BookmarksTemplate {
     events: Vec<Event>,
-    current_event: Option<Event>,
     current_fosdem: shared::model::CurrentFosdem,
 }
 
@@ -25,7 +24,6 @@ pub async fn bookmarks(State(state): State<AppState>) -> Result<Html<String>, Ro
     events.sort_by_key(|e| e.starting_time());
     let page = BookmarksTemplate {
         events,
-        current_event: None,
         current_fosdem: state.current_fosdem.clone(),
     };
     let html = page.render()?;

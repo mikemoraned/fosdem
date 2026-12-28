@@ -8,7 +8,7 @@ use axum::{
 use axum_valid::Valid;
 
 use serde::{Deserialize, Deserializer, de};
-use shared::model::{Event, SearchItem};
+use shared::model::SearchItem;
 use tracing::info;
 use validator::Validate;
 
@@ -49,7 +49,6 @@ struct SearchTemplate {
     year: Option<u32>,
     items: Vec<SearchItem>,
     has_videos: bool,
-    current_event: Option<Event>,
     current_fosdem: shared::model::CurrentFosdem,
 }
 
@@ -71,7 +70,6 @@ pub async fn search(
                 year: params.year,
                 items,
                 has_videos,
-                current_event: None,
                 current_fosdem: state.current_fosdem.clone(),
             };
             let html = page.render()?;

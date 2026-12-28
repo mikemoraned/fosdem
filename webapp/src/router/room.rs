@@ -13,7 +13,6 @@ use shared::{model::Event, queryable::Queryable};
 struct RoomTemplate {
     room: RoomId,
     events: Vec<Event>,
-    current_event: Option<Event>,
     current_fosdem: shared::model::CurrentFosdem,
 }
 
@@ -42,7 +41,6 @@ pub async fn room(
     let page = RoomTemplate {
         room,
         events,
-        current_event: None,
         current_fosdem: state.current_fosdem.clone(),
     };
     let html = page.render()?;

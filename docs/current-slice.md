@@ -67,13 +67,13 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 - [x] Match each event to its embedding by id in `shared/src/inmemory_openai.rs`, and have
   `LoadError::NoEmbedding` name the `EventId`
 - [x] Fetch `shared/data/model/embeddings.json.gz` again with `just embeddings_next`
-- [ ] Commit, once the tests pass
+- [x] Commit, once the tests pass
 
 #### No current_event
 
-- [ ] Remove `current_event` from the templates' structs in `event.rs`, `room.rs`, `bookmark.rs`
+- [x] Remove `current_event` from the templates' structs in `event.rs`, `room.rs`, `bookmark.rs`
   and `search.rs`, under `webapp/src/router/`
-- [ ] Remove the `r/<from>/<to>` branch and the `current_event` argument from `nav_url` in
+- [x] Remove the `r/<from>/<to>` branch and the `current_event` argument from `nav_url` in
   `webapp/src/filters.rs`, and its use in `webapp/templates/components/event.html`
 - [ ] Commit, once the existing nav link test in `webapp/tests/server/events.rs` passes
 
