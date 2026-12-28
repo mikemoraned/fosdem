@@ -36,16 +36,29 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
   storage key copy into the new store once. Export and import stay on `/bookmarks`, for a device
   that never pairs. The alternative was no migration, which makes each visitor bookmark again or
   carry the bookmarks over with export and import.
+- **The relay runs inside the `fosdem` web app.** It deploys with the site, and the web app's tests
+  boot it along with the app. The library's relay therefore has to run in the web app's Rust
+  process, as Subduction's does through `subduction_hyper`. The alternative was a new Fly.io app
+  running the library's published image, which keeps the web app stateless.
+- **[Playwright](https://playwright.dev) drives the browsers in the integration tests.** One test
+  holds several isolated browser contexts, WebKit included, so one test can act as several
+  devices. Its WebKit is built from WebKit's main branch, not the branded Safari. The alternative
+  was [fantoccini](https://github.com/jonhoo/fantoccini), a Rust WebDriver client that drives the
+  real Safari, but hosts one Safari session at a time.
+
+#### Consequences elsewhere
+
+- The `fosdem2024` and `fosdem2024-staging` Fly apps each take on a volume for the relay's
+  storage. A volume attaches to one Machine and Fly does not replicate it, so each app runs on one
+  Machine.
+- `just prerequisites` installs Node and Playwright's browsers, and `just test` runs Playwright
+  beside `cargo nextest`.
 
 #### Open questions
 
-- Which library and which relay host the survey chooses. The tasks under "Sync between devices"
-  name `assets/model.js` and the pairing step, but their detail waits on this choice.
-- Which tool drives the browsers in the integration tests. No JavaScript test exists today.
-  `webapp/tests/end_to_end.rs` starts the app from Rust, so a Rust WebDriver client, such as
-  [fantoccini](https://github.com/jonhoo/fantoccini), keeps one test runner.
-  [Playwright](https://playwright.dev) is the alternative, and it drives WebKit, the engine of
-  Safari.
+- Which library the survey chooses. The tasks under "Sync between devices" name `assets/model.js`
+  and the pairing step, but their detail waits on this choice. With the relay inside the web app,
+  Automerge with Subduction is the one candidate documented to mount in axum.
 
 ### Tasks
 
@@ -60,7 +73,7 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 - [x] Record in the research doc which transports Safari and Chrome allow a page, such as Web
   Bluetooth and WebRTC, for the forwards compatibility that piece 3 asks for
 - [ ] Choose the library and the relay host with the user, and record both under Decisions
-- [ ] Choose the browser test tool with the user, and record it under Decisions
+- [x] Choose the browser test tool with the user, and record it under Decisions
 
 #### Refactors / extensions
 
