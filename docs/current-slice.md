@@ -16,6 +16,9 @@ There are likely quite a few options out there, and so first step of doing this 
 
 I don't have a strong requirement for this to be written in Rust, but I have a bias towards robust languages which are provably correct.
 
+I am ok using alpha/beta software here as, for this initial usage, it's only likely to be me using it. This is particularly ok if 
+it is an early version of something heading towards wider community support)
+
 ### Decisions
 
 Decisions taken before starting, as each changes what gets built. Confirmed 2026-12-28.
@@ -48,13 +51,13 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 
 #### Survey
 
-- [ ] Write `docs/research/2026-12-28-local-first-sync.md`, comparing candidates against the four
+- [x] Write `docs/research/2026-12-28-local-first-sync.md`, comparing candidates against the four
   pieces of the Straw Man. Examples of the kind to consider, and not a closed list:
   [TinyBase](https://tinybase.org) and its WebSocket synchronizer,
   [Automerge](https://automerge.org) with automerge-repo and Keyhive, [Yjs](https://yjs.dev),
   [Jazz](https://jazz.tools), [Evolu](https://www.evolu.dev), [Loro](https://loro.dev) and
   [p2panda](https://p2panda.org)
-- [ ] Record in the research doc which transports Safari and Chrome allow a page, such as Web
+- [x] Record in the research doc which transports Safari and Chrome allow a page, such as Web
   Bluetooth and WebRTC, for the forwards compatibility that piece 3 asks for
 - [ ] Choose the library and the relay host with the user, and record both under Decisions
 - [ ] Choose the browser test tool with the user, and record it under Decisions
