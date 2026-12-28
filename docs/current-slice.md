@@ -38,7 +38,9 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
   flattens `assets/bookmarks.css` for a browser without nesting, and the test compares the result
   with today's rules, written into the test as a literal. Its latest release is
   1.0.0-alpha.72, and it is a dev-dependency only. A check by eye proves nothing about
-  equivalence.
+  equivalence. The test is temporary. Once the nesting is committed, the literal is a second copy
+  of the stylesheet, which every later change to it would have to repeat. The test and
+  `lightningcss` then go, in a commit of their own.
 - **The two `display: span` declarations go, before the nesting.** `span` is no value of
   `display`, so browsers ignore both, and the page looks the same without them. Their removal is a
   commit of its own, so the nesting changes no rule.
@@ -94,7 +96,8 @@ Decisions taken before starting, as each changes what gets built. Confirmed 2026
 - [x] Nest the rules in `assets/bookmarks.css`. The two `button.bookmark` rules stay flat. They share
   no leading selector, and lightningcss flattens a `&` that follows another selector into
   `:is(button.bookmark)`, which differs in text from today's rule
-- [ ] Commit, once the test passes
+- [x] Commit, once the test passes
+- [x] Delete `webapp/tests/bookmarks_css.rs` and the `lightningcss` dev-dependency, and commit
 
 #### Wrap-up
 
