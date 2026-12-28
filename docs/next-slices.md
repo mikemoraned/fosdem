@@ -7,28 +7,28 @@
 The site serves FOSDEM 2027. It holds the 2027 schedule, runs on current libraries, and is ready
 for the weekend of the conference.
 
-## Slice: make a local-first bookmarks system that works across device and across site
-
-### Target
-
-It would be really nice to have an extension that works in Safari and Chrome (Safari at least) which allows events to be bookmarked on the main fosdem site, and then see them in my site. Additionally, finally having a system that works across devices would be good. This still should be local first, but will need a generic sync backend that supports catch-up of devices, and also authentication/security, that is at least as strong enough to stop people accidentally reading each others bookmarks.
-
-### Straw Man
-
-There are likely quite a few options out there, and so first step of doing this is a survey of the different pieces, and what handles each:
-1. A local library that works nicely as current one does, across different tabs, and integrates easily with standard HTML
-2. An authentication / authorisation system that follows the local-first ethos and doesn't re-impose centralisation. For my contexts, having to do registration/proof via a short-code (for example) to establish key-sharing or similar is sufficient, and doesn't need a traditional centralised auth system.
-3. Supporting propagation of state across devices, ideally supporting local-only transports like bluetooth or similar. The latter is probably still quite hard in a browser context because bluetooth is still likely blocked as a transport. However, some forwards-compatibility would be nice, but not essential. The key thing it needs to do is reliably allow propagation of state updates without needing private access to the actual contents.
-4. Supporting catch-up of devices. This is similar to 3, but includes persisting current state of a collection (e.g. each year of FOSDEM bookmarks would be a collection) and re-sharing it new devices. Again, it shouldn't be able to inspect the actual contents. If it can also retain history of changes, that's also a nice-to-have.
-
-I don't have a strong requirement for this to be written in Rust, but I have a bias towards robust languages which are provably correct.
-
 ## Slice: Rust 1.101.0
 
 ### Target
 
 `rust-toolchain.toml` and the `Dockerfile`'s builder image move from Rust 1.100.1 to 1.101.0,
 the stable release of 2026-12-22. On 2026-12-26, Docker Hub had no `rust:1.101.0-trixie` image.
+
+## Slice: a browser extension that bookmarks events on fosdem.org
+
+### Target
+
+A browser extension adds a bookmark button to each event page on fosdem.org. A bookmark set there
+appears on this site, and a bookmark set here appears there. The extension supports Safari. It
+supports Chrome as well if the same code runs there unchanged.
+
+The extension's storage is separate from the site's, so the extension joins the sync from the
+slice "make a local-first bookmarks system that works across device and across site" as one more
+device. This slice starts once that one is complete.
+
+An event's URL on fosdem.org carries its id. The slug of
+`https://fosdem.org/2027/schedule/event/fosdem-2027-13586-makerspace/` holds the id `13586`, from
+the year 2027.
 The builder copies `rust-toolchain.toml` into the image, so the two move together.
 
 # Unassigned
