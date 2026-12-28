@@ -17,6 +17,16 @@ The builder copies `rust-toolchain.toml` into the image, so the two move togethe
 
 # Unassigned
 
+## Slice: catch CSS errors ahead of time and automatically
+
+### Target
+
+I'd had `display: span` as an invalid definition for a while, without noticing it. I'd like to avoid things like that.
+
+### Straw Man
+
+Pick one of the options in <docs/research/2026-12-28-css-linting.md>
+
 ## Slice: switch to LanceDB for event and embedding storage
 
 ### Target
